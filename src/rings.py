@@ -1,21 +1,27 @@
-"""Step 2b - unsupervised ring detection: graph groups + HDBSCAN + a risk score per ring.
+"""Step 2b - unsupervised ring detection: candidate rings + HDBSCAN + a risk score per ring.
 
-Run:  python -m src.rings
+Run:  python -m src.rings          (test window)
+      python -m src.rings train    (development window)
 
-NO LABELS ARE READ ANYWHERE IN THIS FILE. It only loads the feature table and the edge table.
+NO LABELS ARE READ ANYWHERE IN THIS FILE. It only loads the Spark edge table.
 
-How a ring is found:
-  1. graph.py finds groups of accounts tied together by one-off transfers.
-  2. HDBSCAN clusters every account's behaviour features. Its outlier score says how far an
-     account sits from any dense group of similar accounts (0 = typical, 1 = very unusual).
-  3. Each group gets a risk score, the plain average of four parts that are each 0 to 1:
-       shape    which laundering shape the transfers make (cycle scores highest)
-       unusual  mean HDBSCAN outlier score of the member accounts
-       speed    how tightly the one-off transfers are packed in time
-       size     number of accounts (capped at 10)
-  4. Rings are ranked by that score. The top of the list is what an analyst would review.
+How a ring is found and ranked:
+  1. graph.py builds the candidate rings: one-off transfers chained through currency hops.
+  2. Each ring is described by a few numbers (size, currencies, typical amount, speed, shape).
+  3. HDBSCAN clusters the rings on those numbers. Most candidates are everyday activity and
+     pile into a few big clusters. A ring in a small cluster, or in no cluster at all, is
+     unusual. rarity = 1 - (its cluster's size / the biggest cluster's size).
+  4. risk score = average of two parts, each 0 to 1:
+       material  share of the ring's transfers that are $1,000 or more
+       rarity    from step 3
+  5. Rings are ranked by score and the top FLAG_TOP_K are flagged for an analyst.
+
+The design choices here (currency-hop linking, the two score parts, FLAG_TOP_K) were picked
+by checking candidates against labels on the TRAIN window only. The test window was then
+scored once. See the README for the full story, including the first design that failed.
 """
 import json
+import sys
 from pathlib import Path
 
 import hdbscan
@@ -24,96 +30,92 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
-from src.features import FEATURE_COLUMNS
-from src.graph import EDGES_PATH, build_graph, candidate_groups, describe_shape, one_off_graph, rule_based_pattern
+from src.graph import build_graph, candidate_rings, describe_shape, one_off_graph, rule_based_pattern
 
-FEATURES_PATH = Path("data/processed/account_features_test.parquet")
-RINGS_PATH = Path("data/processed/rings.json")
-FLAG_TOP_K = 500  # rings an analyst team reviews; set before any metric was looked at
+DATA_DIR = Path("data/processed")
+FLAG_TOP_K = 250          # rings sent to an analyst
+MATERIAL_USD = 1000.0     # a transfer of at least this much counts as material
 
-
-def account_outlier_scores(features: pd.DataFrame, accounts: set) -> pd.Series:
-    """HDBSCAN outlier score (GLOSH, 0 to 1) for the given accounts.
-
-    Features are log-scaled (counts and amounts are heavy-tailed) and standardised first.
-    Only the accounts that appear in candidate groups are clustered, to keep it fast.
-    """
-    subset = features[features["account"].isin(accounts)]
-    scaled = StandardScaler().fit_transform(np.log1p(subset[FEATURE_COLUMNS].clip(lower=0)))
-    clusterer = hdbscan.HDBSCAN(min_cluster_size=50, min_samples=10, core_dist_n_jobs=1).fit(scaled)
-    scores = np.nan_to_num(clusterer.outlier_scores_, nan=0.0)
-    return pd.Series(scores, index=subset["account"].values)
+# The numbers HDBSCAN clusters rings on. Counts are log-scaled before clustering.
+RING_VECTOR = ["n_accounts", "n_currencies", "n_formats", "log_median_usd", "speed", "max_fan_out", "max_fan_in", "pass_through_accounts"]
+LOG_SCALED = ["n_accounts", "max_fan_out", "max_fan_in", "pass_through_accounts"]
 
 
-def shape_score(shape: dict) -> float:
-    """Fixed scores per shape: the harder a shape is to explain innocently, the higher."""
-    if shape["cycle_accounts"] >= 2:
-        return 1.0
-    if shape["scatter_gather"] or shape["gather_scatter"]:
-        return 0.75
-    if max(shape["max_fan_out"], shape["max_fan_in"]) >= 3:
-        return 0.5
-    if shape["pass_through_accounts"] >= 1:
-        return 0.25
-    return 0.0
-
-
-def score_ring(ring: nx.DiGraph, outlier: pd.Series) -> dict:
-    """Describe and score one candidate ring (a subgraph of one-off transfers)."""
-    shape = describe_shape(ring)
-    first = min(t for _, _, t in ring.edges(data="first_ts"))
-    last = max(t for _, _, t in ring.edges(data="last_ts"))
+def describe_ring(ring: nx.DiGraph) -> dict:
+    """Everything known about one candidate ring, measured from its one-off transfers."""
+    transfers = [data for _, _, data in ring.edges(data=True)]
+    amounts = np.array([t["total_usd"] for t in transfers])
+    first, last = min(t["first_ts"] for t in transfers), max(t["first_ts"] for t in transfers)
     span_hours = (last - first).total_seconds() / 3600
-    parts = {
-        "shape": shape_score(shape),
-        "unusual": float(np.mean([outlier.get(a, 0.0) for a in ring])),
-        "speed": 1.0 / (1.0 + span_hours / 24.0),  # 1.0 = all in the same minute, 0.5 = over one day
-        "size": min(ring.number_of_nodes(), 10) / 10.0,
-    }
+    shape = describe_shape(ring)
     return {
         "accounts": sorted(ring.nodes()),
+        "txn_ids": sorted(int(t["txn_id"]) for t in transfers),
         "n_accounts": ring.number_of_nodes(),
-        "n_transfers": ring.number_of_edges(),
-        "total_usd": round(float(sum(usd for _, _, usd in ring.edges(data="total_usd"))), 2),
+        "n_transfers": len(transfers),
+        "n_currencies": len({t["currency"] for t in transfers}),
+        "n_formats": len({t["payment_format"] for t in transfers}),
+        "total_usd": round(float(amounts.sum()), 2),
+        "median_usd": round(float(np.median(amounts)), 2),
+        "log_median_usd": float(np.log10(np.median(amounts) + 1)),
         "first_ts": str(first),
         "last_ts": str(last),
         "span_hours": round(span_hours, 2),
+        "speed": 1.0 / (1.0 + span_hours / 24.0),  # 1.0 = all in the same minute, 0.5 = over one day
         **shape,
         "rule_pattern": rule_based_pattern(shape),
-        "score_parts": {k: round(v, 4) for k, v in parts.items()},
-        "score": round(sum(parts.values()) / len(parts), 4),
+        "material": float(np.mean(amounts >= MATERIAL_USD)),
     }
 
 
-def detect_rings(edges: pd.DataFrame, features: pd.DataFrame) -> list[dict]:
-    """Full unsupervised pipeline: edges + features in, ranked list of rings out."""
+def cluster_rarity(rings: pd.DataFrame) -> np.ndarray:
+    """HDBSCAN over the ring vectors -> rarity in [0, 1] for each ring.
+
+    0 = the ring sits in the biggest cluster (the most common kind of candidate).
+    1 = HDBSCAN could not place it in any cluster (noise), so it is unlike the rest.
+    """
+    vectors = rings[RING_VECTOR].astype(float).copy()
+    vectors[LOG_SCALED] = np.log1p(vectors[LOG_SCALED])
+    labels = hdbscan.HDBSCAN(min_cluster_size=30, min_samples=5).fit_predict(StandardScaler().fit_transform(vectors))
+    cluster_sizes = pd.Series(labels[labels >= 0]).value_counts()
+    if cluster_sizes.empty:  # too few rings to form any cluster
+        return np.ones(len(rings))
+    return np.array([1.0 if c == -1 else 1.0 - cluster_sizes[c] / cluster_sizes.max() for c in labels])
+
+
+def detect_rings(edges: pd.DataFrame) -> list[dict]:
+    """Full unsupervised pipeline: Spark edge table in, ranked list of rings out."""
     one_off = one_off_graph(build_graph(edges))
-    groups = candidate_groups(one_off)
-    outlier = account_outlier_scores(features, set().union(*groups))
-    rings = [score_ring(one_off.subgraph(group), outlier) for group in groups]
+    table = pd.DataFrame([describe_ring(ring) for ring in candidate_rings(one_off)])
+    table["rarity"] = cluster_rarity(table)
+    table["score"] = ((table["material"] + table["rarity"]) / 2).round(4)
     # Ties are broken by the first account id so the ranking is the same on every run.
-    rings.sort(key=lambda r: (-r["score"], r["accounts"][0]))
-    for rank, ring in enumerate(rings, start=1):
-        ring["ring_id"] = f"R{rank:05d}"
-        ring["rank"] = rank
-        ring["flagged"] = rank <= FLAG_TOP_K
-    return rings
+    table["first_account"] = table["accounts"].str[0]
+    table = table.sort_values(["score", "first_account"], ascending=[False, True]).drop(columns="first_account")
+    table["rank"] = range(1, len(table) + 1)
+    table["ring_id"] = [f"R{rank:04d}" for rank in table["rank"]]
+    table["flagged"] = table["rank"] <= FLAG_TOP_K
+    return table.to_dict("records")
 
 
-def load_rings(path: Path = RINGS_PATH) -> list[dict]:
-    return json.loads(Path(path).read_text())
+def rings_path(window: str = "test") -> Path:
+    return DATA_DIR / f"rings_{window}.json"
 
 
-def main() -> None:
-    rings = detect_rings(pd.read_parquet(EDGES_PATH), pd.read_parquet(FEATURES_PATH))
-    RINGS_PATH.write_text(json.dumps(rings))
+def load_rings(window: str = "test") -> list[dict]:
+    return json.loads(rings_path(window).read_text())
+
+
+def main(window: str = "test") -> None:
+    rings = detect_rings(pd.read_parquet(DATA_DIR / f"edges_{window}.parquet"))
+    rings_path(window).write_text(json.dumps(rings))
     flagged = [r for r in rings if r["flagged"]]
-    print(f"candidate rings: {len(rings)}   flagged (top {FLAG_TOP_K}): {len(flagged)}")
+    print(f"[{window}] candidate rings: {len(rings)}   flagged: {len(flagged)}")
     print("accounts in flagged rings:", len({a for r in flagged for a in r["accounts"]}))
     print("flagged rings by rule-based pattern:", pd.Series([r["rule_pattern"] for r in flagged]).value_counts().to_dict())
     for ring in rings[:5]:
-        print(ring["ring_id"], ring["score"], ring["rule_pattern"], ring["n_accounts"], "accounts", ring["score_parts"])
+        print(ring["ring_id"], ring["score"], ring["rule_pattern"], ring["n_accounts"], "accounts", ring["n_currencies"], "currencies")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "test")

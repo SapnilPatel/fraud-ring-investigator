@@ -1,26 +1,31 @@
-"""Step 2a - the account-to-account transfer graph and the shapes inside it.
+"""Step 2a - the account-to-account transfer graph and the candidate rings inside it.
 
-Accounts are nodes; an edge src -> dst means src sent money to dst in the test window.
+Accounts are nodes; an edge src -> dst means src sent money to dst in the time window.
 Nothing in this file reads a label.
 
-The key idea: most pairs of accounts that transact do so again and again (rent, payroll, a
-regular supplier). A pair with exactly one transfer in the whole dataset has no ongoing
-relationship. Laundering needs many such one-off hops between accounts, so the candidate rings
-are the groups of accounts that are tied together by one-off transfers.
+Two ideas turn a 500,000-account graph into a short list of candidate rings:
+
+1. One-off transfers. Most pairs of accounts that transact do so again and again (rent,
+   payroll, a regular supplier). A pair with exactly one transfer in the whole dataset has no
+   ongoing relationship. Laundering needs hops between accounts like that.
+
+2. Currency hops. A normal account works in one currency. When one account's one-off
+   transfers are in different currencies, those transfers are linked. Chains of linked
+   transfers pull together the accounts that pass value along while switching currency.
 """
-from pathlib import Path
+from itertools import chain, combinations
 
 import networkx as nx
 import pandas as pd
 
-EDGES_PATH = Path("data/processed/edges_test.parquet")
-MIN_RING_SIZE = 3   # a ring needs at least three accounts
+MIN_RING_SIZE = 3    # a ring needs at least three accounts
 MAX_GROUP_SIZE = 30  # connected groups larger than this are split with Louvain
 
 
 def build_graph(edges: pd.DataFrame) -> nx.DiGraph:
-    """Directed graph with one edge per sender -> receiver pair (attributes: n_txn,
-    n_txn_history, total_usd, first_ts, last_ts)."""
+    """Directed graph with one edge per sender -> receiver pair. Edge attributes come from the
+    Spark edge table: n_txn, n_txn_history, total_usd, first_ts, last_ts, txn_id, currency,
+    payment_format."""
     return nx.from_pandas_edgelist(edges, "src", "dst", edge_attr=True, create_using=nx.DiGraph)
 
 
@@ -30,25 +35,39 @@ def one_off_graph(graph: nx.DiGraph) -> nx.DiGraph:
     return graph.edge_subgraph(keep).copy()
 
 
-def candidate_groups(one_off: nx.DiGraph, seed: int = 42) -> list[set]:
-    """Groups of accounts connected through one-off transfers.
+def currency_hop_links(one_off: nx.DiGraph) -> nx.Graph:
+    """Graph whose NODES are one-off transfers. Two transfers are linked when they share an
+    account and are in different currencies."""
+    links = nx.Graph()
+    for account in one_off:
+        transfers = [
+            (currency, (u, v))
+            for u, v, currency in chain(one_off.in_edges(account, data="currency"), one_off.out_edges(account, data="currency"))
+        ]
+        for (currency_a, transfer_a), (currency_b, transfer_b) in combinations(transfers, 2):
+            if currency_a != currency_b:
+                links.add_edge(transfer_a, transfer_b)
+    return links
 
-    Start from connected components (ignoring edge direction). A component bigger than
-    MAX_GROUP_SIZE is usually several groups joined through a busy account, so it is split
-    into communities with Louvain. Groups smaller than MIN_RING_SIZE are dropped.
+
+def candidate_rings(one_off: nx.DiGraph, seed: int = 42) -> list[nx.DiGraph]:
+    """Each candidate ring is a set of one-off transfers connected through currency hops,
+    returned as a small directed graph of accounts.
+
+    A group with more than MAX_GROUP_SIZE accounts is usually several rings joined through one
+    busy account, so it is split into communities with Louvain. Rings with fewer than
+    MIN_RING_SIZE accounts are dropped.
     """
-    groups = []
-    for component in nx.connected_components(one_off.to_undirected(as_view=True)):
-        if len(component) < MIN_RING_SIZE:
-            continue
-        if len(component) <= MAX_GROUP_SIZE:
-            groups.append(set(component))
-            continue
-        undirected = one_off.subgraph(component).to_undirected()
-        for community in nx.community.louvain_communities(undirected, seed=seed):
-            if len(community) >= MIN_RING_SIZE:
-                groups.append(set(community))
-    return groups
+    rings = []
+    for linked_transfers in nx.connected_components(currency_hop_links(one_off)):
+        group = one_off.edge_subgraph(linked_transfers)
+        if group.number_of_nodes() <= MAX_GROUP_SIZE:
+            pieces = [group]
+        else:
+            communities = nx.community.louvain_communities(group.to_undirected(), seed=seed)
+            pieces = [group.subgraph(c) for c in communities]
+        rings.extend(p for p in pieces if p.number_of_nodes() >= MIN_RING_SIZE and p.number_of_edges() >= 2)
+    return rings
 
 
 def describe_shape(ring: nx.DiGraph) -> dict:

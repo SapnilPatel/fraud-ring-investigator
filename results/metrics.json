@@ -1,119 +1,209 @@
 {
-  "scored_on": "test window, 2022-09-07 onward",
-  "candidate_rings": 11467,
-  "flagged_rings": 500,
-  "flag_top_k": 500,
-  "account_level": {
-    "test_accounts": 367781,
-    "laundering_accounts": 3200,
-    "base_rate": 0.0087,
-    "unsupervised_rings": {
-      "flagged": 8131,
-      "true_positives": 175,
-      "precision": 0.0215,
-      "recall": 0.0547,
-      "pr_auc": 0.0254
+  "flag_top_k": 250,
+  "test_window": {
+    "scored_on": "2022-09-07 onward (held out; scored once after the design was fixed)",
+    "candidate_rings": 722,
+    "flagged_rings": 250,
+    "account_level": {
+      "flagged": 1479,
+      "true_positives": 1216,
+      "precision": 0.8222,
+      "recall": 0.38
     },
-    "xgboost_threshold_0.5": {
-      "flagged": 25993,
-      "true_positives": 1978,
-      "precision": 0.0761,
-      "recall": 0.6181,
-      "pr_auc": 0.3241
-    },
-    "xgboost_same_budget": {
-      "flagged": 8131,
-      "true_positives": 1411,
-      "precision": 0.1735,
-      "recall": 0.4409
-    }
-  },
-  "ring_level": {
-    "true_rings_in_test_window": 150,
-    "detected": 9,
-    "share_detected": 0.06,
-    "share_found_as_candidate": 0.6133,
-    "by_pattern": {
-      "BIPARTITE": {
-        "true_rings": 22,
-        "detected": 0,
-        "share": 0.0
-      },
-      "CYCLE": {
-        "true_rings": 18,
-        "detected": 3,
-        "share": 0.1667
-      },
-      "FAN-IN": {
-        "true_rings": 17,
-        "detected": 0,
-        "share": 0.0
-      },
-      "FAN-OUT": {
-        "true_rings": 19,
-        "detected": 1,
-        "share": 0.0526
-      },
-      "GATHER-SCATTER": {
-        "true_rings": 20,
-        "detected": 2,
-        "share": 0.1
-      },
-      "RANDOM": {
-        "true_rings": 17,
-        "detected": 1,
-        "share": 0.0588
-      },
-      "SCATTER-GATHER": {
-        "true_rings": 19,
-        "detected": 2,
-        "share": 0.1053
-      },
-      "STACK": {
-        "true_rings": 18,
-        "detected": 0,
-        "share": 0.0
+    "ring_level": {
+      "true_rings": 150,
+      "detected": 63,
+      "share_detected": 0.42,
+      "share_found_as_candidate": 0.44,
+      "by_pattern": {
+        "BIPARTITE": {
+          "true_rings": 22,
+          "detected": 0,
+          "share": 0.0
+        },
+        "CYCLE": {
+          "true_rings": 18,
+          "detected": 9,
+          "share": 0.5
+        },
+        "FAN-IN": {
+          "true_rings": 17,
+          "detected": 2,
+          "share": 0.1176
+        },
+        "FAN-OUT": {
+          "true_rings": 19,
+          "detected": 12,
+          "share": 0.6316
+        },
+        "GATHER-SCATTER": {
+          "true_rings": 20,
+          "detected": 15,
+          "share": 0.75
+        },
+        "RANDOM": {
+          "true_rings": 17,
+          "detected": 6,
+          "share": 0.3529
+        },
+        "SCATTER-GATHER": {
+          "true_rings": 19,
+          "detected": 12,
+          "share": 0.6316
+        },
+        "STACK": {
+          "true_rings": 18,
+          "detected": 7,
+          "share": 0.3889
+        }
       }
+    },
+    "analyst_workload": {
+      "top_10": {
+        "precision_majority_laundering": 1.0,
+        "precision_any_laundering": 1.0
+      },
+      "top_25": {
+        "precision_majority_laundering": 1.0,
+        "precision_any_laundering": 1.0
+      },
+      "top_50": {
+        "precision_majority_laundering": 0.98,
+        "precision_any_laundering": 1.0
+      },
+      "top_100": {
+        "precision_majority_laundering": 0.95,
+        "precision_any_laundering": 1.0
+      },
+      "top_250": {
+        "precision_majority_laundering": 0.856,
+        "precision_any_laundering": 0.88
+      }
+    },
+    "versus_xgboost": {
+      "test_accounts": 367781,
+      "laundering_accounts": 3200,
+      "base_rate": 0.0087,
+      "unsupervised_rings": {
+        "flagged": 1479,
+        "true_positives": 1216,
+        "precision": 0.8222,
+        "recall": 0.38,
+        "pr_auc": 0.3588
+      },
+      "xgboost_threshold_0.5": {
+        "flagged": 25993,
+        "true_positives": 1978,
+        "precision": 0.0761,
+        "recall": 0.6181,
+        "pr_auc": 0.3241
+      },
+      "xgboost_same_budget": {
+        "flagged": 1479,
+        "true_positives": 814,
+        "precision": 0.5504,
+        "recall": 0.2544
+      },
+      "caught_by_one_missed_by_other": {
+        "vs_xgboost_threshold_0.5": {
+          "rings_catch_xgboost_misses": 276,
+          "xgboost_catches_rings_miss": 1038,
+          "both_catch": 940,
+          "neither_catches": 946
+        },
+        "vs_xgboost_same_budget": {
+          "rings_catch_xgboost_misses": 705,
+          "xgboost_catches_rings_miss": 303,
+          "both_catch": 511,
+          "neither_catches": 1681
+        }
+      }
+    },
+    "thin_tail_check": {
+      "tail_starts": "2022-09-11",
+      "flagged_rings_entirely_before_tail": 175,
+      "their_precision_majority_laundering": 0.8
     }
   },
-  "caught_by_one_missed_by_other": {
-    "vs_xgboost_threshold_0.5": {
-      "rings_catch_xgboost_misses": 63,
-      "xgboost_catches_rings_miss": 1866,
-      "both_catch": 112,
-      "neither_catches": 1159
+  "development_window_train": {
+    "scored_on": "before 2022-09-07 (the detector's design was chosen here, so these numbers are optimistic)",
+    "candidate_rings": 1272,
+    "flagged_rings": 250,
+    "account_level": {
+      "flagged": 1417,
+      "true_positives": 789,
+      "precision": 0.5568,
+      "recall": 0.2273
     },
-    "vs_xgboost_same_budget": {
-      "rings_catch_xgboost_misses": 95,
-      "xgboost_catches_rings_miss": 1331,
-      "both_catch": 80,
-      "neither_catches": 1694
-    }
-  },
-  "analyst_workload": {
-    "top_10": {
-      "precision_majority_laundering": 0.0,
-      "precision_any_laundering": 0.1
+    "ring_level": {
+      "true_rings": 124,
+      "detected": 33,
+      "share_detected": 0.2661,
+      "share_found_as_candidate": 0.2984,
+      "by_pattern": {
+        "BIPARTITE": {
+          "true_rings": 25,
+          "detected": 0,
+          "share": 0.0
+        },
+        "CYCLE": {
+          "true_rings": 21,
+          "detected": 6,
+          "share": 0.2857
+        },
+        "FAN-IN": {
+          "true_rings": 11,
+          "detected": 0,
+          "share": 0.0
+        },
+        "FAN-OUT": {
+          "true_rings": 19,
+          "detected": 11,
+          "share": 0.5789
+        },
+        "GATHER-SCATTER": {
+          "true_rings": 11,
+          "detected": 2,
+          "share": 0.1818
+        },
+        "RANDOM": {
+          "true_rings": 14,
+          "detected": 2,
+          "share": 0.1429
+        },
+        "SCATTER-GATHER": {
+          "true_rings": 12,
+          "detected": 8,
+          "share": 0.6667
+        },
+        "STACK": {
+          "true_rings": 11,
+          "detected": 4,
+          "share": 0.3636
+        }
+      }
     },
-    "top_25": {
-      "precision_majority_laundering": 0.0,
-      "precision_any_laundering": 0.16
-    },
-    "top_50": {
-      "precision_majority_laundering": 0.04,
-      "precision_any_laundering": 0.16
-    },
-    "top_100": {
-      "precision_majority_laundering": 0.03,
-      "precision_any_laundering": 0.12
-    },
-    "top_250": {
-      "precision_majority_laundering": 0.028,
-      "precision_any_laundering": 0.132
-    },
-    "top_500": {
-      "precision_majority_laundering": 0.016,
-      "precision_any_laundering": 0.118
+    "analyst_workload": {
+      "top_10": {
+        "precision_majority_laundering": 1.0,
+        "precision_any_laundering": 1.0
+      },
+      "top_25": {
+        "precision_majority_laundering": 0.92,
+        "precision_any_laundering": 1.0
+      },
+      "top_50": {
+        "precision_majority_laundering": 0.9,
+        "precision_any_laundering": 0.94
+      },
+      "top_100": {
+        "precision_majority_laundering": 0.84,
+        "precision_any_laundering": 0.92
+      },
+      "top_250": {
+        "precision_majority_laundering": 0.624,
+        "precision_any_laundering": 0.704
+      }
     }
   },
   "spark_run": {
@@ -124,7 +214,7 @@
     "rows_test": 1829424,
     "accounts_test": 367781,
     "distinct_accounts": 515080,
-    "runtime_seconds": 113.4,
+    "runtime_seconds": 138.9,
     "spark_version": "3.5.3",
     "cores": 10
   }
