@@ -10,7 +10,8 @@ IBM's AMLworld generator. It is not real bank data.
 ## Results
 
 All numbers below are produced by this code and stored in [`results/metrics.json`](results/metrics.json) and
-[`results/agent_eval.json`](results/agent_eval.json). They are measured on the held-out **test window**
+[`results/agent_eval.json`](results/agent_eval.json) (Claude) and
+[`results/agent_eval_ollama.json`](results/agent_eval_ollama.json) (local model). They are measured on the held-out **test window**
 (Sep 7 onward, 1,829,424 transfers, 367,781 accounts, 3,200 of them laundering = 0.87%).
 
 | | Unsupervised ring detector (no labels) | XGBoost (trained on labels) |
@@ -46,16 +47,19 @@ pattern type (49 of the 50 match a labeled laundering attempt).
 
 | | Pattern named correctly |
 |---|---|
+| Claude (`claude-opus-5-5`) | 24 of 49 (49.0%) |
 | Local model through Ollama (`llama3.2` 3B, 4-bit) | 7 of 49 (14.3%) |
 | Fixed rules on the ring's shape ([`rule_based_pattern`](src/graph.py)) | 25 of 49 (51.0%) |
-| Claude | not run yet (needs an API key) |
 
-All 50 reports were valid: every one read the ring's transfers through a tool call and cited only real
-transfer ids. But the small local model is a poor investigator; it names the right pattern less often
-than seven lines of fixed rules, and its reports sometimes describe transfers that are not in the data.
-That is the honest result for a 3B model on a laptop. Even the rules reach only 51%, because the
-detector often recovers part of a ring (the currency-hopping part), and a part of a scatter-gather can
-look like a fan-out.
+With both models all 50 reports were valid: every one read the ring's transfers through a tool call and
+cited only real transfer ids. Claude names the pattern about as often as seven lines of fixed rules (24
+against 25), so on the label alone the LLM adds nothing; what it adds is the written report. The small
+local model is far worse, and its reports sometimes describe transfers that are not in the data.
+
+Nothing gets past about 50%. The likely reason is that the detector often recovers only part of a ring
+(the currency-hopping part), and the part can have a different shape from the whole. Claude labeled 31
+of the 49 rings fan-out; 7 of those match true fan-in rings and 4 match gather-scatter rings. The agent
+labels the transfers it is shown, while the truth label describes the whole ring.
 
 ![Demo app](docs/app.png)
 
@@ -157,8 +161,9 @@ streamlit run src/app.py          # Step 6: demo
 pytest                            # 27 tests
 ```
 
-The investigator uses Claude when `ANTHROPIC_API_KEY` is set in `.env` (copy `.env.example`), otherwise
-a local Ollama model. The demo app needs only the JSON files in `results/`, which are committed.
+The investigator uses Claude when `ANTHROPIC_API_KEY` is set in `.env` (copy `.env.example`), or when
+you are signed in with `ant auth login` and set `INVESTIGATOR_BACKEND=claude`. Otherwise it uses a local
+Ollama model. The demo app needs only the JSON files in `results/`, which are committed.
 
 ## Layout
 

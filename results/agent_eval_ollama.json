@@ -1,0 +1,11 @@
+{
+  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "rings_investigated": 50,
+  "valid_reports": 50,
+  "reports_that_read_the_transfers": 50,
+  "rings_with_a_true_pattern": 49,
+  "agent_pattern_correct": 7,
+  "agent_pattern_accuracy": 0.1429,
+  "rule_baseline_correct": 25,
+  "rule_baseline_accuracy": 0.5102
+}

@@ -3,7 +3,7 @@
   "ring_id": "R0001",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0001-T01",
@@ -14,22 +14,24 @@
     "R0001-T06",
     "R0001-T07"
    ],
-   "summary": "The ring R0001 exhibits a Scatter-Gather pattern, where the source account 800195070 sends to multiple middle accounts (8001253F0, 800043990, 80012A760, 80016A6F0, 80016BEA0, and 8001B8810), which then send to a final destination account. The amounts transferred range from \u20ac1993.91 to \u20ac14198.31.",
-   "evidence": "The transfers show that the source account 800195070 sends to multiple middle accounts, with each middle account sending to the same final destination account (not shown in this data).",
-   "recommended_action": "Further investigation is required to identify the final destination account and determine the full extent of the money laundering activity."
+   "summary": "Between 2022-09-08 18:27 and 2022-09-12 12:05 (about 90 hours), account 800195070 sent 7 ACH transfers totalling about USD 74,261 to 7 different accounts. The transfers were in Euro and US Dollar. None of the 7 receiving accounts sent money back or to each other inside the ring.",
+   "evidence": "All 7 transfers come from the same sender, 800195070, and each goes to a different account: 8001866E0 (EUR 13,690.05 / USD 16,041.77, T01), 8001253F0 (EUR 7,425.99 / USD 8,701.65, T02), 800043990 (USD 9,340.72, T03), 80012A760 (USD 1,993.91, T04), 80016A6F0 (EUR 12,116.84 / USD 14,198.31, T05), 80016BEA0 (EUR 6,639.07 / USD 7,779.55, T06) and 8001B8810 (EUR 13,829.37 / USD 16,205.03, T07). The receivers only receive inside the ring, so this is one-to-many dispersal (fan-out). Across the whole period, 800195070 sent about USD 527,273 but received only about USD 34,375. Compared with all accounts, it is in the top 1% for number of different recipients (10), self-transfers, number of currencies used and hours active, and in the top 4% for total money sent. It also pays by ACH, cheque and credit card. The detector gave the ring its highest score, 1.0.",
+   "recommended_action": "Escalate 800195070 for enhanced due diligence. Find where its outgoing money comes from, given how little it receives, and look at its 2 self-transfers and its largest transaction (about USD 404,986). Review the 7 receiving accounts (8001866E0, 8001253F0, 800043990, 80012A760, 80016A6F0, 80016BEA0, 8001B8810), including what they do with the money after receiving it, and check whether they share owners or other links. Consider filing a SAR if no legitimate business reason for the payments is found."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-OUT"
  },
  {
   "ring_id": "R0002",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0002-T01",
@@ -43,48 +45,31 @@
     "R0002-T09",
     "R0002-T10"
    ],
-   "summary": "The ring R0002 exhibits a Scatter-Gather pattern, where one account (8001C97D0) sends money to multiple accounts, and those middle accounts then send the same amount to a single final account (800240940).",
-   "evidence": "The transfers show that 8001C97D0 sent money to several different accounts, including 8001D6FF0, 80014F7B0, 80010F3C0, 8001B12D0, and 8001B8810. These middle accounts then sent the same amount to a single final account, 800240940.",
-   "recommended_action": "Further investigation is required to determine the true nature of this ring and its potential for money laundering."
+   "summary": "Between 2022-09-10 15:36 and 2022-09-14 15:19, account 8001C97D0 sent 10 ACH transfers totalling about USD 107,145 to 10 different accounts. Nine were in Euro and one was in US Dollar. None of the 10 receiving accounts sent money anywhere inside the ring.",
+   "evidence": "All 10 transfers come from 8001C97D0, and each goes to a different account: 8000F9470 (EUR 8,215.15), 8001D6FF0 (EUR 13,338.33), 80014F7B0 (USD 6,468.88), 80010F3C0 (EUR 1,001.16), 8001B12D0 (EUR 12,122.42), 8001B8810 (EUR 15,783.57), 8000440E0 (EUR 2,024.91), 800240940 (EUR 9,460.73), 800063990 (EUR 9,865.79) and 80027BA60 (EUR 14,104.7). The transfers arrive one at a time over about 96 hours, all by ACH. Each receiving account gets money only from 8001C97D0 and sends nothing on inside the ring, which is a one-to-many fan-out. Across the whole period, 8001C97D0 is in the top 1% of all accounts for number of transactions, number of outgoing transfers, number of distinct recipients (16), number of currencies and active hours. It is also in the top 2% for total money sent (about USD 4.78M) and for number of payment formats (5).",
+   "recommended_action": "Escalate 8001C97D0 for enhanced due diligence. Find out where its funds came from: it sent about USD 4.78M but received only about USD 816K in this period. Review the KYC records of the 10 receiving accounts and check whether any of them are linked to each other. Trace what each receiving account did with the money after these transfers, outside this ring, to see whether it was layered further. Consider filing a suspicious activity report."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-OUT"
  },
  {
   "ring_id": "R0003",
   "valid": true,
   "report": {
-   "pattern": "CYCLE",
+   "pattern": "GATHER-SCATTER",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0003-T01",
-    "R0003-T03",
-    "R0003-T07",
-    "R0003-T08",
-    "R0003-T10",
-    "R0003-T11",
-    "R0003-T12",
-    "R0003-T14",
-    "R0003-T16",
-    "R0003-T17",
+    "R0003-T04",
     "R0003-T18",
     "R0003-T19",
     "R0003-T20",
     "R0003-T21",
-    "R0003-T22",
-    "R0003-T23",
-    "R0003-T24",
-    "R0003-T25",
-    "R0003-T26",
-    "R0003-T27",
-    "R0003-T28",
-    "R0003-T29",
-    "R0003-T30",
-    "R0003-T31",
     "R0003-T32",
     "R0003-T33",
     "R0003-T34",
@@ -95,31 +80,35 @@
     "R0003-T39",
     "R0003-T40",
     "R0003-T41",
-    "R0003-T42"
+    "R0003-T42",
+    "R0003-T07"
    ],
-   "summary": "The ring R0003 exhibits a cycle pattern where money moves from one account to another and back again. This suggests a high risk of money laundering.",
-   "evidence": "The transfers show a clear cycle pattern, with some accounts sending money to others and then receiving it back in the same transaction or in subsequent transactions. For example, R0003-T01 shows 811D80C30 sending money to 80B0C3F40, while R0003-T03 shows 80B0C3F40 sending money back to 811D80C30.",
-   "recommended_action": "Further investigation is required to determine the source and destination of the funds in this ring."
+   "summary": "Account 811B6E170 acted as a hub. From 7 to 14 Sep 2022 it received 6 inbound ACH transfers from 6 different accounts, about $43.1K in total. Between 14 and 17 Sep it sent 10 outbound ACH transfers to 10 different accounts, about $87.8K in total. Separately, the ring contains one very large transfer: $10.38M (38.95M SAR) from 811D80C30 to 811A67510 on 7 Sep.",
+   "evidence": "Gather phase: 811B6E170 received money from 8000E1590 (T04, $4,019.54), 811B9B110 (T18, $4,830.72), 811DCA9B0 (T19, $3,428.16), 8000DB3C0 (T20, $18,714.85), 811D80C30 (T21, $9,370.64) and 811A4DBD0 (T32, $2,748.11). These total $43,112.02 and arrived between 7 and 14 Sep. Scatter phase: after the last inbound transfer, 811B6E170 sent 10 transfers to 10 different accounts (T33\u2013T42, between 14 Sep 14:24 and 17 Sep 09:39): 811DCA680, 8000DB3C0, 814965B00, 811B88600, 80B0C3F40, 811A67510, 811B9B110, 811B9B160, 8000E1590 and 811DCA9B0. These total $87,822.27, ranging from $3,465.92 to $14,136.67. All inbound transfers came before all outbound ones, which is the gather-then-scatter order. The hub sent out about twice what it received inside this ring. That gap is not explained by the transfers here; its account profile shows $136K sent and $43K received across all its activity in the period. Its profile also puts it in the top 1% of all accounts for fan-in, fan-out, number of currencies and active hours. Some accounts appear on both sides of the hub (8000DB3C0, 8000E1590, 811B9B110, 811DCA9B0), so money may be flowing back round through the hub. Other features: 811A4DBD0 only sends, paying 12 accounts (T06\u2013T32), and so looks like an upstream source. 811D80C30 sent one ACH transfer of $10,384,749.57 (T07) to 811A67510, which is more than 96% of the ring's $10.72M total. 811D80C30's profile puts it in the top 1% of all accounts for total outflow and largest single transfer.",
+   "recommended_action": "Escalate for enhanced due diligence on hub 811B6E170. Find out where the extra ~$45K it sent out came from, and check who owns the 10 accounts it paid. As a priority, review the $10.38M ACH transfer (R0003-T07) from 811D80C30 to 811A67510: get the source of funds and the relationship between the two account holders, and consider holding funds or filing a SAR. Also look at 811A4DBD0, which only sends (12 recipients), as a possible source of funds. Check the accounts that both paid the hub and were paid by it (8000DB3C0, 8000E1590, 811B9B110, 811DCA9B0) for links to each other or shared ownership."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "GATHER-SCATTER"
  },
  {
   "ring_id": "R0004",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "GATHER-SCATTER",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0004-T01",
     "R0004-T02",
     "R0004-T03",
-    "R0004-T04",
     "R0004-T05",
+    "R0004-T04",
     "R0004-T06",
     "R0004-T07",
     "R0004-T08",
@@ -134,15 +123,17 @@
     "R0004-T17",
     "R0004-T18"
    ],
-   "summary": "The ring R0004 exhibits a Scatter-Gather pattern, where multiple accounts send to one central account (80154AAF0), and that same central account sends to several other accounts. The transfers involve various currencies, including Euro, US Dollar, Australian Dollar, Yuan, and Euro again.",
-   "evidence": "The evidence for this pattern is the consistent flow of funds from multiple accounts to 80154AAF0, followed by the transfer of funds from 80154AAF0 to several other accounts. This pattern suggests a potential money laundering scheme.",
-   "recommended_action": "Further investigation is required to determine the nature and extent of the alleged money laundering activity. It is recommended that law enforcement agencies and financial regulatory bodies conduct a thorough examination of the ring's transactions and account relationships."
+   "summary": "Hub account 80154AAF0 received four Euro ACH payments totalling about USD 37,034 from 801E76F80, 80087EA60, 800EF7C00 and 801485510 between 7 and 8 Sep 2022. Between 8 and 11 Sep 2022 it sent 14 ACH payments totalling about USD 123,522 to 14 different accounts that do not otherwise transact in the ring. The payments were in four currencies (EUR, USD, AUD, CNY).",
+   "evidence": "Gather: four accounts each sent one payment to 80154AAF0 and nothing else in the ring: T01 (801E76F80, EUR 9,588.26 / USD 11,235), T02 (80087EA60, EUR 1,796.77 / USD 2,105), T03 (800EF7C00, EUR 8,989.95 / USD 10,534) and T05 (801485510, EUR 11,229.81 / USD 13,159). Scatter: 80154AAF0 then sent T04 and T06\u2013T18 to 14 separate receivers that only receive. Examples are T10 (USD 19,848.07 to 80192CF70), T09 (EUR 15,839.90 / USD 18,561 to 801EE5CA0), T18 (USD 16,896.52 to 80010C0B0) and T17 (CNY 91,564.18 / USD 13,671 to 80079AFA0). The outflows (about USD 123.5k) are more than three times the in-ring inflows (USD 37.0k), so the hub must have been funded from somewhere outside this ring. The hub's account profile is in the top 1\u20132% of all accounts for fan-out (15), fan-in (4), number of currencies (4), self-transfers (9) and total outflow (about USD 9.11M across all its activity). Every transfer was ACH, and the whole sequence took about 104 hours.",
+   "recommended_action": "Treat 80154AAF0 as the primary subject. Find out where the money for its roughly USD 9.1M total outflow and its 9 self-transfers came from, and consider restricting the account while that review runs. Run KYC/source-of-funds checks on the four feeder accounts (801E76F80, 80087EA60, 800EF7C00, 801485510). Trace onward movement from the 14 receivers, starting with the largest: 80192CF70, 801EE5CA0, 80010C0B0, 80079AFA0, 80069EE60 and 800C5D910. Consider filing a SAR."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "GATHER-SCATTER"
  },
  {
@@ -150,20 +141,22 @@
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
-   "risk_level": "high",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0005-T01",
     "R0005-T02"
    ],
-   "summary": "Ring R0005 exhibits a FAN-OUT pattern, where one account (8000E43B0) sends to two different accounts (8000E43B1 and 8001B4210).",
-   "evidence": "The transfers show that 8000E43B0 sent $4390.96 in Bitcoin to 8000E43B1, and $4393.54 in Euros to 8001B4210.",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions."
+   "summary": "Account 8000E43B0 sent two ACH transfers at the same minute (2022-09-11 15:22) to two different accounts, 8000E43B1 and 8001B4210. Together they were worth about USD 8,784.50. The two transfers were in different currencies (Bitcoin and Euro) but almost identical in USD value. Neither receiving account sends any money on within the ring.",
+   "evidence": "R0005-T01: 8000E43B0 sent 0.37 BTC (USD 4,390.96) to 8000E43B1. R0005-T02: 8000E43B0 sent EUR 3,749.45 (USD 4,393.54) to 8001B4210. Both were ACH and have the same timestamp, 2022-09-11 15:22:00. One sender paying several different receivers, with no transfers back or onward, is a fan-out. Points of concern: the amount was split into two near-equal halves (only USD 2.58 apart), both were sent at the same moment, and two currencies were used, which puts 8000E43B0 in the top 1% of accounts for number of currencies. 8000E43B0 had no incoming transfers in this period, and the ring has only 2 transfers with a total value under USD 9,000.",
+   "recommended_action": "Find out where the funds in 8000E43B0 came from, since it shows no incoming transfers in this period. Check whether the near-equal split across BTC and EUR fits a legitimate business purpose. Review the KYC records and later activity of the receiving accounts 8000E43B1 and 8001B4210 to see whether they move the funds on. Escalate to a SAR if further splitting or layering appears."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "STACK"
  },
  {
@@ -173,28 +166,29 @@
    "pattern": "SCATTER-GATHER",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0006-T01",
     "R0006-T02",
-    "R0006-T03",
-    "R0006-T04",
-    "R0006-T05",
-    "R0006-T06",
     "R0006-T07",
     "R0006-T08",
-    "R0006-T09",
-    "R0006-T10",
     "R0006-T11",
+    "R0006-T10",
+    "R0006-T05",
+    "R0006-T01",
+    "R0006-T03",
+    "R0006-T04",
+    "R0006-T06",
+    "R0006-T09",
     "R0006-T12"
    ],
-   "summary": "The ring R0006 exhibits a scatter-gather pattern, where one account (8018BB080) sends to multiple accounts, and those middle accounts send to a final account. The transfers involve significant amounts of money, including $9863.48, $15802.78, $19189.53, $3640.97, $5232.49, $4172.21, $3782.75, $4639.62, and $18888.26.",
-   "evidence": "The transfers show a clear pattern of scatter-gather, where the source account (8018BB080) sends to multiple accounts, and those middle accounts send to a final account (8001B7DB0). This pattern is indicative of money laundering activity.",
-   "recommended_action": "Further investigation is required to determine the full extent of the ring's activities. It is recommended that law enforcement agencies conduct a thorough examination of the ring's transactions and identify any other potential money laundering schemes."
+   "summary": "Between 2022-09-07 and 2022-09-10, account 8018BB080 sent 9 ACH transfers in USD and EUR to 9 different accounts. Three of those recipients (801EF79E0, 8018B5A10, 8001B7DB0) each sent one transfer on to the same account, 801A655B0, which received $24,713.70 in total. The ring moved $125,248.27 in 12 transfers over about 92 hours.",
+   "evidence": "Scatter: 8018BB080 paid 801EF79E0 EUR 15,802.78 (~$18,517.44, T02), 8018B5A10 EUR 3,228.20 (~$3,782.75, T07) and 8001B7DB0 EUR 3,959.45 (~$4,639.62, T08). Gather: 801EF79E0 paid 801A655B0 $15,480.79 (T11), 8018B5A10 paid 801A655B0 $4,000.42 (T10), and 8001B7DB0 paid 801A655B0 $5,232.49 (T05). Two of these onward payments followed the incoming EUR transfers by less than a day and changed currency from EUR to USD (T07 to T10: about 4.7 hours; T02 to T11: about 2.3 days). Some details do not fit a simple pass-through. T05 (2022-09-08 14:24) came before 8001B7DB0 received T08 (2022-09-09 14:17), and it was larger than T08. T10 ($4,000.42) was also slightly larger than T07 (~$3,782.75). So these middle accounts may have had other funds. 8018BB080 also paid six accounts that did not send anything onward within the ring: 800473820 $9,863.48 (T01), 801998160 $19,189.53 (T03), 8010D6C80 $3,640.97 (T04), 8016A8DE0 $4,172.21 (T06), 800A8E530 $18,888.26 (T09) and 800118660 $17,840.31 (T12). That is a wider fan-out from the same source. The detector score is 1.0.",
+   "recommended_action": "Escalate for enhanced due diligence on source 8018BB080 and collecting account 801A655B0. Find the original source of 8018BB080's funds and check where 801A655B0 sent the money afterwards. Review the three middle accounts (801EF79E0, 8018B5A10, 8001B7DB0): check their other activity, especially the funds 8001B7DB0 used for T05 before T08 arrived, and the EUR-to-USD conversions. Review the six other recipients of 8018BB080 (800473820, 801998160, 8010D6C80, 8016A8DE0, 800A8E530, 800118660) for onward transfers outside this ring. Consider filing a SAR if no legitimate business reason is found."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "SCATTER-GATHER"
  },
  {
@@ -204,28 +198,31 @@
    "pattern": "SCATTER-GATHER",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0007-T01",
     "R0007-T02",
     "R0007-T03",
+    "R0007-T05",
+    "R0007-T07",
+    "R0007-T01",
     "R0007-T04",
-    "R0007-T07"
+    "R0007-T06"
    ],
-   "summary": "The ring R0007 exhibits a Scatter-Gather pattern, where one account (80B1BF360) sends to multiple accounts, and those middle accounts send to a final account. The transfers show that 80B1BF360 sent a total of $4010.95 to 4 different accounts, with the largest amount going to 8002B5EE0 ($16519.44).",
-   "evidence": "The evidence for this pattern is shown in the transfers: R0007-T01 (80B1BF360 to 80D52AE50), R0007-T02 (80B1BF360 to 80C4CCF20), R0007-T03 (80B1BF360 to 8002B5EE0), R0007-T04 (80B1BF360 to 81071A7F0), and R0007-T07 (8002B5EE0 to 80C5219E0).",
-   "recommended_action": "Further investigation is required to determine the nature of this ring and its potential money laundering activities. It is recommended that law enforcement agencies review the transactions and accounts involved in this pattern."
+   "summary": "Over about 48 hours (2022-09-07 03:31 to 2022-09-09 03:51), source account 80B1BF360 sent ACH payments in Euro, Yen, US Dollar and Yuan to five different accounts, totalling about USD 42,140. Two of those recipients, 80C4CCF20 and 8002B5EE0, then passed funds on to the same final account, 80C5219E0, which received USD 22,441.19 in total. The other three recipients (80D52AE50, 81071A7F0, 80B1BF2C0) made no further transfers inside the ring.",
+   "evidence": "Scatter leg: 80B1BF360 sent JPY 1,159,774.63 (USD 11,003.55) to 80C4CCF20 (T02) and USD 16,519.44 to 8002B5EE0 (T03). Gather leg: 80C4CCF20 sent EUR 7,592.63 (USD 8,896.92) to 80C5219E0 (T05), and 8002B5EE0 sent EUR 11,558.68 (USD 13,544.27) to 80C5219E0 (T07). Both middle accounts moved the money on in a different currency (Yen to Euro, USD to Euro). 80C4CCF20 passed on about 81% of what it got, 32 hours later. 8002B5EE0 passed on about 82% of what it got, about 38.5 hours later. The forwarded amounts are lower than the incoming USD values, so they are not straight pass-throughs. The other transfers from 80B1BF360 were T01 (EUR 4,010.95, USD 4,699.96, to 80D52AE50), T04 (EUR 5,284.60, USD 6,192.41, to 81071A7F0) and T06 (CNY 24,945.61, USD 3,724.56, to 80B1BF2C0). They make the scatter wider, but their recipients do not pay the final account, so they are a plain fan-out. Only 2 of the 5 middle accounts converge, so this is a partial scatter-gather with extra fan-out branches. Four currencies, a short 48-hour window and a detector score of 1.0 support a high risk rating.",
+   "recommended_action": "Escalate for enhanced due diligence. Start with source 80B1BF360 (where its funds came from and whether it has a business reason to pay five parties in four currencies within 48 hours) and final account 80C5219E0 (who owns it and what happened to the USD 22,441.19 after it arrived). Check how much of the incoming funds 80C4CCF20 and 8002B5EE0 kept and why they converted currency before sending to the same beneficiary. Review the activity of 80D52AE50, 81071A7F0 and 80B1BF2C0 outside this ring to see if they also send on to 80C5219E0 or accounts linked to it. Consider filing a SAR if no legitimate reason is documented."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "SCATTER-GATHER"
  },
  {
   "ring_id": "R0008",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "GATHER-SCATTER",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0008-T01",
@@ -236,15 +233,17 @@
     "R0008-T06",
     "R0008-T07"
    ],
-   "summary": "The ring R0008 exhibits a Scatter-Gather pattern, where one source account (801E11270) sends to several middle accounts, and those middle accounts send to a final destination account. The transfers involve multiple currencies and amounts.",
-   "evidence": "The evidence for this pattern is shown in the transfers:\n\nR0008-T01: 8002DBAE0 -> 801E11270 (12481.21 Euro)\nR0008-T02: 800604EA0 -> 801E11270 (12983.78 Euro)\nR0008-T03: 801E11270 -> 8017A0600 (2067.37 Euro)\nR0008-T04: 801E11270 -> 80FA75C10 (13889.75 Swiss Franc)\nR0008-T05: 801E11270 -> 80C27CCE0 (2289.07 US Dollar)\nR0008-T06: 801E11270 -> 804F86260 (642656.11 Rupee)\nR0008-T07: 801E11270 -> 804324EF0 (628969.09 Yen)",
-   "recommended_action": "Further investigation is required to determine the nature of this ring and its potential money laundering activities."
+   "summary": "Hub account 801E11270 received two Euro ACH payments (about USD 29,839 in total) from 8002DBAE0 and 800604EA0 between 9 and 12 Sep 2022. Between 12 and 15 Sep 2022 it sent five ACH payments (about USD 34,609 in total) to five different accounts in four currencies: EUR, CHF, USD, INR and JPY.",
+   "evidence": "Gather: R0008-T01 (8002DBAE0 -> 801E11270, EUR 12,481.21 / USD 14,625.28) and R0008-T02 (800604EA0 -> 801E11270, EUR 12,983.78 / USD 15,214.18). Scatter by the same hub: R0008-T03 to 8017A0600 (EUR 2,067.37 / USD 2,422.51), R0008-T04 to 80FA75C10 (CHF 13,889.75 / USD 15,180.05), R0008-T05 to 80C27CCE0 (USD 2,289.07), R0008-T06 to 804F86260 (INR 642,656.11 / USD 8,750.29) and R0008-T07 to 804324EF0 (JPY 628,969.09 / USD 5,967.45). Only 801E11270 both receives and sends. The other accounts are pure senders or pure receivers, which is the gather-scatter shape. The outflows began about 9 hours after the second inflow and ended within 3.5 days. Over the whole period, the hub's profile is in the top 1% of all accounts for fan-out (6), number of currencies (5), self-transfers (4) and active hours. Its total outflow (USD 43,492) is larger than its total inflow (USD 29,839).",
+   "recommended_action": "Put enhanced review on hub 801E11270. Find out where the roughly USD 4,770 it sent in this ring beyond what it received here came from, and why it made 4 self-transfers. Check whether the switch from Euro inflows to CHF, INR and JPY outflows matches any stated business purpose. Get KYC on the senders 8002DBAE0 and 800604EA0 and on the five receivers, starting with 80FA75C10 (USD 15,180). Consider filing a SAR."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "GATHER-SCATTER"
  },
  {
@@ -259,25 +258,31 @@
     "R0009-T03",
     "R0009-T04",
     "R0009-T05",
+    "R0009-T08",
+    "R0009-T09",
+    "R0009-T10",
+    "R0009-T11",
+    "R0009-T12",
     "R0009-T06",
     "R0009-T07"
    ],
-   "summary": "The ring R0009 exhibits a Scatter-Gather pattern, where one account (8093BA230) sends to multiple accounts, and those middle accounts then send to the same final account (803B8BFC0).",
-   "evidence": "Transfers R0009-T01 through R0009-T07 show the source account 8093BA230 sending to different middle accounts, which in turn send to the destination account 803B8BFC0.",
-   "recommended_action": "Further investigation is required to determine the legitimacy of these transactions and potential money laundering activity."
+   "summary": "Between 7 and 10 Sep 2022, account 8093BA230 sent ACH payments to five middle accounts (80DA6F420, 80D955860, 80D634110, 800340470, 81223EDF0), about USD 59,949 in total. Each of these five accounts then sent one Yen payment to the same final account, 803B8BFC0, about USD 55,406 in total. 8093BA230 also sent USD 13,861.92 to 80236ED50 and USD 16,906.10 (in CAD) to 8098DA930. Neither of those two accounts sent the money on inside the ring.",
+   "evidence": "Scatter: 8093BA230 paid 80DA6F420 USD 1,338.15 (T01), 80D955860 EUR 12,583.90 / USD 14,745.61 (T02), 80D634110 USD 11,203.17 (T03), 800340470 USD 17,647.84 (T04) and 81223EDF0 INR 1,102,720.64 / USD 15,014.44 (T05), all between 7 and 8 Sep. Gather: on 9 and 10 Sep each of the same five accounts paid 803B8BFC0 exactly once, all in Yen: USD 1,325.26 (T08), 12,879.06 (T09), 10,612.86 (T10), 15,855.73 (T11) and 14,733.51 (T12). Each middle account passed on 87% to 99% of what it received, within about 1 to 2 days. Inside the ring, each middle account has exactly one sender (8093BA230) and one receiver (803B8BFC0). Money entered in USD, EUR and INR and all left in JPY, which fits layering through currency conversion. Two more payments from 8093BA230, T06 (USD 13,861.92 to 80236ED50) and T07 (CAD 22,304.22 / USD 16,906.10 to 8098DA930), add to the fan-out but did not move on within the ring. The ring's detector score is 1.0.",
+   "recommended_action": "Escalate for enhanced due diligence on source account 8093BA230 and final account 803B8BFC0: check who owns and controls them and whether they are linked. Review the five pass-through accounts (80DA6F420, 80D955860, 80D634110, 800340470, 81223EDF0) as possible mule accounts. Also review 80236ED50 and 8098DA930 for later onward transfers outside this ring. Consider filing a SAR and placing holds or monitoring on 803B8BFC0."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "SCATTER-GATHER"
  },
  {
   "ring_id": "R0010",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0010-T01",
@@ -288,15 +293,17 @@
     "R0010-T06",
     "R0010-T07"
    ],
-   "summary": "The ring R0010 exhibits a Scatter-Gather pattern, where the source account 80EB1E930 sends money to multiple middle accounts (808E06810, 8110882E0, 800360060, 80B91CD20, 811C16680, 808C1A610), and these middle accounts then send money to a final destination account.",
-   "evidence": "The transfers show that the source account sends money to multiple middle accounts, and the middle accounts send money to a single final destination account. This pattern is indicative of a Scatter-Gather scheme, where the ring uses multiple layers to launder money.",
-   "recommended_action": "Further investigation is required to determine the full extent of the money laundering activity in this ring."
+   "summary": "Account 80EB1E930 sent seven ACH transfers worth about USD 104,752 in total to seven different accounts. The transfers went out over 38.8 hours, from 2022-09-08 11:19 to 2022-09-10 02:09, and were paid in four currencies: Yen, US Dollar, Euro and UK Pound. None of the seven receiving accounts sent money on to another account in the ring.",
+   "evidence": "All seven transfers come from 80EB1E930, and each goes to a different account: T01 to 8045A70E0 (JPY 1,535,493.32, about USD 14,568), T02 to 808E06810 (USD 17,625.65), T03 to 8110882E0 (EUR 14,635.16, about USD 17,149), T04 to 800360060 (EUR 6,398.44, about USD 7,498), T05 to 80B91CD20 (EUR 15,757.84, about USD 18,465), T06 to 811C16680 (USD 19,845.21) and T07 to 808C1A610 (GBP 7,433.54, about USD 9,602). Each receiver gets money only from 80EB1E930 and sends nothing on inside the ring, so this is a single-source fan-out. Each transfer is between about USD 7,500 and 19,845, and none is a round number. The account profile for 80EB1E930 puts it in the top 1% of all accounts for fan-out (7), number of currencies (5) and self-transfers (7). Its recorded inflow is only about USD 47.56, compared with about USD 104,752 sent out. The data does not show where the outgoing funds came from.",
+   "recommended_action": "1. Escalate 80EB1E930 for enhanced due diligence. 2. Find where the roughly USD 104,752 it sent came from: check its 7 self-transfers and any funding outside this period, since its recorded inflow is only about USD 47.56. 3. Ask why the payments were split across JPY, USD, EUR and GBP. 4. Review the seven receiving accounts (8045A70E0, 808E06810, 8110882E0, 800360060, 80B91CD20, 811C16680, 808C1A610) for onward transfers outside the ring and for links between them. 5. Consider holds on these accounts or filing a SAR, depending on what the review finds."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "GATHER-SCATTER"
  },
  {
@@ -304,20 +311,22 @@
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
-   "risk_level": "high",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0011-T01",
     "R0011-T02"
    ],
-   "summary": "Ring R0011 exhibits a FAN-OUT pattern, where one account (804584340) sends to two different accounts (8045842A0 and 800425D10).",
-   "evidence": "The transfers show that 804584340 sent 6137669.83 USD to 8045842A0 on 2022-09-10, and 3795.96 USD to 800425D10 on 2022-09-11.",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions."
+   "summary": "Account 804584340 sent ACH payments to two different accounts over about 28 hours: 6,137,669.83 Yen (about USD 58,232.16) to 8045842A0 on 2022-09-10, then USD 3,795.96 to 800425D10 on 2022-09-11. Together these total about USD 62,028.12. Neither receiving account sends money anywhere inside the ring.",
+   "evidence": "Both transfers start at the same account, 804584340, and go to two different accounts (8045842A0 and 800425D10). Inside the ring, the source receives nothing and the receivers send nothing, so this is a one-to-many fan-out. Two things about the source are unusual: it sent in two currencies (Yen and USD), and it made one transfer to itself. This period's sending total of about USD 63,352 is far above what it received (about USD 14,144). Most of the money went in one large Yen transfer (T01). The fan-out is small, with only 2 receivers, so the evidence is limited, even though the detector gave the ring a score of 1.0.",
+   "recommended_action": "Find out where the money in 804584340 came from, given that it sent about USD 63k but received only about USD 14k in this period. Check why it made the cross-currency Yen ACH payment of about USD 58k to 8045842A0, and what it did with the transfer to itself. Review what 8045842A0 and 800425D10 did next with the money to see whether it was layered further. Escalate if the source of funds can't be documented."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "BIPARTITE"
  },
  {
@@ -340,22 +349,23 @@
     "R0012-T11",
     "R0012-T12"
    ],
-   "summary": "The ring R0012 exhibits a Scatter-Gather pattern, where the source account 8111CA220 sends money to multiple middle accounts (80EDE0B20, 803F63CA0, 807A67850, 808F66DC0, 800516840), which then send it to the final destination account 80CCC1960.",
-   "evidence": "The transfers show a clear pattern of money moving from the source account to multiple middle accounts, and then to the final destination account. This is consistent with a Scatter-Gather pattern, where the middle accounts act as intermediaries to launder the money.",
-   "recommended_action": "Further investigation is required to determine the full extent of the money laundering activity in this ring."
+   "summary": "Between 8 and 9 Sep 2022, source account 8111CA220 sent six ACH transfers worth USD 31,728.03 in total to six middle accounts, in Euro, Swiss Franc, Yen, US Dollar and Yuan. Between 10 and 12 Sep 2022, each of those six middle accounts sent one ACH transfer in Brazil Real to the same final account, 80CCC1960, for a total of USD 31,816.41. The whole ring ran for about 86 hours, and the detector gave it a score of 1.0.",
+   "evidence": "Scatter leg (T01-T06): 8111CA220 sent to 802716DD0 (USD 8,466.33 in EUR), 80EDE0B20 (USD 1,529.63 in CHF), 803F63CA0 (USD 2,911.89 in JPY), 807A67850 (USD 3,169.08), 808F66DC0 (USD 7,678.05 in CNY) and 800516840 (USD 7,973.05 in EUR). Gather leg (T07-T12): the same six accounts each sent once to 80CCC1960, all in Brazil Real: 802716DD0 sent USD 8,225.24, 80EDE0B20 sent USD 1,478.06, 803F63CA0 sent USD 2,908.46, 807A67850 sent USD 2,667.14, 808F66DC0 sent USD 7,386.62 and 800516840 sent USD 9,150.89. Each middle account has exactly one sender (8111CA220) and one receiver (80CCC1960). 8111CA220 receives nothing in the ring, and 80CCC1960 sends nothing. For most middle accounts the amount passed on is close to the amount received, and every one forwarded its money 1 to 2.5 days after receiving it. Two amounts do not line up: 807A67850 passed on about USD 500 less than it received, and 800516840 passed on about USD 1,178 more than it received. In total, about USD 88 more reached 80CCC1960 than left 8111CA220. Every leg used ACH, and all of the money was converted from five different currencies into Brazil Real before it reached 80CCC1960.",
+   "recommended_action": "Escalate for enhanced due diligence on source 8111CA220 and beneficiary 80CCC1960, including who owns them and whether they are linked. Review the six middle accounts (802716DD0, 80EDE0B20, 803F63CA0, 807A67850, 808F66DC0, 800516840) as possible mule accounts, and check what other money moves in and out of them, especially 800516840, which sent more than it received from 8111CA220. Think about holding or monitoring outgoing payments from 80CCC1960, and file a SAR if the review does not find a legitimate reason for these flows."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "SCATTER-GATHER"
  },
  {
   "ring_id": "R0013",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0013-T01",
@@ -373,15 +383,17 @@
     "R0013-T13",
     "R0013-T14"
    ],
-   "summary": "The ring R0013 exhibits a Scatter-Gather pattern, where the source account (808D6F2D0) sends money to multiple middle accounts, and those middle accounts then send it to a single final account. The amounts transferred range from $5587.92 to $19410.96.",
-   "evidence": "The transfers show that the source account is sending money to various middle accounts, including 804189CD0, 808157020, 80B5B1FA0, 803ECD370, 80FBB04F0, 80E4F94A0, 807759540, 80639B830, 806238AD0, 80054DF50, 809C46E10, 8006CEA40, and 8051C37E0. These middle accounts then send money to a single final account, 807AD3140.",
-   "recommended_action": "Further investigation is required to determine the true nature of this ring and its potential connection to money laundering."
+   "summary": "Between 2022-09-07 18:38 and 2022-09-11 09:42 (about 87 hours), account 808D6F2D0 sent 14 ACH transfers totalling about USD 176,444.72 to 14 different accounts. The transfers were in 6 currencies: Euro, US Dollar, UK Pound, Yen, Swiss Franc and Ruble. None of the 14 receiving accounts sent money back or to each other inside the ring.",
+   "evidence": "All 14 transfers (R0013-T01 to T14) come from the same sender, 808D6F2D0, and each one goes to a different account that receives only that one payment within the ring. That is a one-to-many FAN-OUT. Each payment is between USD 2,060.32 (T09, 160,301.32 RUB to 80639B830) and USD 19,410.96 (T12 to 809C46E10). None is a round number. The largest are T12 (USD 19,410.96 to 809C46E10), T04 (EUR 15,690.03, about USD 18,385.32, to 80B5B1FA0) and T14 (EUR 15,333.27, about USD 17,967.27, to 8051C37E0). The payments are spread out at roughly one every few hours instead of being sent all at once. The sender's account profile puts it in the top 1% of all accounts for fan-out (14), number of currencies (6) and self-transfers (11). Its total recorded incoming funds are only USD 72.42, compared with USD 176,444.72 sent out, so this data does not show where the money came from.",
+   "recommended_action": "1. Escalate 808D6F2D0 for enhanced due diligence. Find out where its USD 176K of outgoing funds came from, given that only USD 72.42 of incoming funds is recorded, and review its 11 self-transfers.\n2. Identify the owners of the 14 receiving accounts (80054DF50, 8006CEA40, 803ECD370, 804189CD0, 8051C37E0, 806238AD0, 80639B830, 807759540, 807AD3140, 808157020, 809C46E10, 80B5B1FA0, 80E4F94A0, 80FBB04F0) and trace where each one moved the money next, looking for later layering or consolidation.\n3. Consider a temporary hold on outgoing payments from 808D6F2D0 and file a SAR if the source of funds cannot be explained."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-OUT"
  },
  {
@@ -389,47 +401,57 @@
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
-   "risk_level": "high",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0014-T01",
     "R0014-T02"
    ],
-   "summary": "Ring R0014 exhibits a FAN-OUT pattern, where one account (804D02430) sends to two different accounts (804C167F0 and 8006757B0).",
-   "evidence": "The transfers show that 804D02430 sent 315933.36 Rupees to 804C167F0 (R0014-T01) and 13195.17 Euros to 8006757B0 (R0014-T02).",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions."
+   "summary": "Account 804D02430 sent money to two different accounts over about 86 hours, for a total of USD 19,763.57. It sent 315,933.36 Rupee (USD 4,301.69) to 804C167F0 on 2022-09-07, then 13,195.17 Euro (USD 15,461.88) to 8006757B0 on 2022-09-11. Both payments were ACH.",
+   "evidence": "804D02430 is the only sender in the ring. It sends to 2 accounts and receives from none inside the ring. Each recipient (804C167F0 and 8006757B0) receives from 804D02430 only and sends nothing back. This one-to-many shape is a fan-out. The sender's profile shows no incoming funds this period (out_share 1.0) and two flags: its number of currencies is in the top 1% (Rupee and Euro), and its self-transfers are in the top 2% (1 self-transfer). This is a weak fan-out. There are only two recipients and two transfers, and the total is modest, so the risk is rated medium even though the detector score is 1.0.",
+   "recommended_action": "Find out where 804D02430's funds came from, since it has no incoming transfers this period, and review its self-transfer. Check whether 804C167F0 and 8006757B0 moved the money on after receiving it. Confirm why one account paid out in two currencies, Rupee and Euro. If no legitimate business reason is found, escalate for enhanced due diligence."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-IN"
  },
  {
   "ring_id": "R0015",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "GATHER-SCATTER",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0015-T01",
     "R0015-T02",
     "R0015-T03",
-    "R0015-T04",
     "R0015-T05",
     "R0015-T06",
     "R0015-T07",
-    "R0015-T08"
+    "R0015-T09",
+    "R0015-T10",
+    "R0015-T11",
+    "R0015-T04",
+    "R0015-T08",
+    "R0015-T12",
+    "R0015-T13",
+    "R0015-T14"
    ],
-   "summary": "The ring R0015 exhibits a Scatter-Gather pattern, where multiple accounts send money to the same final account (80F576BB0). The amounts transferred range from $2743.61 to $79665580.74.",
-   "evidence": "The transfers show that 80D4AFD60, 804671B60, 80E58F320, 807FE16D0, 806069F30, 80A03A470, 803C83D60, and 80911C350 all sent money to 80F576BB0. Additionally, 80F576BB0 also sent large amounts of money to 8080B4A60 and 808F60800.",
-   "recommended_action": "Further investigation is required to determine the source of the funds and the intended recipient of the large amount transferred on R0015-T08."
+   "summary": "Between 2022-09-08 and 2022-09-12, nine accounts sent small USD ACH payments to hub account 80F576BB0. Together these payments came to about $98.4k, and each was between $2.7k and $18.4k. The hub sent money out to five other accounts in EUR, INR, USD and CNY. One of those payments, 67,986,606.57 EUR (about $79.67M) to 8080B4A60, is roughly 800 times larger than everything the hub received in this ring.",
+   "evidence": "Money came in to 80F576BB0 from nine different senders, all USD ACH: 80D4AFD60 $2,743.61 (T01), 804671B60 $16,008.34 (T02), 80E58F320 $7,421.67 (T03), 806069F30 $11,069.23 (T05), 80A03A470 $15,912.02 (T06), 803C83D60 $18,384.19 (T07), 807982140 $4,799.40 (T09), 805EC2490 $18,395.29 (T10) and 80911C350 $3,632.19 (T11). The same hub paid out to five different receivers: 807FE16D0 13,755.13 EUR (~$16.1k, T04), 8080B4A60 67,986,606.57 EUR (~$79.67M, T08), 805C0E8F0 1,084,383.79 INR (~$14.8k, T12), 8006F7210 $10,384.60 USD (T13) and 808F60800 61,539.58 CNY (~$9.2k, T14). None of the senders receive money inside the ring, and none of the receivers send any. 80F576BB0 is the only account that both receives and sends, which makes this a gather-scatter through one hub. The hub's profile is in the top 1% of all accounts for fan-in, total outflow, largest single transfer, number of currencies and number of self-transfers. Across the whole period it sent $79.7M out but received only about $137k.",
+   "recommended_action": "Escalate 80F576BB0 for enhanced due diligence and consider holding or restricting the account. Start with T08: find the source of the funds behind the ~$79.67M EUR transfer to 8080B4A60, since the hub's recorded inflows cannot account for it, and review 8080B4A60's onward activity. Check the KYC records and any links between the nine senders and the other four receivers (807FE16D0, 805C0E8F0, 8006F7210, 808F60800). Also review the hub's self-transfers and its currency conversions. Consider filing a SAR."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "GATHER-SCATTER"
  },
  {
@@ -437,20 +459,22 @@
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
-   "risk_level": "high",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0016-T01",
     "R0016-T02"
    ],
-   "summary": "Ring R0016 exhibits a FAN-OUT pattern, where one account (80079AE10) sends to two different accounts (80098DC70 and 8007C2A40).",
-   "evidence": "The transfers show that 80079AE10 sent \u20ac8335.39 to 80098DC70 on 2022-09-08 08:39:00 (R0016-T01) and \u00a515908.60 to 8007C2A40 on 2022-09-10 11:50:00 (R0016-T02).",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions."
+   "summary": "Account 80079AE10 sent money to two different accounts over about 51 hours between 2022-09-08 and 2022-09-10, for a total of USD 12,142.54. Both payments were ACH and went out in two different currencies (Euro and Yuan). Neither receiving account sent anything on inside the ring.",
+   "evidence": "R0016-T01: 80079AE10 paid 80098DC70 EUR 8,335.39 (USD 9,767.27) by ACH on 2022-09-08 08:39. R0016-T02: 80079AE10 paid 8007C2A40 CNY 15,908.60 (USD 2,375.27) by ACH on 2022-09-10 11:50. One source sends to several distinct receivers, which is a fan-out. Within the ring, 80079AE10 only sends money. In the wider data it also has one transfer to itself, and it is in the top 1% of accounts for number of currencies used (2) and the top 2% for self-transfers. The ring is very small: only two outgoing transfers and a modest total amount. That is why the risk is medium even though the detector's score is 1.0.",
+   "recommended_action": "Check who owns 80079AE10, where its funds came from, and what its self-transfer was, since it sends money out but receives nothing in this period. Check whether 80098DC70 and 8007C2A40 forward the funds to other accounts outside this ring, and look for any shared ownership among the three accounts. Raise to high risk only if onward layering or more fan-out activity turns up."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-IN"
  },
  {
@@ -458,20 +482,22 @@
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
-   "risk_level": "high",
+   "risk_level": "low",
    "evidence_transfer_ids": [
     "R0017-T01",
     "R0017-T02"
    ],
-   "summary": "Ring R0017 exhibits a FAN-OUT pattern, where one account (802D07110) sends to two different accounts (800852F80 and 802DBBA10).",
-   "evidence": "The transfers show that 802D07110 sent $1360.03 to 800852F80 on 2022-09-07 09:15:00 (R0017-T01) and $1566.49 to 802DBBA10 on 2022-09-09 21:05:00 (R0017-T02).",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions."
+   "summary": "Account 802D07110 sent ACH payments to two different accounts over about 60 hours: 1,360.03 USD to 800852F80 on 2022-09-07 and 1,566.49 EUR (1,835.59 USD) to 802DBBA10 on 2022-09-09. The two transfers total 3,195.62 USD. Neither receiving account sends money anywhere inside the ring.",
+   "evidence": "Both transfers come from the same account, 802D07110, and go to two different receivers, 800852F80 (R0017-T01) and 802DBBA10 (R0017-T02). That is a one-to-many fan-out. No money comes back to the sender and the receivers do not pass it on. The fan-out is very small, with only 2 receivers and moderate amounts. Its share of 802D07110's activity is also small: the account received 14,926.64 USD in this period but sent only 3,195.62 USD out. The sender's profile has some unusual features: 2 currencies (top 1%), a self-transfer (top 2%), a peak of 5 transfers in one hour (top 5%), and use of 4 payment formats. The detector gave this ring a score of 1.0. The transfers alone do not strongly point to laundering.",
+   "recommended_action": "Do a light review of 802D07110. Find out where its 14,926.64 USD of incoming funds came from and why it made a self-transfer. Check whether 800852F80 and 802DBBA10 have known links to the sender, such as shared ownership or regular supplier payments. Escalate only if more fan-out transfers appear or the incoming funds turn out to be suspicious. Otherwise, monitor the account."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-IN"
  },
  {
@@ -479,49 +505,53 @@
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
-   "risk_level": "high",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0018-T01",
     "R0018-T02"
    ],
-   "summary": "Ring R0018 exhibits a FAN-OUT pattern, where one account (80093B290) sends to two different accounts (80098A3D0 and 8009541B0).",
-   "evidence": "The transfers show that 80093B290 sent 11335.43 Euro to 80098A3D0 on 2022-09-07 02:39:00 (R0018-T01), and 3161.24 US Dollar to 8009541B0 on 2022-09-10 08:54:00 (R0018-T02).",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions."
+   "summary": "Account 80093B290 sent ACH payments to two different accounts over 78 hours: 11,335.43 EUR (13,282.67 USD) to 80098A3D0 on 2022-09-07 and 3,161.24 USD to 8009541B0 on 2022-09-10, totalling 16,443.91 USD. Neither recipient sent money back or on to anyone else inside the ring.",
+   "evidence": "Both transfers come from the same account, 80093B290, and go to two different accounts (R0018-T01 to 80098A3D0, R0018-T02 to 8009541B0). That one-to-many shape is a fan-out. 80093B290 receives nothing inside the ring (out_share 1.0). Its profile shows it uses more currencies than 99% of accounts (2 currencies: EUR and USD) and makes more self-transfers than 98% of accounts (1 self-transfer). This is only a weak fan-out: there are two recipients, two transfers, and the amounts are modest and not round. The detector gave it a score of 1.0, but that rests on very little activity, so I've rated it medium rather than high.",
+   "recommended_action": "Find out where 80093B290's funds came from, since no inbound transfers appear in the ring, and review its self-transfer. Check whether 80098A3D0 and 8009541B0 move the money on outside the ring, and look for more payments from 80093B290 to other accounts after 2022-09-10. Escalate to high and consider a SAR if more recipients or onward layering turn up."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "SCATTER-GATHER"
  },
  {
   "ring_id": "R0019",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
-   "risk_level": "high",
+   "pattern": "FAN-OUT",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0019-T01",
     "R0019-T02",
     "R0019-T03"
    ],
-   "summary": "The ring R0019 exhibits a Scatter-Gather pattern. The source account 80255E6A0 sends to three different middle accounts: 80098A3D0, 802561BA0, and 80255E9C0. These middle accounts then send the same amount to a final destination account.",
-   "evidence": "The transfers show that the ring R0019 is sending money from one set of accounts to another, with no clear indication of legitimate business activity or other explanations for the transactions.",
-   "recommended_action": "Further investigation is required to determine the nature and purpose of these transactions. This may include reviewing additional financial data, conducting interviews with individuals involved in the ring, and analyzing other relevant information."
+   "summary": "Between 2022-09-07 23:11 and 2022-09-09 22:00 (about 47 hours), account 80255E6A0 sent three ACH transfers totalling about USD 45,100 to three different accounts: 80098A3D0, 802561BA0 and 80255E9C0. None of the three receivers sent money on inside the ring, and 80255E6A0 received nothing inside the ring.",
+   "evidence": "All three transfers come from the same sender, 80255E6A0, and each goes to a different receiver: R0019-T01 sent EUR 9,808.16 (USD 11,493.04) to 80098A3D0, R0019-T02 sent USD 32,540.39 to 802561BA0, and R0019-T03 sent USD 1,066.67 to 80255E9C0. One account paying several accounts, with no onward or return flows, is a fan-out. 80255E6A0's profile shows it only sends (out_share 1.0, no incoming transfers). Two of its features are unusual compared with all accounts: it uses two currencies (top 1%) and it made one transfer to itself (top 2%). The amounts vary a lot and none are round numbers. The ring is small (3 transfers, about USD 45k), but the detector gave it the maximum score of 1.0.",
+   "recommended_action": "Run a due-diligence review of 80255E6A0. Find out where its funds came from (it received nothing inside this ring), check its self-transfer, and check why it paid in both EUR and USD. Check what the three receivers did with the money after these transfers, especially 802561BA0, which received USD 32,540.39. Check whether they forwarded it or withdrew it quickly. Consider filing a SAR if the sender's activity doesn't match its customer profile."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "SCATTER-GATHER"
  },
  {
   "ring_id": "R0020",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0020-T01",
@@ -529,43 +559,47 @@
     "R0020-T03",
     "R0020-T04"
    ],
-   "summary": "The ring R0020 exhibits a Scatter-Gather pattern, where one account (8009D3030) sends to multiple accounts (80655B290, 8013FD400, 807081420, and 8048F5FC0), and these middle accounts send the funds to a final destination.",
-   "evidence": "The transfers show that 8009D3030 sent $1553049.89 to 80655B290, $10775.67 to 8013FD400, $13257.33 to 807081420, and $6620.34 to 8048F5FC0.",
-   "recommended_action": "Further investigation is required to determine the final destination of these funds."
+   "summary": "Between 2022-09-07 04:58 and 2022-09-10 04:29 (about 71.5 hours), account 8009D3030 sent four ACH transfers worth USD 51,751.66 in total, in three currencies, to four different accounts: 80655B290, 8013FD400, 807081420 and 8048F5FC0. None of the four receiving accounts sent money on within the ring, and 8009D3030 received nothing within the ring.",
+   "evidence": "All four transfers come from the same account, 8009D3030, and each goes to a different receiver. T01: 1,553,049.89 Ruble (USD 19,961.05) to 80655B290. T02: USD 10,775.67 to 8013FD400. T03: USD 13,257.33 to 807081420. T04: 6,620.34 Euro (USD 7,757.60) to 8048F5FC0. That is one sender paying several accounts, which is a fan-out. None of the amounts are round numbers, all four used ACH, and the payments were spread over three days. The profile for 8009D3030 puts its fan-out (4) in the top 5% of all accounts, and its currency count (3) and self-transfer count (3) in the top 1%. It received nothing in this period.",
+   "recommended_action": "Find out where 8009D3030's funds came from, since it received nothing in this period, and review its 3 self-transfers, which may be currency conversions. Run KYC checks on the four receiving accounts (80655B290, 8013FD400, 807081420, 8048F5FC0) and trace where they sent the money after receiving it. Escalate to a SAR review if the onward flows or the funding source cannot be explained."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-OUT"
  },
  {
   "ring_id": "R0021",
   "valid": true,
   "report": {
-   "pattern": "FAN-OUT",
+   "pattern": "RANDOM",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0021-T01",
     "R0021-T02"
    ],
-   "summary": "Ring R0021 exhibits a FAN-OUT pattern, where one account (800C15DD0) sends to two different accounts (801FFD3E0 and 80D3B56B0).",
-   "evidence": "The transfers show that 800C15DD0 sent \u20ac25,646,600.04 to 801FFD3E0 (R0021-T01), and 801FFD3E0 then sent $28,560,386.09 to 80D3B56B0 (R0021-T02).",
-   "recommended_action": "Further investigation is required to determine the nature of this ring's activities."
+   "summary": "Ring R0021 moved about USD 58.6M in total along a three-account chain within 7.3 hours on 2022-09-10. Account 800C15DD0 sent EUR 25,646,600.04 (USD 30,052,261.60) to 801FFD3E0, which then sent USD 28,560,386.09 to 80D3B56B0. The money changed currency at the middle account and never returned to the sender.",
+   "evidence": "R0021-T01 (02:03, ACH, 800C15DD0 -> 801FFD3E0, EUR 25.65M = USD 30.05M) is followed 7.3 hours later by R0021-T02 (09:20, ACH, 801FFD3E0 -> 80D3B56B0, USD 28.56M). This is a one-hop-at-a-time chain A -> B -> C with no transfer back to 800C15DD0, so it is a RANDOM chain and not a CYCLE. The amount sent on is about 95% of the amount received, and the currency changed from EUR to USD at the middle account, which is typical of a pass-through layering step. The profile of intermediary 801FFD3E0 shows total inflow and outflow, mean and max amount, and currency count in the top 1% of all accounts. It also has one self-transfer (top 2%). Each of its counterparty counts is exactly 1.",
+   "recommended_action": "Escalate for enhanced due diligence on 801FFD3E0 as the pass-through account. Get KYC records, the business purpose and documents for the EUR-to-USD conversion, and details of its self-transfer. Trace where the funds at 800C15DD0 came from and where the funds at 80D3B56B0 went next, to find the rest of the chain. Account for the roughly USD 1.49M difference between the amount received and the amount sent on. Consider a SAR filing and holds on the accounts while the review is pending."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "RANDOM"
  },
  {
   "ring_id": "R0022",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "GATHER-SCATTER",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0022-T01",
@@ -591,22 +625,24 @@
     "R0022-T21",
     "R0022-T22"
    ],
-   "summary": "The ring R0022 exhibits a Scatter-Gather pattern, where multiple accounts send to one hub account (8043A0FB0), and that same hub then sends to several others.",
-   "evidence": "Transfers from accounts 80E8D9DE0, 80A5F9F20, 800D0F970, 80C33DAC0, 80B9B49F0, 80BAE7420, 80C05E250, 80603F590, 8027DF560, 80F091410, 8043A6650, 8110FA000, 80813F2F0, 800D21FF0, 806DD7B70, 805E120A0, 80D6271B0, 80FFF4150, 802F78670, 8095526B0, 8026687E0, 809320130",
-   "recommended_action": "Further investigation is required to determine the nature of this ring and its potential money laundering activities."
+   "summary": "From 10 to 14 Sep 2022, 8 accounts sent ACH payments into hub account 8043A0FB0, about USD 37.46M in total. This included two very large credits: USD 24,573,024.75 from 80C33DAC0 and USD 12,834,538.11 from 80C05E250. From 14 to 18 Sep, the same hub sent 14 smaller ACH payments to 14 different accounts, about USD 108K in total, in USD, EUR, GBP and RUB.",
+   "evidence": "Gather phase: T01\u2013T08 are 8 transfers into 8043A0FB0 from 8 different senders (80E8D9DE0, 80A5F9F20, 800D0F970, 80C33DAC0, 80B9B49F0, 80BAE7420, 80C05E250, 80603F590), all ACH. Six are between USD 4.5K and 18K. T04 (USD 24.57M) and T07 (USD 12.83M) are far larger. Scatter phase: starting 14 hours after the last inflow, T09\u2013T22 are 14 payments from 8043A0FB0 to 14 different receivers, each between about USD 2.1K and 14.1K. Some are in other currencies: EUR in T12, T17 and T20, GBP in T13, and RUB 1,095,188.77 (about USD 14,076) in T15. No account other than the hub both sends and receives inside the ring, which fits a gather-scatter pattern. Hub profile: the account's activity is in the top 1% of all accounts for total inflow (USD 37.5M), fan-in (10), fan-out (15), number of currencies (4) and self-transfers (5). Total outflow across all its activity was only about USD 216K, so nearly all of the incoming USD 37.4M stays unaccounted for inside this ring.",
+   "recommended_action": "Escalate 8043A0FB0 for enhanced due diligence and consider a hold or restriction on the account. Find out where the USD 37.4M from 80C33DAC0 (T04) and 80C05E250 (T07) came from and whether it is legitimate. Trace where the hub sent those funds outside this ring, including its 5 self-transfers and its cash and cheque activity. Review the 14 receiving accounts, especially those paid in other currencies (8110FA000, 80813F2F0, 806DD7B70, 80D6271B0, 8095526B0), for further layering. Consider filing a SAR."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "GATHER-SCATTER"
  },
  {
   "ring_id": "R0023",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0023-T01",
@@ -625,15 +661,17 @@
     "R0023-T14",
     "R0023-T15"
    ],
-   "summary": "The ring R0023 exhibits a Scatter-Gather pattern, where the source account 809BFD6B0 sends money to multiple middle accounts (80DF1C220, 80A5DFA40, 80245C4A0, 808E0ED00, 80A478E10, 81038DCB0, 806DB4BA0, 8073DCDF0, 804409300, 80FE5ABE0, 805B0A6A0, 800DE5840, 80C3C2A60, 80BE64830, 8065B6980), and the middle accounts then send money to a single final account (804409300).",
-   "evidence": "The transfers show that the source account is sending money to multiple middle accounts, and the middle accounts are then sending money to a single final account. This pattern is indicative of a Scatter-Gather scheme, where the ring is trying to disguise the flow of money.",
-   "recommended_action": "Further investigation is required to determine the full extent of the ring's activities and to identify any potential money laundering schemes."
+   "summary": "Between 2022-09-07 02:41 and 2022-09-10 11:51 (about 81 hours), account 809BFD6B0 sent 15 ACH transfers totalling about USD 111,358 to 15 different accounts. Each receiving account got exactly one transfer and sent nothing back inside the ring. The payments went out in five currencies: US Dollar, Australian Dollar, Ruble, Yen and Shekel.",
+   "evidence": "All 15 transfers (R0023-T01 to T15) come from the single source 809BFD6B0, and each goes to a different account. Inside the ring the source receives nothing and the receivers send nothing, which is a pure fan-out. Amounts range from USD 1,435.57 (T15, 111,693.41 RUB to 8065B6980) to USD 16,797.07 (T07, 1,306,879.37 RUB to 806DB4BA0). Other large payments are T09 (USD 15,761.97 in Yen to 804409300), T12 (USD 15,784.68 to 800DE5840) and T02 (USD 11,680.64 in AUD to 80A5DFA40). Over its whole activity this period, 809BFD6B0 sent about USD 120,382 and received only about USD 40,702. Compared with all accounts it is in the top 1% for fan-out (16 counterparties), number of currencies (6) and self-transfers (15), and in the top 2% for total transaction count (45). Paying 15 one-off recipients in 5 currencies within about 3.5 days is consistent with spreading funds out to break up a larger balance.",
+   "recommended_action": "Escalate 809BFD6B0 for enhanced due diligence. Identify the sources of its roughly USD 40.7K of incoming funds, review its 15 self-transfers, and find out why it sends money in multiple foreign currencies (RUB, JPY, AUD, ILS). Pull KYC and onward activity for the 15 recipient accounts, starting with the largest: 806DB4BA0, 800DE5840, 804409300 and 80A5DFA40. Check whether these accounts move the funds on or send them to common destinations outside the ring. Consider filing a SAR and placing monitoring holds on the source account."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-OUT"
  },
  {
@@ -641,27 +679,29 @@
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
-   "risk_level": "high",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0024-T01",
     "R0024-T02"
    ],
-   "summary": "Ring R0024 exhibits a FAN-OUT pattern, where one account (8046427D0) sends to two different accounts (800E3D880 and 804642640).",
-   "evidence": "The transfers show that 8046427D0 sent \u20ac15,065.13 to 800E3D880 (R0024-T01) and \u00a548,914.30 to 804642640 (R0024-T02).",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions."
+   "summary": "Account 8046427D0 sent money to two different accounts within 6 minutes on 2022-09-08, both by ACH and each in a different currency. It sent 15,065.13 EUR (USD 17,653.07) to 800E3D880 and 489,814.30 JPY (USD 4,647.19) to 804642640, for a total of USD 22,300.26. Neither recipient sends anything onward inside the ring.",
+   "evidence": "In this ring, only 8046427D0 sends money, and only 800E3D880 and 804642640 receive it. That is one sender paying several recipients, which is the FAN-OUT pattern. Both payments happened between 21:42 (R0024-T01) and 21:48 (R0024-T02), and they were split across two currencies (EUR and JPY). In this period, 8046427D0's profile shows USD 22,300 going out against only USD 816 coming in. The profile also flags two unusual features: its number of currencies is in the top 1% of accounts, and its number of self-transfers is in the top 2%. The pattern is small, with only two recipients and two transfers, so the risk is rated medium rather than high.",
+   "recommended_action": "Find out where 8046427D0 got the money for its USD 22,300 in outgoing payments, since only USD 816 came in during this period. Review its self-transfer and the reason it paid in both EUR and JPY. Run KYC (know-your-customer) checks on recipients 800E3D880 and 804642640, and trace where they sent the funds next to see if the fan-out continues beyond this ring. Escalate to a SAR (suspicious activity report) review if the funds have no legitimate commercial explanation."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-IN"
  },
  {
   "ring_id": "R0025",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "GATHER-SCATTER",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0025-T01",
@@ -684,15 +724,17 @@
     "R0025-T18",
     "R0025-T19"
    ],
-   "summary": "The ring R0025 has a scatter-gather pattern, where the central account 808B1C350 receives funds from multiple sources and then sends them to other accounts.",
-   "evidence": "The transfers show that 808B1C350 is receiving funds from various accounts (R0025-T01, R0025-T02, R0025-T03, R0025-T04, R0025-T05, R0025-T06, R0025-T07) and then sending them to other accounts (R0025-T08, R0025-T09, R0025-T10, R0025-T11, R0025-T12, R0025-T13, R0025-T14, R0025-T15, R0025-T16, R0025-T17, R0025-T18, R0025-T19).",
-   "recommended_action": "Further investigation is required to determine the source of the funds and the intended recipient of the funds."
+   "summary": "Between 7 and 10 Sep 2022, hub account 808B1C350 received 7 ACH transfers in USD, totalling $82,984.11, from 7 different accounts. Between 10 and 14 Sep 2022, the same account sent 12 ACH transfers, worth $138,441.91 in USD terms, to 12 different accounts. Some of these outgoing payments were in EUR and AUD. All 19 transfers in the ring pass through 808B1C350.",
+   "evidence": "Gather phase: 80390F790 ($15,924.14, T01), 801253D80 ($15,081.26, T02), 80878BA20 ($6,791.69, T03), 80CE8FDA0 ($17,904.38, T04), 801C152A0 ($18,336.63, T05), 80832DDB0 ($3,483.11, T06) and 80391BE70 ($5,462.90, T07) each made one payment to 808B1C350. Scatter phase: every inbound payment had arrived before 808B1C350 began paying out. Its first outgoing transfer was T08 on 10 Sep at 21:56, and it then paid 12 different accounts through 14 Sep. The 12 recipients were 80ED3AC70 (EUR 4,849.72, about $5,682.82), 80A9D0C60 (AUD 18,103.39, about $12,813.84), 803724320 ($15,285.93), 80165CCB0 ($6,031.38), 802AD8DF0 (EUR 5,746.56), 80E029020 ($10,609.70), 8032CED30 ($15,696.55), 80BFF2510 ($8,614.94), 80429A1C0 ($14,189.54), 809F49D20 ($19,551.02), 8042CDD80 ($5,430.95) and 801085420 ($17,801.52). None of the senders received money inside the ring, and none of the recipients sent money onward inside it. 808B1C350 is the only account that both receives and sends, which makes it a single gather-then-scatter hub. Within the ring it paid out about $55k more than it took in. Its full profile shows $139,961.97 received overall, so the outflows are covered by other inbound funds as well. The hub's profile is in the top 1% for fan-in (9), fan-out (12), number of inbound transfers, self-transfers (3), number of currencies (3) and active hours. It also shows some cash and cheque activity. The detector score for this ring is 1.0.",
+   "recommended_action": "Prioritise 808B1C350 for review: consider a hold or enhanced monitoring, and request KYC and source-of-funds documents. Find out where the roughly $57k of inbound funds from outside this ring came from, along with its 3 self-transfers and its cash and cheque activity. Check how the 7 sending accounts are connected and where their money came from. Trace onward movement from the 12 recipients, prioritising the largest (809F49D20, 801085420, 8032CED30, 803724320) and the foreign-currency recipients (80ED3AC70, 802AD8DF0, 80A9D0C60). If the review does not explain the activity, consider filing a SAR."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "GATHER-SCATTER"
  },
  {
@@ -700,49 +742,53 @@
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
-   "risk_level": "high",
+   "risk_level": "low",
    "evidence_transfer_ids": [
     "R0026-T01",
     "R0026-T02"
    ],
-   "summary": "Ring R0026 exhibits a FAN-OUT pattern, where one account (8010D4FC0) sends to two different accounts: 80C981A10 and 8010E2D20.",
-   "evidence": "The transfers show that the source account 8010D4FC0 sent $110995.29 to 80C981A10 and $2698.50 to 8010E2D20.",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions."
+   "summary": "On 2022-09-08, account 8010D4FC0 sent two ACH payments to two different accounts within about 16 hours. It sent 110,995.29 MXN (about $5,249.72) to 80C981A10 and $2,698.50 to 8010E2D20, for a total of about $7,948.22.",
+   "evidence": "Both transfers come from the same account, 8010D4FC0, and go to two different receivers: R0026-T01 to 80C981A10 at 07:08 and R0026-T02 to 8010E2D20 at 23:15. Neither receiver sends money onward inside the ring, and 8010D4FC0 receives nothing in this period. That is a one-to-many fan-out. The profile of 8010D4FC0 flags two unusual features: it pays in two currencies, Mexican Peso and US Dollar (top 1% of accounts), and it has one self-transfer (top 2%). The fan-out is small (only 2 receivers), the total is modest, and the amounts are not round numbers. The detector gave the ring a score of 1.0, but the transfers alone show only weak laundering signals.",
+   "recommended_action": "Review 8010D4FC0's self-transfer and why it pays in both MXN and USD, and check whether 80C981A10 and 8010E2D20 moved the money on outside this ring. Check whether 8010D4FC0 pays more receivers in other periods. If the payments have a business reason, such as cross-border supplier payments, close the case as low risk. Otherwise keep monitoring."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "STACK"
  },
  {
   "ring_id": "R0027",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
-   "risk_level": "high",
+   "pattern": "FAN-OUT",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0027-T01",
     "R0027-T02",
     "R0027-T03"
    ],
-   "summary": "The ring R0027 exhibits a Scatter-Gather pattern. The source account 80EBF1580 sends to three different middle accounts: 80145D800, 80EBF2480, and 80EBF12C0. These middle accounts then send the same amount to a final destination account.",
-   "evidence": "The transfers show that the ring R0027 is sending money from one set of accounts to another, with no clear indication of legitimate business activity or other explanations for the transactions.",
-   "recommended_action": "Further investigation is required to determine the nature and purpose of these transactions. This may include reviewing additional financial data, conducting interviews with individuals involved in the ring, and analyzing other relevant information."
+   "summary": "Account 80EBF1580 sent USD 56,680.49 in total to three different accounts (80145D800, 80EBF2480, 80EBF12C0) by ACH over about 33 hours, between 2022-09-08 10:11 and 2022-09-09 18:54. None of the three receivers sent money on inside the ring. Outside the ring, 80EBF1580 received only about USD 430.67 in this period.",
+   "evidence": "All three transfers come from the same account, 80EBF1580, and each goes to a different receiver: T01 sent USD 15,015.53 to 80145D800 (2022-09-08 10:11). T02 sent EUR 32,875.56 (about USD 38,523.04) to 80EBF2480 (2022-09-09 08:31). T03 sent EUR 2,681.32 (about USD 3,141.93) to 80EBF12C0 (2022-09-09 18:54). One sender paying several receivers, with no onward transfers, is a fan-out. The sender's profile shows USD 56,680.49 going out against only USD 430.67 coming in. Its use of more than one currency (USD and EUR) is in the top 1% of all accounts, and its self-transfer count is in the top 2%. None of the amounts are round numbers.",
+   "recommended_action": "Review 80EBF1580's funding: find where the roughly USD 56.7k came from, since inflows seen in this period (about USD 430.67) do not cover it, and look at its self-transfer. Check KYC and what the relationship is between 80EBF1580 and the three receivers (80145D800, 80EBF2480, 80EBF12C0), and why it switched from USD to EUR. Trace what the receivers did with the money after it arrived, starting with 80EBF2480, which got the largest payment (about USD 38.5k). Escalate to a SAR if the funding source or the business reason cannot be explained."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-IN"
  },
  {
   "ring_id": "R0028",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0028-T01",
@@ -754,15 +800,17 @@
     "R0028-T07",
     "R0028-T08"
    ],
-   "summary": "The ring R0028 exhibits a Scatter-Gather pattern, where the source account 80C8966E0 sends money to multiple middle accounts (801C7C860, 80F519ED0, 8014EA0D0, 806D3C9E0, 80A6A9B40, 803421B00, 80DADEFF0), and these middle accounts then send the money to a final destination account (no single final destination account identified).",
-   "evidence": "The transfers show that the source account 80C8966E0 sends money to multiple middle accounts, and these middle accounts then send the money to different final destinations. This pattern is indicative of a Scatter-Gather scheme, where the ring attempts to disguise the flow of funds by using multiple intermediaries.",
-   "recommended_action": "Further investigation is required to identify the final destination accounts and to determine the full extent of the ring's activities."
+   "summary": "Account 80C8966E0 sent 8 ACH transfers totalling about USD 1,336,047 to 8 different accounts between 2022-09-09 18:41 and 2022-09-13 12:57. It used three currencies (USD, EUR, CHF). None of the 8 receiving accounts sent money on inside the ring. One transfer, USD 1,247,008.84 to 80DADEFF0 (R0028-T08), makes up about 93% of the total.",
+   "evidence": "All 8 transfers come from 80C8966E0, and each goes to a different account: 80EE57F40 (USD 19,796.29), 801C7C860 (EUR 11,666.56 = USD 13,670.68), 80F519ED0 (CHF 16,114.69 = USD 17,611.68), 8014EA0D0 (EUR 5,620.46), 806D3C9E0 (EUR 2,539.57), 80A6A9B40 (EUR 16,305.14), 803421B00 (USD 9,291.80) and 80DADEFF0 (USD 1,247,008.84). No receiver sends anything inside the ring, so this is a fan-out with one source. The first seven transfers are small, between about USD 3k and 20k. The last one, to 80DADEFF0, is USD 1.25M. The source's profile is in the top 1% of all accounts for number of distinct receivers, number of currencies and self-transfers (4 self-transfers). It is in the top 3% for total amount sent. It received no money in the period.",
+   "recommended_action": "1. Escalate for enhanced due diligence on 80C8966E0: find out where its funds come from, since no incoming transfers were seen in this period, and check its 4 self-transfers. 2. Review 80DADEFF0 first, since it received USD 1,247,008.84, and trace where it moves that money next. 3. Check whether the other seven receivers (80EE57F40, 801C7C860, 80F519ED0, 8014EA0D0, 806D3C9E0, 80A6A9B40, 803421B00) are linked to each other or to the source. Also check whether money is later combined again outside this ring. 4. Consider filing a suspicious activity report (SAR)."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-OUT"
  },
  {
@@ -770,45 +818,47 @@
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
-   "risk_level": "high",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0029-T01",
     "R0029-T02"
    ],
-   "summary": "Ring R0029 exhibits a FAN-OUT pattern, where one account (810D8A060) sends to two different accounts: 810D94790 and 801658CE0.",
-   "evidence": "The transfers show that 810D8A060 sent 2877.2 Euro to 810D94790 (R0029-T01) and 17684.01 US Dollar to 801658CE0 (R0029-T02).",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions."
+   "summary": "Account 810D8A060 sent ACH payments to two different accounts on 2022-09-10, within 1.77 hours: EUR 2,877.20 (USD 3,371.46) to 810D94790 and USD 17,684.01 to 801658CE0. The ring totals USD 21,055.47. Neither receiving account sent anything onward inside the ring.",
+   "evidence": "Both transfers come from the same account, 810D8A060, and go to different receivers. R0029-T01 at 12:29 went to 810D94790 (EUR 2,877.20 / USD 3,371.46) and R0029-T02 at 14:15 went to 801658CE0 (USD 17,684.01). That is a one-to-many pattern. The sender's profile shows it only sends money: 10 outgoing transfers and none incoming, out_share 1.0, about USD 22,583 sent in total. Its use of 2 currencies is in the top 1% of all accounts, and its self-transfer count is in the top 2%. The two USD amounts are not round numbers. With only two receivers, this fan-out is small, and the data does not show what the receivers did with the money next.",
+   "recommended_action": "Find out where 810D8A060 got the roughly USD 22.6k it sent out, since no money came into this account during the period. Also check its self-transfer and its other outgoing payments, including the third fan-out counterparty, which is outside this ring. Trace what 810D94790 and 801658CE0 did with the funds after receiving them, and ask for the business reason behind the EUR and USD payments."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-IN"
  },
  {
   "ring_id": "R0030",
   "valid": true,
   "report": {
-   "pattern": "FAN-IN",
+   "pattern": "GATHER-SCATTER",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0030-T01",
     "R0030-T02",
     "R0030-T03",
     "R0030-T04",
     "R0030-T05",
     "R0030-T06",
     "R0030-T07",
+    "R0030-T11",
+    "R0030-T13",
+    "R0030-T15",
+    "R0030-T16",
+    "R0030-T01",
     "R0030-T08",
     "R0030-T09",
     "R0030-T10",
-    "R0030-T11",
     "R0030-T12",
-    "R0030-T13",
     "R0030-T14",
-    "R0030-T15",
-    "R0030-T16",
     "R0030-T17",
     "R0030-T18",
     "R0030-T19",
@@ -817,22 +867,24 @@
     "R0030-T22",
     "R0030-T23"
    ],
-   "summary": "The ring R0030 has a high risk of money laundering due to the large number of transactions flowing into a single account. The evidence transfer_ids show that multiple accounts are sending funds to one account, which is a characteristic of the FAN-IN pattern.",
-   "evidence": "The transfers show that several different accounts are sending funds to one account (803DE4A90), indicating a high risk of money laundering. This pattern is consistent with the FAN-IN pattern, where multiple sender accounts send funds to one recipient account.",
-   "recommended_action": "Further investigation is required to determine the source and destination of these funds. The case should be escalated to a senior analyst for review."
+   "summary": "Hub account 803DE4A90 received yen ACH payments from 10 accounts totalling about $1,072,297 between 2022-09-10 and 2022-09-13. Between 2022-09-07 and 2022-09-16 it sent 13 ACH payments totalling about $340,376 to 13 other accounts in 5 currencies (Yen, Euro, Ruble, US Dollar, Canadian Dollar). About $978,442 of the inflow came in a single payment from 80AA89060.",
+   "evidence": "Gather side: 10 accounts each paid only the hub 803DE4A90 in yen, once each: 8054D8C00 (T02, $7,478), 80C7D0E10 (T03, $1,690), 803C2EC60 (T04, $14,490), 80C905A50 (T05, $2,053), 803B2B200 (T06, $17,601), 8081C4F10 (T07, $18,161), 80AA89060 (T11, 103,127,796.64 JPY = $978,442), 804622AD0 (T13, $14,320), 80C527330 (T15, $10,618) and 80BA543E0 (T16, $7,443). Scatter side: the hub sent one payment each to 13 accounts that only receive within the ring. One payment came before the inflows: 803DFDED0 (T01, $3,200 on 2022-09-07). The other 12 came after the inflows began: 801C66F60 (T08, EUR 190,966.14 = $223,771), 80610E010 (T09, RUB, $3,953), 803DF4C30 (T10, $16,212), 8033DBB90 (T12, EUR, $2,512), 803F1D770 (T14, $13,592), 8023A3220 (T17, $14,478), 80EC55690 (T18, $2,219), 80D456820 (T19, $15,972), 80995DD70 (T20, CAD, $1,700), 80BE3FA80 (T21, $18,670), 8038CAD60 (T22, $9,625) and 802097E60 (T23, EUR, $14,472). No other account both sends and receives, so 803DE4A90 is the only hub. The money came in almost entirely in yen and went out in five currencies, all by ACH. The hub's profile puts it in the top 1% of all accounts for fan-in (15), fan-out (13), number of currencies (5), self-transfers (10) and active hours. It is also in the top 4% for total inflow ($1.11M). Within the ring, the hub received about $732K more than it sent on.",
+   "recommended_action": "Escalate hub 803DE4A90 for enhanced due diligence and consider filing a SAR. Find out where the roughly $732K not paid on inside the ring went, and check the hub's 10 self-transfers. Get source-of-funds documentation for 80AA89060's $978,442 yen payment (T11) and for 803DE4A90's EUR 190,966.14 payment (about $223,771) to 801C66F60 (T08). Review the other 9 sending accounts and 12 receiving accounts for shared ownership, and check whether they have activity outside this ring."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "GATHER-SCATTER"
  },
  {
   "ring_id": "R0031",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0031-T01",
@@ -852,46 +904,52 @@
     "R0031-T15",
     "R0031-T16"
    ],
-   "summary": "The ring R0031 exhibits a Scatter-Gather pattern, where the source account 805DB7F20 sends money to multiple middle accounts, and those middle accounts then send it to a single final account. The transfers involve various currencies and amounts.",
-   "evidence": "The evidence for this pattern includes the following transfers:\n\nR0031-T01: 8834.78 Euro from 805DB7F20 to 80E427DE0\nR0031-T02: 10064.89 Euro from 805DB7F20 to 801F99F20\nR0031-T03: 9254.38 US Dollar from 805DB7F20 to 80AEBD9D0\nR0031-T04: 8516.15 Shekel from 805DB7F20 to 8107E4020\nR0031-T05: 7578.7 Euro from 805DB7F20 to 81071EAA0\nR0031-T06: 12729.42 US Dollar from 805DB7F20 to 801D08580\nR0031-T07: 834985.93 Ruble from 805DB7F20 to 806FD7DE0\nR0031-T08: 13922.94 Euro from 805DB7F20 to 80A090510\nR0031-T09: 11390.33 US Dollar from 805DB7F20 to 811F005C0\nR0031-T10: 18132.22 US Dollar from 805DB7F20 to 8043C7360\nR0031-T11: 15716.83 US Dollar from 805DB7F20 to 802E7F950\nR0031-T12: 1886.82 US Dollar from 805DB7F20 to 8123CC980\nR0031-T13: 14295.77 Euro from 805DB7F20 to 80212D6B0\nR0031-T14: 4682.39 Euro from 805DB7F20 to 80A37E600\nR0031-T15: 27152.44 Australian Dollar from 805DB7F20 to 80AD14210\nR0031-T16: 9652.37 US Dollar from 805DB7F20 to 808252DC0",
-   "recommended_action": "Further investigation is required to determine the nature of this ring and its potential money laundering activities."
+   "summary": "Between 2022-09-09 12:00 and 2022-09-13 11:37 (about 96 hours), account 805DB7F20 sent 16 ACH transfers to 16 different accounts. The transfers totalled about USD 180,815 and were made in 5 currencies: Euro, US Dollar, Shekel, Ruble and Australian Dollar. None of the receiving accounts sent money anywhere else inside the ring.",
+   "evidence": "All 16 transfers (R0031-T01 to T16) come from the same account, 805DB7F20, and each goes to a different account. Examples: 80E427DE0 got EUR 8,834.78, 806FD7DE0 got RUB 834,985.93 (about USD 10,732), and 80AD14210 got AUD 27,152.44 (about USD 19,219). Each transfer was worth between about USD 1,887 and USD 19,219, and none used a round amount. All of them were ACH. Inside the ring, 805DB7F20 received nothing and none of the 16 receivers sent anything on, so this is a one-to-many fan-out. 805DB7F20's account profile is also unusual compared with all accounts. Its overall fan-out is 18 accounts (top 1%). It sent about USD 196,198 in total but received only about USD 3,340. It used 6 currencies (top 1%) and made 24 self-transfers (top 1%).",
+   "recommended_action": "1. Find the source of 805DB7F20's funds. It received only about USD 3,340 in this period but sent out about USD 196,198, so check where the money came from, including its 24 self-transfers and its cheque activity. 2. Run KYC and beneficial-ownership checks on the 16 receiving accounts, starting with the largest: 80AD14210, 8043C7360, 80212D6B0, 80A090510 and 802E7F950. 3. Trace whether the receivers moved the money on outside this ring. 4. Consider holding outgoing payments from 805DB7F20 and filing a SAR."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-OUT"
  },
  {
   "ring_id": "R0032",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "GATHER-SCATTER",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0032-T01",
     "R0032-T02",
     "R0032-T03",
     "R0032-T04",
-    "R0032-T05"
+    "R0032-T05",
+    "R0032-T06",
+    "R0032-T07"
    ],
-   "summary": "The ring R0032 exhibits a Scatter-Gather pattern, where multiple accounts send to the same final account (80C356B30). The amounts transferred range from $3361.03 to $15320.2.",
-   "evidence": "The transfers show that 80DB58CC0, 80D213A20, 8024129E0, 80D601030, and 803425BE0 all sent to 80C356B30. The amounts transferred by these accounts are $3361.03, $13639.72, $1126160.08, $13578.18, and $15320.2 respectively.",
-   "recommended_action": "Further investigation is required to determine the source of the funds and the intended recipient of the final account 80C356B30."
+   "summary": "Between 2022-09-10 and 2022-09-13, five accounts (80DB58CC0, 80D213A20, 8024129E0, 80D601030, 803425BE0) sent a total of $1,172,059.21 by ACH into hub account 80C356B30. The hub then paid out to two other accounts: $16,204.27 USD to 805A9CA20 on 2022-09-13 and EUR 12,022.79 (about $14,088.11) to 801F61E70 on 2022-09-17. One inflow, $1,126,160.08 from 8024129E0, makes up about 96% of all money coming in.",
+   "evidence": "Inflows (T01\u2013T05): each of the five senders made one ACH payment to 80C356B30. The amounts were $3,361.03 (T01), $13,639.72 (T02), $1,126,160.08 (T03), $13,578.18 (T04) and $15,320.20 (T05). Outflows (T06\u2013T07): after the last inflow, 80C356B30 sent $16,204.27 to 805A9CA20 (T06, USD) and EUR 12,022.79 to 801F61E70 (T07). T07 switches currency from USD to EUR. No sender received money and no receiver sent money inside the ring, so 80C356B30 is the only account that both receives and sends. Many accounts paying into one hub that then pays several others is a gather-scatter pattern. The hub's profile is unusual compared with all accounts: fan-in is in the top 1%, total inflow ($1.17M) in the top 3%, maximum transfer in the top 4%, number of currencies in the top 1%, and self-transfers in the top 2%. Only $30,292 (about 2.6%) of the inflow was paid out inside the ring. The roughly $1.14M left over is not explained by the data for this ring.",
+   "recommended_action": "Escalate 80C356B30 for enhanced due diligence. Trace where the remaining ~$1.14M went after 2022-09-13, including transfers outside this ring and the hub's self-transfer. Request the source of funds and the business reason for the $1,126,160.08 payment from 8024129E0 (T03). Look up the KYC and relationships of beneficiaries 805A9CA20 and 801F61E70, and the reason for the EUR conversion in T07. Review the other four small senders for links to each other. If the activity can't be explained, consider filing a SAR."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "GATHER-SCATTER"
  },
  {
   "ring_id": "R0033",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0033-T01",
@@ -906,43 +964,47 @@
     "R0033-T10",
     "R0033-T11"
    ],
-   "summary": "The ring R0033 exhibits a Scatter-Gather pattern, where the source account 802873390 sends money to multiple middle accounts (80C1460F0, 80EBECAD0, 80C4F7380, 80D49F930, 80BA8AD00, 80CB568B0, 8086C0910, 80EBF9190, 80F00D2B0, 811A5D510), and the middle accounts send money to a final destination account (80A9E7A40).",
-   "evidence": "The transfers show that the source account is sending money to multiple middle accounts, which are then sending money to the same final destination account. This pattern is indicative of a Scatter-Gather scheme, where the ring members are trying to disguise the origin and destination of the funds.",
-   "recommended_action": "Further investigation is required to determine the true nature of this ring and its potential involvement in money laundering activities."
+   "summary": "Account 802873390 sent 11 ACH transfers totalling about USD 127,102.87 to 11 different accounts between 2022-09-09 18:12 and 2022-09-12 18:14 (about 72 hours). The payments were in four currencies (Euro, US Dollar, Mexican Peso, Yuan). None of the receiving accounts sent money on within the ring.",
+   "evidence": "All 11 transfers start at 802873390, and each goes to a different account: 8104787A0 (USD 18,827.77, EUR), 80C1460F0 (USD 15,263.67), 80EBECAD0 (USD 4,794.46), 80C4F7380 (USD 17,952.31, MXN), 80D49F930 (USD 6,679.66), 80BA8AD00 (USD 13,088.48), 80CB568B0 (USD 14,003.42, MXN), 8086C0910 (USD 12,099.15), 80EBF9190 (USD 11,382.65), 80F00D2B0 (USD 7,324.14, CNY) and 811A5D510 (USD 5,687.17). Each receiver gets money only from 802873390 and sends nothing on inside the ring, so this is a one-to-many fan-out. 802873390's account profile ranks it in the top 1% of all accounts for fan-out (11), number of currencies (4) and self-transfers (8). It sent USD 127,102.87 out but received only USD 77.29 in this period, so the source of the money it sent is not visible in the data.",
+   "recommended_action": "Put 802873390 under enhanced review. Find out where its outgoing funds came from, since only USD 77.29 came in during this period, and look at its 8 self-transfers. Check the 11 receiving accounts for KYC links to each other or to 802873390, and trace where each receiver sent the money next, outside this ring. If no legitimate business reason (such as payroll or supplier payments) can be documented, consider filing a SAR."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-OUT"
  },
  {
   "ring_id": "R0034",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "RANDOM",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0034-T01",
     "R0034-T02"
    ],
-   "summary": "Ring R0034 exhibits a Scatter-Gather pattern, where one account (804642430) sends to two other accounts (80BFE6D70 and 8028CF9A0), which then send to a final account.",
-   "evidence": "The transfers show that 804642430 sent $6,467,426.25 to 80BFE6D70 on 2022-09-09, and 80BFE6D70 sent $5,295,980.28 to 8028CF9A0 on 2022-09-10.",
-   "recommended_action": "Further investigation is required to determine the nature of this ring's activities."
+   "summary": "Account 804642430 sent USD 6,467,426.25 by ACH to 80BFE6D70 on 2022-09-09. About 32.6 hours later, 80BFE6D70 sent EUR 5,295,980.28 (USD 6,205,742.07) by ACH to 8028CF9A0. The money moved one way along a three-account chain and did not return to the account it started from.",
+   "evidence": "R0034-T01 (804642430 -> 80BFE6D70, USD 6,467,426.25) and R0034-T02 (80BFE6D70 -> 8028CF9A0, USD 6,205,742.07 equivalent) form a simple chain A -> B -> C. No transfer goes back to 804642430, so this is not a cycle. Each account sends to at most one account and receives from at most one, so it is not a fan or bipartite structure. About 96% of the incoming value was passed on within 33 hours, and the currency changed from USD to EUR along the way. Intermediary 80BFE6D70 is in the top 1% of all accounts for total in, total out, mean and max amount, and number of currencies. It also made one self-transfer, which is in the top 2% for that feature.",
+   "recommended_action": "Escalate for enhanced due diligence on intermediary 80BFE6D70. Check its self-transfer and the USD-to-EUR conversion, and find out who owns the account and why these payments were made. Look at the source of funds for 804642430 and where funds go after 8028CF9A0, to see if the chain continues outside the ring. Consider filing a SAR. The ring moved about USD 12.67M in total with a 33-hour pass-through."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "STACK"
  },
  {
   "ring_id": "R0035",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0035-T01",
@@ -951,22 +1013,25 @@
     "R0035-T04",
     "R0035-T05"
    ],
-   "summary": "The ring R0035 exhibits a Scatter-Gather pattern, where the source account 8030004E0 sends to several middle accounts (810B68D50, 80AC45CA0, 80C702290, and 808A00B60), which then send to a final destination account. The amounts transferred range from $1365.31 to $10159354.24.",
-   "evidence": "The transfers show that the source account is sending to multiple middle accounts, and those middle accounts are sending to a single final destination account. This pattern is indicative of money laundering activity.",
-   "recommended_action": "Submit this case for further investigation and potential prosecution."
+   "summary": "Account 8030004E0 sent 5 ACH transfers to 5 different accounts within 32.4 hours (2022-09-07 06:07 to 2022-09-08 14:32), worth about USD 10.19M in total across Ruble, Euro and US Dollar. Almost all of the value, USD 10,159,354.24, went to a single account, 808A00B60, in the last transfer. None of the receiving accounts sent money back inside the ring.",
+   "evidence": "The ring has one sender, 8030004E0, and five receivers that each got exactly one transfer from it: 806B5E250 (804,682.23 RUB \u2248 USD 10,342.43, T01), 810B68D50 (EUR 9,539.79 \u2248 USD 11,178.57, T02), 80AC45CA0 (USD 7,718.19, T03), 80C702290 (USD 1,365.31, T04) and 808A00B60 (USD 10,159,354.24, T05). No receiver sends money within the ring, so this is a one-to-many fan-out. 8030004E0's profile is in the top 1% of all accounts for total outflow, mean and maximum transfer size, number of currencies (4) and self-transfers (5 self-transactions), and in the top 3% for fan-out. It received no incoming money in this period. Receiver 808A00B60 took in USD 10.22M over 14 incoming transfers from 3 accounts and sent nothing out, which puts it in the top 1% for total inflow and for the share of its incoming money that arrived by wire.",
+   "recommended_action": "Escalate for enhanced due diligence on 8030004E0, focusing on where its USD 10.19M came from, since no incoming transfers were seen this period, and on its 5 self-transfers. Review 808A00B60 as a priority: check who owns it, why it received USD 10.16M, and who its other 2 senders are. Consider holding or monitoring further outflows from 808A00B60 and filing a SAR if the source of funds cannot be documented. Also review the four smaller receivers (806B5E250, 810B68D50, 80AC45CA0, 80C702290) for links to the sender."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "SCATTER-GATHER"
  },
  {
   "ring_id": "R0036",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0036-T01",
@@ -977,39 +1042,43 @@
     "R0036-T06",
     "R0036-T07"
    ],
-   "summary": "The ring R0036 exhibits a Scatter-Gather pattern, where the source account 8106B1750 sends to multiple middle accounts (808A4BBD0, 810D07D20, 804BB6430, 80388CD20, 8115C79B0, 803197B30, 807FDA6D0), and these middle accounts then send to a final destination account.",
-   "evidence": "The transfers show that the source account 8106B1750 sends to multiple middle accounts with different amounts. For example, R0036-T01 is 12650.74 Euro sent to 808A4BBD0, while R0036-T02 is 5645.05 Euro sent to 810D07D20. The final destination account receives funds from these middle accounts as well.",
-   "recommended_action": "Further investigation is required to determine the true nature of this ring and its potential money laundering activities."
+   "summary": "Account 8106B1750 sent 7 ACH transfers, totalling about USD 59,986, to 7 different accounts between 2022-09-07 04:20 and 2022-09-09 17:14 (about 61 hours). The transfers were in 4 currencies: Euro, Rupee, US Dollar and Yuan. None of the 7 receiving accounts sent money anywhere else inside the ring.",
+   "evidence": "Every transfer in the ring comes from 8106B1750, and each goes to a different account: T01 to 808A4BBD0 (EUR 12,650.74 \u2248 USD 14,823.93), T02 to 810D07D20 (EUR 5,645.05 \u2248 USD 6,614.78), T03 to 804BB6430 (INR 782,431.31 \u2248 USD 10,653.44), T04 to 80388CD20 (USD 2,537.31), T05 to 8115C79B0 (EUR 15,888.29 \u2248 USD 18,617.64), T06 to 803197B30 (USD 1,428.16) and T07 to 807FDA6D0 (CNY 35,570.71 \u2248 USD 5,310.96). The receivers send nothing within the ring, so this is a one-to-many fan-out rather than a scatter-gather or a layered pattern. Compared with all accounts, 8106B1750 is in the top 1% for number of counterparties it pays (7), number of currencies used (4) and number of self-transfers (6). Over the whole period it paid out USD 59,986 but received only USD 17,759.",
+   "recommended_action": "Escalate 8106B1750 for enhanced due diligence. Find where its outgoing funds came from: look at its 6 incoming transfers (USD 17,759) and its 6 self-transfers, and check why it paid out about USD 42,000 more than it received. Check the 7 receiving accounts (808A4BBD0, 810D07D20, 804BB6430, 80388CD20, 8115C79B0, 803197B30, 807FDA6D0) for what they did with the money after it arrived and for any shared owners. Consider filing a SAR if the business reason for the multi-currency payouts cannot be confirmed."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "GATHER-SCATTER"
  },
  {
   "ring_id": "R0037",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "GATHER-SCATTER",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0037-T01",
     "R0037-T02",
     "R0037-T03",
+    "R0037-T01",
     "R0037-T04",
     "R0037-T05"
    ],
-   "summary": "The ring R0037 exhibits a Scatter-Gather pattern, where one account (803C75EA0) sends to multiple accounts, and those middle accounts send to a final account.",
-   "evidence": "Transfers from 803C75EA0 to 807EACC20, 810BE6260, and 8031A2600, with amounts of $9371.41, $17234.84, and $18102.46 respectively. These middle accounts then send to 80943E5F0 and 80C1EDA50, with amounts of $6206.76 and $336915.71 respectively.",
-   "recommended_action": "Further investigation is required to determine the full extent of this ring's activities."
+   "summary": "Account 803C75EA0 acted as a hub between 9 and 11 September 2022. It received $35,337.30 from two accounts, 810BE6260 and 8031A2600, and sent $32,579.41 to three accounts, 807EACC20, 80943E5F0 and 80C1EDA50. The outgoing payments were in US dollars, euros and Mexican pesos. All five transfers were ACH and happened within about 59 hours.",
+   "evidence": "Money in: 810BE6260 sent $17,234.84 to 803C75EA0 (T02, 9 Sep 18:29), and 8031A2600 sent $18,102.46 (T03, 9 Sep 20:11). Money out: 803C75EA0 sent $9,371.41 USD to 807EACC20 (T01, 9 Sep 08:33), EUR 6,206.76 (about $7,272.98) to 80943E5F0 (T04, 11 Sep 13:40), and MXN 336,915.71 (about $15,935.02) to 80C1EDA50 (T05, 11 Sep 19:30). Only the hub both receives and sends. The two senders only send, and the three receivers only receive, which is the gather-scatter pattern. The hub sent out about 92% of what came in. Its account profile is in the top 1% of all accounts for both the number of currencies used (3) and the number of self-transfers (2). Note: T01 happened about 10 hours before either payment into the hub, so that payment was not paid from the two incoming payments.",
+   "recommended_action": "Escalate hub account 803C75EA0 for enhanced due diligence. Check who owns it and why it receives money from 810BE6260 and 8031A2600 and then quickly pays it out in euros and Mexican pesos. Review its two self-transfers. Trace where 807EACC20, 80943E5F0 and 80C1EDA50 send the money next, and look into where the two source accounts got their funds. Consider filing a suspicious activity report (SAR)."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "GATHER-SCATTER"
  },
  {
@@ -1017,27 +1086,29 @@
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
-   "risk_level": "high",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0038-T01",
     "R0038-T02"
    ],
-   "summary": "Ring R0038 exhibits a FAN-OUT pattern, where one account (80338EC60) sends to two different accounts: 80D0E9FB0 and 803382430.",
-   "evidence": "The transfers show that 80338EC60 sent 12858.54 Euro to 80D0E9FB0 (R0038-T01), and 3318.97 US Dollar to 803382430 (R0038-T02).",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions."
+   "summary": "Account 80338EC60 sent money to two different accounts over about 88.6 hours. It sent 12,858.54 EUR (15,067.42 USD) to 80D0E9FB0 on 2022-09-07 and 3,318.97 USD to 803382430 on 2022-09-10, for a total of 18,386.39 USD. Neither recipient sent anything onward inside the ring.",
+   "evidence": "Both transfers come from the same sender, 80338EC60, and go to two different recipients. Both were ACH payments. The recipients only receive and the sender only sends within the ring, which is a fan-out. The sender's profile shows only 111.93 USD received this period against 18,386.39 USD sent. Compared with all accounts, it is in the top 1% for number of currencies used (EUR and USD), the top 2% for transfers to itself (one), and the top 5% for how long it was active. The ring is small: two transfers and two recipients. The detector gave it a score of 1.0, but the data alone is a weak fan-out signal, so I rated it medium risk rather than high.",
+   "recommended_action": "Find out where 80338EC60 got the money for these payments, since it received only 111.93 USD this period, and review its transfer to itself. Check the identities of 80D0E9FB0 and 803382430 and whether they have any link to the sender. Look at what each recipient did with the money after this period. Pay particular attention to the 12,858.54 EUR cross-currency transfer. Escalate to a suspicious activity report only if further fan-out or layering is found."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-OUT"
  },
  {
   "ring_id": "R0039",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "RANDOM",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0039-T01",
@@ -1048,15 +1119,16 @@
     "R0039-T06",
     "R0039-T07"
    ],
-   "summary": "The ring R0039 exhibits a Scatter-Gather pattern, where one account sends to several middle accounts, which all send on to the same final account. The transfers involve multiple currencies and countries.",
-   "evidence": "The evidence for this pattern is shown in the transfers:\n\nR0039-T01: 808718090 -> 8033ACE30 (1416.27 USD)\nR0039-T02: 8033ACE30 -> 80543A870 (94626.05 USD)\nR0039-T03: 80543A870 -> 8064773A0 (99938.5 RUB)\nR0039-T04: 8064773A0 -> 80C90D1D0 (1219.41 USD)\nR0039-T05: 80C90D1D0 -> 80BE84A00 (23554.37 MXN)\nR0039-T06: 80BE84A00 -> 80EE582B0 (1065.19 USD)\nR0039-T07: 80C90D1D0 -> 80C90D130 (1463.11 USD)",
-   "recommended_action": "Further investigation is required to determine the nature of this ring and its potential money laundering activities."
+   "summary": "Over about 52 hours (2022-09-08 02:13 to 2022-09-10 05:58), money moved one account to the next along a chain: 808718090 \u2192 8033ACE30 \u2192 80543A870 \u2192 8064773A0 \u2192 80C90D1D0 \u2192 80BE84A00 \u2192 80EE582B0. It never came back to the starting account 808718090. The chain used four currencies (USD, Rupee, Ruble, Mexican Peso), and the amount went down a little at each hop, from 1,416.27 USD to 1,065.19 USD. Account 80C90D1D0 also sent a second payment of 1,463.11 USD to 80C90D130.",
+   "evidence": "T01: 808718090 sent 1,416.27 USD to 8033ACE30. T02: 8033ACE30 sent 94,626.05 INR (1,288.41 USD) to 80543A870. T03: 80543A870 sent 99,938.50 RUB (1,284.49 USD) to 8064773A0. T04: 8064773A0 sent 1,219.41 USD to 80C90D1D0. T05: 80C90D1D0 sent 23,554.37 MXN (1,114.05 USD) to 80BE84A00. T06: 80BE84A00 sent 1,065.19 USD to 80EE582B0. Each middle account receives from exactly one account and sends to exactly one. Each payment goes out after the one before it, usually within hours, all by ACH. The start account 808718090 receives nothing, and the chain ends at 80EE582B0, so this is a one-way chain, not a cycle. The chain switches currency at almost every hop and loses a small amount each time, which fits layering. There is one exception to the simple chain. In T07, 80C90D1D0 sent 1,463.11 USD to 80C90D130 on 2022-09-10. That is more than the 1,219.41 USD it received inside the ring (T04), so 80C90D1D0 must have had money from outside this ring.",
+   "recommended_action": "1. Put 80EE582B0 and 80C90D130, where the money ended up, under review, and consider holding their outgoing payments. 2. Ask for KYC records and full transaction histories for all 8 accounts. Start with the source 808718090 to see where the first 1,416.27 USD came from. 3. Look at 80C90D1D0's other incoming money to find what paid for the 1,463.11 USD transfer (T07). 4. Check the currency conversions in T02, T03 and T05 for unusual rates or fees. 5. File a suspicious activity report (SAR) if the reviews don't turn up a legitimate business reason."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "CYCLE"
  },
  {
@@ -1064,20 +1136,22 @@
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
-   "risk_level": "high",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0040-T01",
     "R0040-T02"
    ],
-   "summary": "Ring R0040 exhibits a FAN-OUT pattern, where one account (80349D400) sends to two different accounts: 80349D040 and 80EB1AA20.",
-   "evidence": "The transfers show that 80349D400 sent $1403.66 to 80349D040 (R0040-T01) and $6260.67 to 80EB1AA20 (R0040-T02).",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions and potential money laundering activity."
+   "summary": "On 2022-09-07, account 80349D400 sent money to two different accounts within 2.9 hours, both by ACH: 1,403.66 USD to 80349D040 and 6,260.67 CHF (about 6,842.26 USD) to 80EB1AA20. The total was about 8,245.92 USD. Neither recipient sent anything back inside the ring.",
+   "evidence": "Both transfers come from the same sender, 80349D400, and go to two different recipients (R0040-T01 to 80349D040 and R0040-T02 to 80EB1AA20). Neither recipient sends money on inside the ring. That is a one-to-many fan-out. In this period 80349D400 sent about 8,245.92 USD in total but received only about 455.48 USD. It also used two currencies (top 1% of all accounts) and made one transfer to itself (top 2%). The fan-out is small (only 2 recipients, 2 transfers), so the pattern is weak even though the detector gave the ring a score of 1.0.",
+   "recommended_action": "Find out where the funds came from: 80349D400 sent about 8.2K USD in this period but received only about 455 USD in tracked inflows. Ask why it converted to Swiss francs for the 6,260.67 CHF payment to 80EB1AA20, and review its transfer to itself. Check whether 80349D040 and 80EB1AA20 move the funds on to accounts outside the ring. Escalate only if more layering or links to other flagged rings are found."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "SCATTER-GATHER"
  },
  {
@@ -1085,20 +1159,22 @@
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
-   "risk_level": "high",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0041-T01",
     "R0041-T02"
    ],
-   "summary": "Ring R0041 exhibits a FAN-OUT pattern, where one account (811D34B50) sends to two different accounts: 803601230 and 811D34880.",
-   "evidence": "The transfers show that 811D34B50 sent $12031.29 to 803601230 (R0041-T01), and $3512.29 to 811D34880 (R0041-T02).",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions."
+   "summary": "Account 811D34B50 sent ACH payments to two different accounts within about 33 hours: 12,031.29 USD to 803601230 on 2022-09-08 and 3,512.29 EUR (4,115.64 USD) to 811D34880 on 2022-09-10. The total was 16,146.93 USD. Neither recipient sent money on inside the ring.",
+   "evidence": "Both transfers come from the same sender, 811D34B50, and go to two different accounts. Neither recipient sends money anywhere else in the ring, so this is a fan-out. It is a small one, with only 2 recipients. The sender's profile shows 16,146.93 USD sent out against only 461.65 USD received in this period. It used two currencies (USD and EUR, top 1% of accounts) and had one self-transfer (n_self in the top 2%). All of its payments were ACH. The detector gave the ring a score of 1.0, but the ring is small: 3 accounts and 2 transfers.",
+   "recommended_action": "Find out where 811D34B50 got the funds, since it sent out far more than the 461.65 USD it received in this period. Check its self-transfer and why it paid in both USD and EUR. Get KYC details and the relationship between 811D34B50 and the recipients 803601230 and 811D34880, which have similar ids. Then trace what each recipient did with the money after these payments. Escalate if the funding source can't be explained or if the recipients pass the money on."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "STACK"
  },
  {
@@ -1106,27 +1182,29 @@
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
-   "risk_level": "high",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0042-T01",
     "R0042-T02"
    ],
-   "summary": "Ring R0042 exhibits a FAN-OUT pattern, where one account (8036095E0) sends to two different accounts (803724320 and 803620300).",
-   "evidence": "The transfers show that 8036095E0 sent $13,795.25 to 803724320 on 2022-09-07 and $14,917.55 to 803620300 on 2022-09-09.",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions."
+   "summary": "Account 8036095E0 sent ACH payments to two different accounts within about 40 hours: 13,795.25 USD to 803724320 on 2022-09-07 and 14,917.55 CNY (about 2,227.30 USD) to 803620300 on 2022-09-09. The total was about 16,022.55 USD, sent in two currencies. Neither recipient sent any money within the ring.",
+   "evidence": "Both transfers come from the same account, 8036095E0, and go to different accounts (803724320 in R0042-T01 and 803620300 in R0042-T02). No money goes back or onward inside the ring, so this is a simple one-to-many fan-out. The sender's profile shows 16,022.55 USD sent out in the period but only 2,002.46 USD received. It also shows unusual use of more than one currency (top 1%) and of self-transfers (top 2%). The pattern only reaches two recipients, which is the smallest possible fan-out, so the evidence is limited even though the detector gave it a score of 1.0.",
+   "recommended_action": "Find out where 8036095E0 got the money it sent out, since it received far less in this period than it paid out. Check whether 803724320 and 803620300 are linked to each other or to the sender, and why the second payment was made in Yuan. Look over 8036095E0's self-transfer and to see what happened to the funds after they reached the two recipients. Escalate if the recipients pass the money on or if they share owners with the sender."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "BIPARTITE"
  },
  {
   "ring_id": "R0043",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0043-T01",
@@ -1136,47 +1214,50 @@
     "R0043-T05",
     "R0043-T06"
    ],
-   "summary": "The ring R0043 exhibits a Scatter-Gather pattern, where the source account 80C6F48A0 sends money to multiple middle accounts (8079083A0, 808CB69F0, 804F99E40, 8056D7330, 8038059D0), and these middle accounts then send money to a final destination account. The amounts transferred range from $5087.45 to $1326.84.",
-   "evidence": "The transfers show that the source account is sending money to multiple middle accounts, which are then sending money to a single final destination account. This pattern is indicative of a Scatter-Gather scheme, where the middle accounts act as hubs for the illicit transactions.",
-   "recommended_action": "Further investigation is required to determine the full extent of the ring's activities and to identify any other potential victims or accomplices."
+   "summary": "Between 2022-09-07 06:51 and 2022-09-09 04:19 (about 45 hours), account 80C6F48A0 sent six ACH transfers worth USD 53,057.14 in total to six different accounts. The transfers were made in five currencies: USD, EUR, GBP, INR and CNY. None of the receiving accounts sent money on to any other account in the ring.",
+   "evidence": "All six transfers come from the same account, 80C6F48A0, and each goes to a different account: T01 USD 5,087.45 to 80E0FA460; T02 EUR 10,519.17 (USD 12,326.19) to 8079083A0; T03 GBP 13,777.52 (USD 17,795.81) to 808CB69F0; T04 INR 424,454.28 (USD 5,779.29) to 804F99E40; T05 EUR 9,166.84 (USD 10,741.55) to 8056D7330; T06 CNY 8,886.65 (USD 1,326.84) to 8038059D0. Inside the ring, each receiving account gets money only from 80C6F48A0 and sends nothing out, so this is a one-to-many fan-out. Compared with all accounts, 80C6F48A0 is in the top 1% for number of accounts it pays (6), number of currencies used (5) and self-transfers (5). In this period it received USD 73,605.94, and the USD 53,057.14 paid out here is about 72% of that amount.",
+   "recommended_action": "Escalate for enhanced due diligence on 80C6F48A0. Identify who sent the USD 73,605.94 it received, and review its 5 self-transfers and its use of 5 currencies. Check whether the six receiving accounts (80E0FA460, 8079083A0, 808CB69F0, 804F99E40, 8056D7330, 8038059D0) share owners or sent the money on outside this ring. Consider filing a SAR, and monitor these accounts for further outgoing payments."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "GATHER-SCATTER"
  },
  {
   "ring_id": "R0044",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
-   "risk_level": "high",
+   "pattern": "FAN-OUT",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0044-T01",
     "R0044-T02"
    ],
-   "summary": "Ring R0044 exhibits a Scatter-Gather pattern, where one account (80E11A500) sends to two different accounts (803888E40 and 804CA7210), which both send to the same final account.",
-   "evidence": "The transfers show that 80E11A500 sent $19827.85 to 803888E40, and then 804CA7210 received $1146761.7 from 80E11A500.",
-   "recommended_action": "Further investigation is required to determine the legitimacy of these transactions."
+   "summary": "Account 80E11A500 sent two ACH payments to two different accounts over four days: 19,827.85 USD to 803888E40 on 2022-09-07 and 1,146,761.70 Rupee (about 15,614.10 USD) to 804CA7210 on 2022-09-11. In total, 35,441.95 USD left one source and went to two recipients.",
+   "evidence": "Both transfers come from the same account, 80E11A500, and go to two different accounts, 803888E40 (R0044-T01) and 804CA7210 (R0044-T02). Neither recipient sends money on inside the ring, so this is a fan-out from one source. Across the period, 80E11A500 received only 275.52 USD but sent 35,441.95 USD. It is also unusual for using two currencies (top 1%), for having a self-transfer (top 2%) and for a long active span (top 1%). Against that, the fan-out is small, with only two recipients and two transfers, and neither amount is a round number.",
+   "recommended_action": "Find where the funds in 80E11A500 came from, since it sent far more than it received in this period. Check whether the money was then withdrawn or moved on from 803888E40 and 804CA7210. Check the reason for the Rupee transfer to 804CA7210 and the self-transfer on 80E11A500. Escalate if the recipients pass the funds on or if more recipients of 80E11A500 turn up outside this ring."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-OUT"
  },
  {
   "ring_id": "R0045",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0045-T01",
-    "R0045-T02",
     "R0045-T03",
     "R0045-T04",
     "R0045-T05",
@@ -1184,108 +1265,119 @@
     "R0045-T07",
     "R0045-T08",
     "R0045-T09",
-    "R0045-T10"
+    "R0045-T10",
+    "R0045-T02"
    ],
-   "summary": "The ring R0045 exhibits a Scatter-Gather pattern, where the source account 804282480 sends money to multiple middle accounts (80BCD7CD0, 80DFDA990, 809AA8950, 80DD29680, 8069903E0, 806453860, 80D3A4530, 80E4DA910, 80EECA810, 80EEFAD40), and these middle accounts then send money to a single final account (80BCD7CD0).",
-   "evidence": "The transfers show that the source account is sending money to multiple middle accounts, and these middle accounts are then sending money to the same final account. This pattern is indicative of a Scatter-Gather scheme, where the ring is trying to disguise the flow of money.",
-   "recommended_action": "Further investigation is required to determine the full extent of the ring's activities and to identify any potential beneficiaries or accomplices."
+   "summary": "Account 804282480 sent 9 ACH payments to 9 different accounts between 2022-09-07 03:29 and 2022-09-11 00:52. The payments were in USD, EUR and CHF and totalled about $95,456 USD. Five minutes after the first outgoing payment, the same account received a single ACH inflow of $14,222,964.06 from 80DFDA990.",
+   "evidence": "Fan-out from hub 804282480 to 9 distinct receivers, none of which sends anything back within the ring: T01 to 80BCD7CD0 (EUR 12,016.76), T03 to 809AA8950 ($16,953.36), T04 to 80DD29680 ($13,516.35), T05 to 8069903E0 (EUR 3,150.33), T06 to 806453860 (EUR 5,500.84), T07 to 80D3A4530 ($6,645.85), T08 to 80E4DA910 (EUR 9,558.55), T09 to 80EECA810 (CHF 16,926.06) and T10 to 80EEFAD40 (CHF 4,047.19). All payments are small, non-round amounts in 3 currencies, sent over about 93 hours. The hub has only one inbound sender (T02, $14,222,964.06 from 80DFDA990), so this is not gather-scatter. The fan-out amounts add up to only about 0.7% of that inflow. The account profile puts this account in the top 1% for fan-out, total inflow, number of currencies and self-transfers (6 self-transfers).",
+   "recommended_action": "Escalate 804282480 for enhanced due diligence. Find out where the $14.22M from 80DFDA990 came from and what happened to the roughly $14.1M that did not leave in this ring, including the 6 self-transfers. Check whether the 9 receiving accounts (80BCD7CD0, 809AA8950, 80DD29680, 8069903E0, 806453860, 80D3A4530, 80E4DA910, 80EECA810, 80EEFAD40) passed the money on, and whether they share an owner or KYC details. Consider filing a SAR."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "GATHER-SCATTER"
  },
  {
   "ring_id": "R0046",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
-   "risk_level": "high",
+   "pattern": "FAN-OUT",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0046-T01",
     "R0046-T02"
    ],
-   "summary": "Ring R0046 exhibits a Scatter-Gather pattern, where one account (8045FC4D0) sends to two different accounts (80BB289A0 and 8045FC570), and both of these accounts send to the same final account.",
-   "evidence": "The transfers show that 8045FC4D0 sent 13249.7 Euro to 80BB289A0 (R0046-T01) and 219558.93 Yen to 8045FC570 (R0046-T02). Both 80BB289A0 and 8045FC570 then sent amounts to the same final account, but the exact amount is not specified in the provided transfers.",
-   "recommended_action": "Further investigation is required to determine the final destination of the funds and to identify any potential money laundering activity."
+   "summary": "Account 8045FC4D0 sent money to two different accounts over about 54 hours, totalling USD 17,608.88. It sent EUR 13,249.70 (USD 15,525.78) to 80BB289A0 on 2022-09-08 and JPY 219,558.93 (USD 2,083.10) to 8045FC570 on 2022-09-10, both by ACH.",
+   "evidence": "Both transfers come from the same source, 8045FC4D0, and go to two different receivers: 80BB289A0 (R0046-T01) and 8045FC570 (R0046-T02). Neither receiver sends anything on inside the ring, so this is a one-to-many fan-out. The two transfers use different currencies (Euro and Yen). In its profile, 8045FC4D0 sent USD 17,608.88 in total but received only USD 4,520.05 across 12 incoming transactions, so it sent out about 3.9 times what it took in this period. It is also an outlier on number of currencies used (top 1%), self-transfers (top 2%) and share of wire payments (top 2%). This is a small fan-out with only two receivers, so the evidence is moderate.",
+   "recommended_action": "Review the source of funds for 8045FC4D0, since it sent much more than it received this period. Check its self-transfer and any balances held outside the ring. Find out what links it to 80BB289A0 and 8045FC570 and whether the money moved on from those accounts outside this ring. Escalate if the receivers pass the funds on quickly or if the currency mixing has no business reason."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "FAN-IN"
  },
  {
   "ring_id": "R0047",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "RANDOM",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0047-T01",
     "R0047-T02"
    ],
-   "summary": "Ring R0047 exhibits a Scatter-Gather pattern, where one account (804EE25D0) sends to two other accounts (80604C300 and 805C42580), which both send to the same final account.",
-   "evidence": "Transfer R0047-T01: 804EE25D0 -> 80604C300 (12791378.34 USD)\nTransfer R0047-T02: 80604C300 -> 805C42580 (876934779.34 Rupee)",
-   "recommended_action": "Further investigation is required to determine the legitimacy of these transactions and potential money laundering activity."
+   "summary": "Account 804EE25D0 sent USD 12,791,378.34 by ACH to 80604C300 on 2022-09-11 at 14:33. About 5 hours later, 80604C300 sent 876,934,779.34 Rupee (about USD 11,940,182.71) by ACH to 805C42580. The money moved along a three-account chain, changed currency on the way, and did not come back to the account it started from.",
+   "evidence": "R0047-T01 (804EE25D0 -> 80604C300, USD 12,791,378.34) and R0047-T02 (80604C300 -> 805C42580, USD-equivalent 11,940,182.71) form a one-direction hop chain 804EE25D0 -> 80604C300 -> 805C42580. No transfer returns to 804EE25D0, so this is not a cycle, and each account sends to or receives from only one ring account. Intermediary 80604C300 passed on about 93% of the incoming value within 5.05 hours and converted it from US Dollar to Rupee. Its profile ranks it in the top 1% of all accounts for amount received, amount sent, average and largest transfer size, and number of currencies. It is also in the top 2% for self-transfers (it made 1 self-transfer).",
+   "recommended_action": "Escalate for enhanced due diligence on all three accounts, starting with intermediary 80604C300. Check its self-transfer and how the USD was converted to Rupee. Find out what happened to the roughly USD 851,000 gap between the amount received and the amount sent on. Trace where 804EE25D0's funds came from and where 805C42580 sent them next. Consider filing a SAR and placing holds while the review runs."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "CYCLE"
  },
  {
   "ring_id": "R0048",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "RANDOM",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0048-T01",
     "R0048-T02"
    ],
-   "summary": "Ring R0048 exhibits a Scatter-Gather pattern, where one account (80812E970) sends to two other accounts (80890A8B0 and 804EF2220), and the middle accounts (80890A8B0 and 804EF2220) send to a final account.",
-   "evidence": "The transfers show that 80812E970 sent 10,858,886.14 Euros to 80890A8B0 and 1,196,710.20 US Dollars to 804EF2220. Both 80890A8B0 and 804EF2220 then sent amounts to the final account (not shown in this data set).",
-   "recommended_action": "Further investigation is required to determine the full extent of the ring's activities."
+   "summary": "Account 80812E970 sent EUR 10,858,886.14 (USD 12,724,263.12) by ACH to 80890A8B0 on 2022-09-08 12:41. About 27 hours later, 80890A8B0 sent USD 11,967,100.20 by ACH to 804EF2220. The money moved along a three-account chain and changed currency on the way. It did not return to the starting account.",
+   "evidence": "The transfers form a one-way chain, 80812E970 -> 80890A8B0 -> 804EF2220. Nothing flows back to 80812E970, so this is not a cycle. Each account sends to or receives from only one other account inside the ring, so this is not a fan, hub or bipartite structure. 80890A8B0 is a pass-through account: it received USD 12.72M in euros (R0048-T01) and sent USD 11.97M in US dollars (R0048-T02) on the next day. That is about 94% of what came in, converted from EUR to USD. The account's profile puts its total inflow, total outflow, mean transfer amount, maximum transfer amount and number of currencies each in the top 1% of all accounts. Its only outgoing transfer in the period is R0048-T02 (out_share 0.071 across 15 transactions). The ring's detector score is 1.0.",
+   "recommended_action": "Escalate for enhanced due diligence on 80890A8B0. Request the business purpose of the EUR 10.86M inflow from 80812E970 and of the USD 11.97M outflow to 804EF2220, and the record of the currency conversion. Identify who owns and controls all three accounts and whether they are related. Trace where 804EF2220 sends the funds next. Consider filing a suspicious activity report, and consider holding further outbound transfers from 804EF2220 while the review is open."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "STACK"
  },
  {
   "ring_id": "R0049",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
-   "risk_level": "high",
+   "pattern": "FAN-OUT",
+   "risk_level": "medium",
    "evidence_transfer_ids": [
     "R0049-T01",
     "R0049-T02"
    ],
-   "summary": "Ring R0049 exhibits a Scatter-Gather pattern, where one account (80E599BD0) sends to two different accounts (80E5990D0 and 8063038B0), and both of those accounts send to the same final account.",
-   "evidence": "The transfers show that 80E599BD0 sent $3710.52 to 80E5990D0 (R0049-T01) and $1,046,468.10 to 8063038B0 (R0049-T02). Both 80E5990D0 and 8063038B0 then sent money to the same final account.",
-   "recommended_action": "Further investigation is required to determine the true nature of this ring's activities."
+   "summary": "Account 80E599BD0 sent ACH payments to two different accounts within about 9.3 hours (2022-09-10 19:27 to 2022-09-11 04:46), a total of USD 17,327.66. It paid USD 3,710.52 to 80E5990D0 and RUB 1,059,468.10 (about USD 13,617.14) to 8063038B0. Neither receiving account sent anything on inside the ring.",
+   "evidence": "R0049-T01 (80E599BD0 to 80E5990D0, USD 3,710.52, ACH) and R0049-T02 (80E599BD0 to 8063038B0, RUB 1,059,468.10, about USD 13,617.14, ACH) both come from the same source account and go to two separate recipients. This is a fan-out. 80E599BD0 received no money in this period, and all of its money went out (out_share 1.0). Its use of two currencies is in the top 1% of all accounts, and its self-transfer count is in the top 2%. The ring is small: two transfers and two recipients. The detector scored it 1.0, but the evidence for layering is limited.",
+   "recommended_action": "Find out where 80E599BD0's funds came from, since it received nothing in this period, and why it sent a large ruble ACH payment to 8063038B0 right after a USD payment to 80E5990D0. Request KYC and beneficiary details for 8063038B0 and 80E5990D0, and check whether those two accounts move the funds onward outside this ring. Escalate if the onward movement or the source of funds cannot be explained."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": "BIPARTITE"
  },
  {
   "ring_id": "R0050",
   "valid": true,
   "report": {
-   "pattern": "FAN-OUT",
+   "pattern": "FAN-IN",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0050-T01",
@@ -1293,15 +1385,17 @@
     "R0050-T03",
     "R0050-T04"
    ],
-   "summary": "The ring R0050 exhibits a FAN-OUT pattern, where one account (806387910) receives transfers from multiple other accounts.",
-   "evidence": "Transfers between the following accounts show the FAN-OUT pattern: 806388220 -> 806387910 (R0050-T01), 806387FA0 -> 806387910 (R0050-T02), 806388360 -> 806387910 (R0050-T03), and 806387F00 -> 806387910 (R0050-T04).",
-   "recommended_action": "Further investigation is required to determine the source of the funds and potential money laundering activity."
+   "summary": "Four separate accounts (806388220, 806387FA0, 806388360, 806387F00) each sent one ACH payment in Rubles to the same account, 806387910, within 18 minutes on 2022-09-09 (14:36 to 14:54). The total was about USD 13,360.51 (743,500.94 RUB). Inside the ring, none of the senders received money and the receiving account sent nothing on.",
+   "evidence": "R0050-T01: 806388220 sent 308,070.12 RUB (USD 3,959.57) at 14:36. R0050-T02: 806387FA0 sent 344,485.62 RUB (USD 4,427.61) at 14:47. R0050-T03: 806388360 sent 190,241.56 RUB (USD 2,445.14) at 14:49. R0050-T04: 806387F00 sent 196,703.64 RUB (USD 2,528.19) at 14:54. All four went to 806387910. Four different senders paying one account within 18 minutes is a fan-in. Outside the ring, 806387910's profile shows it is in the top 2% of all accounts for the number of different accounts paying it (4). It is in the top 1% for currencies used (2) and the top 2% for transfers to itself (1). It also made one outgoing payment of USD 10,221.68, about 76% of what it received in this ring. The profile does not show when that payment was made or who received it.",
+   "recommended_action": "Put enhanced due diligence on account 806387910. Pull its outgoing payment of USD 10,221.68 and its transfer to itself, and check where the money went and when. Check whether 806388220, 806387FA0, 806388360 and 806387F00 share an owner, a device or a funding source. Look into the currency conversion that shows up on 806387910's profile. If the onward payment comes soon after the four incoming payments, consider filing a SAR."
   },
   "tool_calls": [
+   "get_ring_overview",
    "get_ring_transfers",
+   "get_account_profile",
    "submit_case_report"
   ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "backend": "claude:claude-opus-5-5",
   "true_pattern": null
  }
 ]

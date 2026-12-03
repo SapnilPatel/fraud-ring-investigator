@@ -197,7 +197,7 @@ class ClaudeBackend:
 
         self.name = f"claude:{model}"
         self.model = model
-        self.client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
+        self.client = anthropic.Anthropic()  # uses ANTHROPIC_API_KEY, or an `ant auth login` sign-in
         # strict=True makes the API guarantee the report matches REPORT_SCHEMA
         self.tools = [{**tool, "strict": True} if tool["name"] == "submit_case_report" else tool for tool in TOOLS]
 
