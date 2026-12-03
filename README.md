@@ -41,7 +41,21 @@ cycle 9/18, stack 7/18, random 6/17, fan-in 2/17, bipartite 0/22.
 
 ### LLM investigator
 
-<!-- AGENT_RESULTS -->
+The agent was run on the top 50 flagged rings and its pattern label compared with the generator's true
+pattern type (49 of the 50 match a labeled laundering attempt).
+
+| | Pattern named correctly |
+|---|---|
+| Local model through Ollama (`llama3.2` 3B, 4-bit) | 7 of 49 (14.3%) |
+| Fixed rules on the ring's shape ([`rule_based_pattern`](src/graph.py)) | 25 of 49 (51.0%) |
+| Claude | not run yet (needs an API key) |
+
+All 50 reports were valid: every one read the ring's transfers through a tool call and cited only real
+transfer ids. But the small local model is a poor investigator; it names the right pattern less often
+than seven lines of fixed rules, and its reports sometimes describe transfers that are not in the data.
+That is the honest result for a 3B model on a laptop. Even the rules reach only 51%, because the
+detector often recovers part of a ring (the currency-hopping part), and a part of a scatter-gather can
+look like a fan-out.
 
 ![Demo app](docs/app.png)
 
