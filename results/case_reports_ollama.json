@@ -170,32 +170,22 @@
   "ring_id": "R0006",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0006-T01",
-    "R0006-T02",
-    "R0006-T03",
-    "R0006-T04",
-    "R0006-T05",
-    "R0006-T06",
-    "R0006-T07",
-    "R0006-T08",
-    "R0006-T09",
-    "R0006-T10",
-    "R0006-T11",
-    "R0006-T12"
+    "R0006-T02"
    ],
-   "summary": "The ring R0006 exhibits a scatter-gather pattern, where one account (8018BB080) sends to multiple accounts, and those middle accounts send to a final account. The transfers involve significant amounts of money, including $9863.48, $15802.78, $19189.53, $3640.97, $5232.49, $4172.21, $3782.75, $4639.62, and $18888.26.",
-   "evidence": "The transfers show a clear pattern of scatter-gather, where the source account (8018BB080) sends to multiple accounts, and those middle accounts send to a final account (8001B7DB0). This pattern is indicative of money laundering activity.",
-   "recommended_action": "Further investigation is required to determine the full extent of the ring's activities. It is recommended that law enforcement agencies conduct a thorough examination of the ring's transactions and identify any other potential money laundering schemes."
+   "summary": "Ring R0006 exhibits a FAN-OUT pattern, where one account (8002997C0) sends to two different accounts (80010C100 and 800298440).",
+   "evidence": "The transfers show that the sender account 8002997C0 sent $6743.10 to account 80010C100 (R0006-T01), and $3623.52 to account 800298440 (R0006-T02).",
+   "recommended_action": "Further investigation is required to determine the nature of these transactions."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "SCATTER-GATHER"
+  "true_pattern": "STACK"
  },
  {
   "ring_id": "R0007",
@@ -208,11 +198,18 @@
     "R0007-T02",
     "R0007-T03",
     "R0007-T04",
-    "R0007-T07"
+    "R0007-T05",
+    "R0007-T06",
+    "R0007-T07",
+    "R0007-T08",
+    "R0007-T09",
+    "R0007-T10",
+    "R0007-T11",
+    "R0007-T12"
    ],
-   "summary": "The ring R0007 exhibits a Scatter-Gather pattern, where one account (80B1BF360) sends to multiple accounts, and those middle accounts send to a final account. The transfers show that 80B1BF360 sent a total of $4010.95 to 4 different accounts, with the largest amount going to 8002B5EE0 ($16519.44).",
-   "evidence": "The evidence for this pattern is shown in the transfers: R0007-T01 (80B1BF360 to 80D52AE50), R0007-T02 (80B1BF360 to 80C4CCF20), R0007-T03 (80B1BF360 to 8002B5EE0), R0007-T04 (80B1BF360 to 81071A7F0), and R0007-T07 (8002B5EE0 to 80C5219E0).",
-   "recommended_action": "Further investigation is required to determine the nature of this ring and its potential money laundering activities. It is recommended that law enforcement agencies review the transactions and accounts involved in this pattern."
+   "summary": "The ring R0007 exhibits a Scatter-Gather pattern, where one account (8018BB080) sends to multiple middle accounts, and those middle accounts send to a final account (801A655B0).",
+   "evidence": "The transfers show that 8018BB080 sent to several middle accounts (8001B7DB0, 801EF79E0, 801998160, 8010D6C80, 8016A8DE0, 8018B5A10, 800A8E530) before those middle accounts sent to the final account (801A655B0).",
+   "recommended_action": "Further investigation is required to determine the full extent of the money laundering activity in this ring."
   },
   "tool_calls": [
    "get_ring_transfers",
@@ -232,20 +229,18 @@
     "R0008-T02",
     "R0008-T03",
     "R0008-T04",
-    "R0008-T05",
-    "R0008-T06",
     "R0008-T07"
    ],
-   "summary": "The ring R0008 exhibits a Scatter-Gather pattern, where one source account (801E11270) sends to several middle accounts, and those middle accounts send to a final destination account. The transfers involve multiple currencies and amounts.",
-   "evidence": "The evidence for this pattern is shown in the transfers:\n\nR0008-T01: 8002DBAE0 -> 801E11270 (12481.21 Euro)\nR0008-T02: 800604EA0 -> 801E11270 (12983.78 Euro)\nR0008-T03: 801E11270 -> 8017A0600 (2067.37 Euro)\nR0008-T04: 801E11270 -> 80FA75C10 (13889.75 Swiss Franc)\nR0008-T05: 801E11270 -> 80C27CCE0 (2289.07 US Dollar)\nR0008-T06: 801E11270 -> 804F86260 (642656.11 Rupee)\nR0008-T07: 801E11270 -> 804324EF0 (628969.09 Yen)",
-   "recommended_action": "Further investigation is required to determine the nature of this ring and its potential money laundering activities."
+   "summary": "The ring R0008 exhibits a Scatter-Gather pattern, where one account (80B1BF360) sends to multiple accounts, and those middle accounts send to a final account. The transfers show that 80B1BF360 sent a total of $4010.95 to 4 different accounts, with the largest amount going to 8002B5EE0 ($16519.44).",
+   "evidence": "The evidence for this pattern is shown in the transfers: R0008-T01 (80B1BF360 to 80D52AE50), R0008-T02 (80B1BF360 to 80C4CCF20), R0008-T03 (80B1BF360 to 8002B5EE0), R0008-T04 (80B1BF360 to 81071A7F0), and R0008-T07 (8002B5EE0 to 80C5219E0).",
+   "recommended_action": "Further investigation is required to determine the nature of this ring and its potential money laundering activities. It is recommended that law enforcement agencies investigate the accounts involved in these transfers and gather more evidence."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "GATHER-SCATTER"
+  "true_pattern": "SCATTER-GATHER"
  },
  {
   "ring_id": "R0009",
@@ -262,16 +257,16 @@
     "R0009-T06",
     "R0009-T07"
    ],
-   "summary": "The ring R0009 exhibits a Scatter-Gather pattern, where one account (8093BA230) sends to multiple accounts, and those middle accounts then send to the same final account (803B8BFC0).",
-   "evidence": "Transfers R0009-T01 through R0009-T07 show the source account 8093BA230 sending to different middle accounts, which in turn send to the destination account 803B8BFC0.",
-   "recommended_action": "Further investigation is required to determine the legitimacy of these transactions and potential money laundering activity."
+   "summary": "The ring R0009 exhibits a Scatter-Gather pattern, where one source account (801E11270) sends to several middle accounts, and those middle accounts send to a final destination account. The transfers involve multiple currencies and amounts.",
+   "evidence": "The evidence for this pattern is shown in the transfers:\n\nR0009-T01: 8002DBAE0 -> 801E11270 (12481.21 Euro)\nR0009-T02: 800604EA0 -> 801E11270 (12983.78 Euro)\nR0009-T03: 801E11270 -> 8017A0600 (2067.37 Euro)\nR0009-T04: 801E11270 -> 80FA75C10 (13889.75 Swiss Franc)\nR0009-T05: 801E11270 -> 80C27CCE0 (2289.07 US Dollar)\nR0009-T06: 801E11270 -> 804F86260 (642656.11 Rupee)\nR0009-T07: 801E11270 -> 804324EF0 (628969.09 Yen)",
+   "recommended_action": "Further investigation is required to determine the nature of this ring and its potential money laundering activities."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "SCATTER-GATHER"
+  "true_pattern": "GATHER-SCATTER"
  },
  {
   "ring_id": "R0010",
@@ -288,9 +283,35 @@
     "R0010-T06",
     "R0010-T07"
    ],
-   "summary": "The ring R0010 exhibits a Scatter-Gather pattern, where the source account 80EB1E930 sends money to multiple middle accounts (808E06810, 8110882E0, 800360060, 80B91CD20, 811C16680, 808C1A610), and these middle accounts then send money to a final destination account.",
+   "summary": "The ring R0010 exhibits a Scatter-Gather pattern, where one account (8093BA230) sends to several middle accounts (80DA6F420, 80D955860, 80D634110, 800340470, 81223EDF0, 80236ED50, 8098DA930), and the middle accounts send to a single final account (803B8BFC0).",
+   "evidence": "The transfers show that the sender account (8093BA230) sends to multiple recipient accounts, which then send to the same final account (803B8BFC0). This pattern is indicative of money laundering.",
+   "recommended_action": "Further investigation is required to determine the extent of the money laundering activity and to identify any other suspicious transactions."
+  },
+  "tool_calls": [
+   "get_ring_transfers",
+   "submit_case_report"
+  ],
+  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "true_pattern": "SCATTER-GATHER"
+ },
+ {
+  "ring_id": "R0011",
+  "valid": true,
+  "report": {
+   "pattern": "SCATTER-GATHER",
+   "risk_level": "high",
+   "evidence_transfer_ids": [
+    "R0011-T01",
+    "R0011-T02",
+    "R0011-T03",
+    "R0011-T04",
+    "R0011-T05",
+    "R0011-T06",
+    "R0011-T07"
+   ],
+   "summary": "The ring R0011 exhibits a Scatter-Gather pattern, where the source account 80EB1E930 sends money to multiple middle accounts (808E06810, 8110882E0, 800360060, 80B91CD20, 811C16680, 808C1A610), and these middle accounts then send money to a final destination account.",
    "evidence": "The transfers show that the source account sends money to multiple middle accounts, and the middle accounts send money to a single final destination account. This pattern is indicative of a Scatter-Gather scheme, where the ring uses multiple layers to launder money.",
-   "recommended_action": "Further investigation is required to determine the full extent of the money laundering activity in this ring."
+   "recommended_action": "Further investigation is required to determine the full extent of the money laundering activity. The case should be referred to the Money Laundering Unit for further analysis and potential prosecution."
   },
   "tool_calls": [
    "get_ring_transfers",
@@ -300,16 +321,16 @@
   "true_pattern": "GATHER-SCATTER"
  },
  {
-  "ring_id": "R0011",
+  "ring_id": "R0012",
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0011-T01",
-    "R0011-T02"
+    "R0012-T01",
+    "R0012-T02"
    ],
-   "summary": "Ring R0011 exhibits a FAN-OUT pattern, where one account (804584340) sends to two different accounts (8045842A0 and 800425D10).",
+   "summary": "Ring R0012 exhibits a FAN-OUT pattern, where one account (804584340) sends to two different accounts (8045842A0 and 800425D10).",
    "evidence": "The transfers show that 804584340 sent 6137669.83 USD to 8045842A0 on 2022-09-10, and 3795.96 USD to 800425D10 on 2022-09-11.",
    "recommended_action": "Further investigation is required to determine the nature of these transactions."
   },
@@ -319,37 +340,6 @@
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
   "true_pattern": "BIPARTITE"
- },
- {
-  "ring_id": "R0012",
-  "valid": true,
-  "report": {
-   "pattern": "SCATTER-GATHER",
-   "risk_level": "high",
-   "evidence_transfer_ids": [
-    "R0012-T01",
-    "R0012-T02",
-    "R0012-T03",
-    "R0012-T04",
-    "R0012-T05",
-    "R0012-T06",
-    "R0012-T07",
-    "R0012-T08",
-    "R0012-T09",
-    "R0012-T10",
-    "R0012-T11",
-    "R0012-T12"
-   ],
-   "summary": "The ring R0012 exhibits a Scatter-Gather pattern, where the source account 8111CA220 sends money to multiple middle accounts (80EDE0B20, 803F63CA0, 807A67850, 808F66DC0, 800516840), which then send it to the final destination account 80CCC1960.",
-   "evidence": "The transfers show a clear pattern of money moving from the source account to multiple middle accounts, and then to the final destination account. This is consistent with a Scatter-Gather pattern, where the middle accounts act as intermediaries to launder the money.",
-   "recommended_action": "Further investigation is required to determine the full extent of the money laundering activity in this ring."
-  },
-  "tool_calls": [
-   "get_ring_transfers",
-   "submit_case_report"
-  ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "SCATTER-GATHER"
  },
  {
   "ring_id": "R0013",
@@ -369,11 +359,42 @@
     "R0013-T09",
     "R0013-T10",
     "R0013-T11",
-    "R0013-T12",
-    "R0013-T13",
-    "R0013-T14"
+    "R0013-T12"
    ],
-   "summary": "The ring R0013 exhibits a Scatter-Gather pattern, where the source account (808D6F2D0) sends money to multiple middle accounts, and those middle accounts then send it to a single final account. The amounts transferred range from $5587.92 to $19410.96.",
+   "summary": "The ring R0013 exhibits a Scatter-Gather pattern, where the source account 8111CA220 sends money to multiple middle accounts (802716DD0, 80EDE0B20, 803F63CA0, 807A67850, 808F66DC0, 800516840), which then send it to a single final account 80CCC1960.",
+   "evidence": "The transfers show that the source account is sending money to multiple middle accounts, and those middle accounts are sending it to the same final account. This pattern is indicative of money laundering.",
+   "recommended_action": "Further investigation is required to determine the full extent of the money laundering activity. The case should be escalated to a senior analyst for review."
+  },
+  "tool_calls": [
+   "get_ring_transfers",
+   "submit_case_report"
+  ],
+  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "true_pattern": "SCATTER-GATHER"
+ },
+ {
+  "ring_id": "R0014",
+  "valid": true,
+  "report": {
+   "pattern": "SCATTER-GATHER",
+   "risk_level": "high",
+   "evidence_transfer_ids": [
+    "R0014-T01",
+    "R0014-T02",
+    "R0014-T03",
+    "R0014-T04",
+    "R0014-T05",
+    "R0014-T06",
+    "R0014-T07",
+    "R0014-T08",
+    "R0014-T09",
+    "R0014-T10",
+    "R0014-T11",
+    "R0014-T12",
+    "R0014-T13",
+    "R0014-T14"
+   ],
+   "summary": "The ring R0014 exhibits a Scatter-Gather pattern, where the source account (808D6F2D0) sends money to multiple middle accounts, and those middle accounts then send it to a single final account. The amounts transferred range from $5587.92 to $19410.96.",
    "evidence": "The transfers show that the source account is sending money to various middle accounts, including 804189CD0, 808157020, 80B5B1FA0, 803ECD370, 80FBB04F0, 80E4F94A0, 807759540, 80639B830, 806238AD0, 80054DF50, 809C46E10, 8006CEA40, and 8051C37E0. These middle accounts then send money to a single final account, 807AD3140.",
    "recommended_action": "Further investigation is required to determine the true nature of this ring and its potential connection to money laundering."
   },
@@ -385,17 +406,17 @@
   "true_pattern": "FAN-OUT"
  },
  {
-  "ring_id": "R0014",
+  "ring_id": "R0015",
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0014-T01",
-    "R0014-T02"
+    "R0015-T01",
+    "R0015-T02"
    ],
-   "summary": "Ring R0014 exhibits a FAN-OUT pattern, where one account (804D02430) sends to two different accounts (804C167F0 and 8006757B0).",
-   "evidence": "The transfers show that 804D02430 sent 315933.36 Rupees to 804C167F0 (R0014-T01) and 13195.17 Euros to 8006757B0 (R0014-T02).",
+   "summary": "Ring R0015 exhibits a FAN-OUT pattern, where one account (804D02430) sends to two different accounts (804C167F0 and 8006757B0).",
+   "evidence": "The transfers show that 804D02430 sent 315933.36 to 804C167F0 and 13195.17 to 8006757B0.",
    "recommended_action": "Further investigation is required to determine the nature of these transactions."
   },
   "tool_calls": [
@@ -406,24 +427,24 @@
   "true_pattern": "FAN-IN"
  },
  {
-  "ring_id": "R0015",
+  "ring_id": "R0016",
   "valid": true,
   "report": {
    "pattern": "SCATTER-GATHER",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0015-T01",
-    "R0015-T02",
-    "R0015-T03",
-    "R0015-T04",
-    "R0015-T05",
-    "R0015-T06",
-    "R0015-T07",
-    "R0015-T08"
+    "R0016-T01",
+    "R0016-T02",
+    "R0016-T03",
+    "R0016-T04",
+    "R0016-T05",
+    "R0016-T06",
+    "R0016-T07",
+    "R0016-T08"
    ],
-   "summary": "The ring R0015 exhibits a Scatter-Gather pattern, where multiple accounts send money to the same final account (80F576BB0). The amounts transferred range from $2743.61 to $79665580.74.",
-   "evidence": "The transfers show that 80D4AFD60, 804671B60, 80E58F320, 807FE16D0, 806069F30, 80A03A470, 803C83D60, and 80911C350 all sent money to 80F576BB0. Additionally, 80F576BB0 also sent large amounts of money to 8080B4A60 and 808F60800.",
-   "recommended_action": "Further investigation is required to determine the source of the funds and the intended recipient of the large amount transferred on R0015-T08."
+   "summary": "The ring R0016 exhibits a Scatter-Gather pattern, where multiple accounts send funds to the same final account (80F576BB0). The amounts transferred range from $2743.61 to $79665580.74.",
+   "evidence": "The transfers show that 7 different accounts are sending funds to the same account 80F576BB0, with varying amounts. This pattern is indicative of a Scatter-Gather scheme, where multiple sources are funneled into a single destination.",
+   "recommended_action": "Further investigation is required to determine the source and destination of these funds, as well as any potential money laundering activity."
   },
   "tool_calls": [
    "get_ring_transfers",
@@ -431,27 +452,6 @@
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
   "true_pattern": "GATHER-SCATTER"
- },
- {
-  "ring_id": "R0016",
-  "valid": true,
-  "report": {
-   "pattern": "FAN-OUT",
-   "risk_level": "high",
-   "evidence_transfer_ids": [
-    "R0016-T01",
-    "R0016-T02"
-   ],
-   "summary": "Ring R0016 exhibits a FAN-OUT pattern, where one account (80079AE10) sends to two different accounts (80098DC70 and 8007C2A40).",
-   "evidence": "The transfers show that 80079AE10 sent \u20ac8335.39 to 80098DC70 on 2022-09-08 08:39:00 (R0016-T01) and \u00a515908.60 to 8007C2A40 on 2022-09-10 11:50:00 (R0016-T02).",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions."
-  },
-  "tool_calls": [
-   "get_ring_transfers",
-   "submit_case_report"
-  ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "FAN-IN"
  },
  {
   "ring_id": "R0017",
@@ -463,8 +463,8 @@
     "R0017-T01",
     "R0017-T02"
    ],
-   "summary": "Ring R0017 exhibits a FAN-OUT pattern, where one account (802D07110) sends to two different accounts (800852F80 and 802DBBA10).",
-   "evidence": "The transfers show that 802D07110 sent $1360.03 to 800852F80 on 2022-09-07 09:15:00 (R0017-T01) and $1566.49 to 802DBBA10 on 2022-09-09 21:05:00 (R0017-T02).",
+   "summary": "Ring R0017 exhibits a FAN-OUT pattern, where one account (80079AE10) sends to two different accounts (80098DC70 and 8007C2A40).",
+   "evidence": "The transfers show that 80079AE10 sent \u20ac8335.39 to 80098DC70 on 2022-09-08 08:39:00 (R0017-T01) and \u00a515908.60 to 8007C2A40 on 2022-09-10 11:50:00 (R0017-T02).",
    "recommended_action": "Further investigation is required to determine the nature of these transactions."
   },
   "tool_calls": [
@@ -484,8 +484,8 @@
     "R0018-T01",
     "R0018-T02"
    ],
-   "summary": "Ring R0018 exhibits a FAN-OUT pattern, where one account (80093B290) sends to two different accounts (80098A3D0 and 8009541B0).",
-   "evidence": "The transfers show that 80093B290 sent 11335.43 Euro to 80098A3D0 on 2022-09-07 02:39:00 (R0018-T01), and 3161.24 US Dollar to 8009541B0 on 2022-09-10 08:54:00 (R0018-T02).",
+   "summary": "Ring R0018 exhibits a FAN-OUT pattern, where one account (802D07110) sends to two different accounts (800852F80 and 802DBBA10).",
+   "evidence": "The transfers show that 802D07110 sent $1360.03 to 800852F80 on 2022-09-07 09:15:00 (R0018-T01) and $1566.49 to 802DBBA10 on 2022-09-09 21:05:00 (R0018-T02).",
    "recommended_action": "Further investigation is required to determine the nature of these transactions."
   },
   "tool_calls": [
@@ -493,22 +493,21 @@
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "SCATTER-GATHER"
+  "true_pattern": "FAN-IN"
  },
  {
   "ring_id": "R0019",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0019-T01",
-    "R0019-T02",
-    "R0019-T03"
+    "R0019-T02"
    ],
-   "summary": "The ring R0019 exhibits a Scatter-Gather pattern. The source account 80255E6A0 sends to three different middle accounts: 80098A3D0, 802561BA0, and 80255E9C0. These middle accounts then send the same amount to a final destination account.",
-   "evidence": "The transfers show that the ring R0019 is sending money from one set of accounts to another, with no clear indication of legitimate business activity or other explanations for the transactions.",
-   "recommended_action": "Further investigation is required to determine the nature and purpose of these transactions. This may include reviewing additional financial data, conducting interviews with individuals involved in the ring, and analyzing other relevant information."
+   "summary": "Ring R0019 exhibits a FAN-OUT pattern, where one account (80093B290) sends to two different accounts (80098A3D0 and 8009541B0).",
+   "evidence": "The transfers show that 80093B290 sent 11335.43 Euro to 80098A3D0 on 2022-09-07 02:39:00 (R0019-T01), and 3161.24 US Dollar to 8009541B0 on 2022-09-10 08:54:00 (R0019-T02).",
+   "recommended_action": "Further investigation is required to determine the nature of these transactions."
   },
   "tool_calls": [
    "get_ring_transfers",
@@ -526,10 +525,32 @@
    "evidence_transfer_ids": [
     "R0020-T01",
     "R0020-T02",
-    "R0020-T03",
-    "R0020-T04"
+    "R0020-T03"
    ],
-   "summary": "The ring R0020 exhibits a Scatter-Gather pattern, where one account (8009D3030) sends to multiple accounts (80655B290, 8013FD400, 807081420, and 8048F5FC0), and these middle accounts send the funds to a final destination.",
+   "summary": "The ring R0020 exhibits a Scatter-Gather pattern, where one account (80255E6A0) sends to multiple accounts (80098A3D0 and 802561BA0), and those middle accounts send to another account (80255E9C0).",
+   "evidence": "The transfers show that 80255E6A0 sent 9808.16 to 80098A3D0, 32540.39 to 802561BA0, and 1066.67 to 80255E9C0. These middle accounts then received amounts from each other.",
+   "recommended_action": "Further investigation is required to determine the full extent of the money laundering activity in this ring."
+  },
+  "tool_calls": [
+   "get_ring_transfers",
+   "submit_case_report"
+  ],
+  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "true_pattern": "SCATTER-GATHER"
+ },
+ {
+  "ring_id": "R0021",
+  "valid": true,
+  "report": {
+   "pattern": "SCATTER-GATHER",
+   "risk_level": "high",
+   "evidence_transfer_ids": [
+    "R0021-T01",
+    "R0021-T02",
+    "R0021-T03",
+    "R0021-T04"
+   ],
+   "summary": "The ring R0021 exhibits a Scatter-Gather pattern, where one account (8009D3030) sends to multiple accounts (80655B290, 8013FD400, 807081420, and 8048F5FC0), and these middle accounts send the funds to a final destination.",
    "evidence": "The transfers show that 8009D3030 sent $1553049.89 to 80655B290, $10775.67 to 8013FD400, $13257.33 to 807081420, and $6620.34 to 8048F5FC0.",
    "recommended_action": "Further investigation is required to determine the final destination of these funds."
   },
@@ -541,27 +562,6 @@
   "true_pattern": "FAN-OUT"
  },
  {
-  "ring_id": "R0021",
-  "valid": true,
-  "report": {
-   "pattern": "FAN-OUT",
-   "risk_level": "high",
-   "evidence_transfer_ids": [
-    "R0021-T01",
-    "R0021-T02"
-   ],
-   "summary": "Ring R0021 exhibits a FAN-OUT pattern, where one account (800C15DD0) sends to two different accounts (801FFD3E0 and 80D3B56B0).",
-   "evidence": "The transfers show that 800C15DD0 sent \u20ac25,646,600.04 to 801FFD3E0 (R0021-T01), and 801FFD3E0 then sent $28,560,386.09 to 80D3B56B0 (R0021-T02).",
-   "recommended_action": "Further investigation is required to determine the nature of this ring's activities."
-  },
-  "tool_calls": [
-   "get_ring_transfers",
-   "submit_case_report"
-  ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "RANDOM"
- },
- {
   "ring_id": "R0022",
   "valid": true,
   "report": {
@@ -569,38 +569,18 @@
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0022-T01",
-    "R0022-T02",
-    "R0022-T03",
-    "R0022-T04",
-    "R0022-T05",
-    "R0022-T06",
-    "R0022-T07",
-    "R0022-T08",
-    "R0022-T09",
-    "R0022-T10",
-    "R0022-T11",
-    "R0022-T12",
-    "R0022-T13",
-    "R0022-T14",
-    "R0022-T15",
-    "R0022-T16",
-    "R0022-T17",
-    "R0022-T18",
-    "R0022-T19",
-    "R0022-T20",
-    "R0022-T21",
-    "R0022-T22"
+    "R0022-T02"
    ],
-   "summary": "The ring R0022 exhibits a Scatter-Gather pattern, where multiple accounts send to one hub account (8043A0FB0), and that same hub then sends to several others.",
-   "evidence": "Transfers from accounts 80E8D9DE0, 80A5F9F20, 800D0F970, 80C33DAC0, 80B9B49F0, 80BAE7420, 80C05E250, 80603F590, 8027DF560, 80F091410, 8043A6650, 8110FA000, 80813F2F0, 800D21FF0, 806DD7B70, 805E120A0, 80D6271B0, 80FFF4150, 802F78670, 8095526B0, 8026687E0, 809320130",
-   "recommended_action": "Further investigation is required to determine the nature of this ring and its potential money laundering activities."
+   "summary": "Ring R0022 exhibits a Scatter-Gather pattern, where one account (801FFD3E0) receives funds from multiple other accounts (800C15DD0 and 80D3B56B0), indicating potential money laundering activity.",
+   "evidence": "The transfers show that 800C15DD0 sent \u20ac25,646,600.04 to 801FFD3E0 (R0022-T01) and 80D3B56B0 received $28,560,386.09 from 801FFD3E0 (R0022-T02).",
+   "recommended_action": "Further investigation is required to determine the nature of this activity."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "GATHER-SCATTER"
+  "true_pattern": "RANDOM"
  },
  {
   "ring_id": "R0023",
@@ -623,9 +603,50 @@
     "R0023-T12",
     "R0023-T13",
     "R0023-T14",
-    "R0023-T15"
+    "R0023-T15",
+    "R0023-T16",
+    "R0023-T17",
+    "R0023-T18",
+    "R0023-T19",
+    "R0023-T20",
+    "R0023-T21",
+    "R0023-T22"
    ],
-   "summary": "The ring R0023 exhibits a Scatter-Gather pattern, where the source account 809BFD6B0 sends money to multiple middle accounts (80DF1C220, 80A5DFA40, 80245C4A0, 808E0ED00, 80A478E10, 81038DCB0, 806DB4BA0, 8073DCDF0, 804409300, 80FE5ABE0, 805B0A6A0, 800DE5840, 80C3C2A60, 80BE64830, 8065B6980), and the middle accounts then send money to a single final account (804409300).",
+   "summary": "The ring R0023 exhibits a Scatter-Gather pattern, where multiple accounts send money to one central account (8043A0FB0), and that same central account then sends money to several other accounts.",
+   "evidence": "The transfers show that the money is being funneled from multiple sources to the account 8043A0FB0, which then distributes it to various other accounts. This pattern is indicative of a Scatter-Gather scheme, where the ring is attempting to disguise the origin and destination of the funds.",
+   "recommended_action": "Further investigation is required to determine the full extent of this scheme and to identify any potential money laundering activity."
+  },
+  "tool_calls": [
+   "get_ring_transfers",
+   "submit_case_report"
+  ],
+  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "true_pattern": "GATHER-SCATTER"
+ },
+ {
+  "ring_id": "R0024",
+  "valid": true,
+  "report": {
+   "pattern": "SCATTER-GATHER",
+   "risk_level": "high",
+   "evidence_transfer_ids": [
+    "R0024-T01",
+    "R0024-T02",
+    "R0024-T03",
+    "R0024-T04",
+    "R0024-T05",
+    "R0024-T06",
+    "R0024-T07",
+    "R0024-T08",
+    "R0024-T09",
+    "R0024-T10",
+    "R0024-T11",
+    "R0024-T12",
+    "R0024-T13",
+    "R0024-T14",
+    "R0024-T15"
+   ],
+   "summary": "The ring R0024 exhibits a Scatter-Gather pattern, where the source account 809BFD6B0 sends money to multiple middle accounts (80DF1C220, 80A5DFA40, 80245C4A0, 808E0ED00, 80A478E10, 81038DCB0, 806DB4BA0, 8073DCDF0, 804409300, 80FE5ABE0, 805B0A6A0, 800DE5840, 80C3C2A60, 80BE64830, 8065B6980), and the middle accounts then send money to a single final account (804409300).",
    "evidence": "The transfers show that the source account is sending money to multiple middle accounts, and the middle accounts are then sending money to a single final account. This pattern is indicative of a Scatter-Gather scheme, where the ring is trying to disguise the flow of money.",
    "recommended_action": "Further investigation is required to determine the full extent of the ring's activities and to identify any potential money laundering schemes."
   },
@@ -637,17 +658,17 @@
   "true_pattern": "FAN-OUT"
  },
  {
-  "ring_id": "R0024",
+  "ring_id": "R0025",
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0024-T01",
-    "R0024-T02"
+    "R0025-T01",
+    "R0025-T02"
    ],
-   "summary": "Ring R0024 exhibits a FAN-OUT pattern, where one account (8046427D0) sends to two different accounts (800E3D880 and 804642640).",
-   "evidence": "The transfers show that 8046427D0 sent \u20ac15,065.13 to 800E3D880 (R0024-T01) and \u00a548,914.30 to 804642640 (R0024-T02).",
+   "summary": "Ring R0025 exhibits a FAN-OUT pattern, where one account (8046427D0) sends to two different accounts (800E3D880 and 804642640).",
+   "evidence": "The transfers show that 8046427D0 sent \u20ac15,065.13 to 800E3D880 (R0025-T01) and \u00a548,914.30 to 804642640 (R0025-T02).",
    "recommended_action": "Further investigation is required to determine the nature of these transactions."
   },
   "tool_calls": [
@@ -658,35 +679,35 @@
   "true_pattern": "FAN-IN"
  },
  {
-  "ring_id": "R0025",
+  "ring_id": "R0026",
   "valid": true,
   "report": {
    "pattern": "SCATTER-GATHER",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0025-T01",
-    "R0025-T02",
-    "R0025-T03",
-    "R0025-T04",
-    "R0025-T05",
-    "R0025-T06",
-    "R0025-T07",
-    "R0025-T08",
-    "R0025-T09",
-    "R0025-T10",
-    "R0025-T11",
-    "R0025-T12",
-    "R0025-T13",
-    "R0025-T14",
-    "R0025-T15",
-    "R0025-T16",
-    "R0025-T17",
-    "R0025-T18",
-    "R0025-T19"
+    "R0026-T01",
+    "R0026-T02",
+    "R0026-T03",
+    "R0026-T04",
+    "R0026-T05",
+    "R0026-T06",
+    "R0026-T07",
+    "R0026-T08",
+    "R0026-T09",
+    "R0026-T10",
+    "R0026-T11",
+    "R0026-T12",
+    "R0026-T13",
+    "R0026-T14",
+    "R0026-T15",
+    "R0026-T16",
+    "R0026-T17",
+    "R0026-T18",
+    "R0026-T19"
    ],
-   "summary": "The ring R0025 has a scatter-gather pattern, where the central account 808B1C350 receives funds from multiple sources and then sends them to other accounts.",
-   "evidence": "The transfers show that 808B1C350 is receiving funds from various accounts (R0025-T01, R0025-T02, R0025-T03, R0025-T04, R0025-T05, R0025-T06, R0025-T07) and then sending them to other accounts (R0025-T08, R0025-T09, R0025-T10, R0025-T11, R0025-T12, R0025-T13, R0025-T14, R0025-T15, R0025-T16, R0025-T17, R0025-T18, R0025-T19).",
-   "recommended_action": "Further investigation is required to determine the source of the funds and the intended recipient of the funds."
+   "summary": "The ring R0026 exhibits a Scatter-Gather pattern, where the source account 808B1C350 sends money to multiple middle accounts (801253D80, 80878BA20, 80CE8FDA0, 801C152A0, 80832DDB0, 80391BE70, 80ED3AC70, 80A9D0C60, 803724320, 80165CCB0, 802AD8DF0, 80E029020, 8032CED30, 80BFF2510, 80429A1C0, 809F49D20, 8042CDD80, 801085420) and then to a final destination account (80ED3AC70, 80A9D0C60, 803724320, 80165CCB0, 802AD8DF0, 80E029020, 8032CED30, 80BFF2510, 80429A1C0, 809F49D20, 8042CDD80, 801085420).",
+   "evidence": "The transfers show a clear pattern of money being sent from the source account to multiple middle accounts, and then to a final destination account. This is consistent with a Scatter-Gather pattern.",
+   "recommended_action": "Further investigation is required to determine the true nature of this ring and its potential for money laundering."
   },
   "tool_calls": [
    "get_ring_transfers",
@@ -696,17 +717,17 @@
   "true_pattern": "GATHER-SCATTER"
  },
  {
-  "ring_id": "R0026",
+  "ring_id": "R0027",
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0026-T01",
-    "R0026-T02"
+    "R0027-T01",
+    "R0027-T02"
    ],
-   "summary": "Ring R0026 exhibits a FAN-OUT pattern, where one account (8010D4FC0) sends to two different accounts: 80C981A10 and 8010E2D20.",
-   "evidence": "The transfers show that the source account 8010D4FC0 sent $110995.29 to 80C981A10 and $2698.50 to 8010E2D20.",
+   "summary": "Ring R0027 exhibits a FAN-OUT pattern, where one account (8010D4FC0) sends to two different accounts (80C981A10 and 8010E2D20).",
+   "evidence": "The transfers show that the source account (8010D4FC0) sent $110995.29 to 80C981A10 and $2698.50 to 8010E2D20.",
    "recommended_action": "Further investigation is required to determine the nature of these transactions."
   },
   "tool_calls": [
@@ -717,19 +738,19 @@
   "true_pattern": "STACK"
  },
  {
-  "ring_id": "R0027",
+  "ring_id": "R0028",
   "valid": true,
   "report": {
    "pattern": "SCATTER-GATHER",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0027-T01",
-    "R0027-T02",
-    "R0027-T03"
+    "R0028-T01",
+    "R0028-T02",
+    "R0028-T03"
    ],
-   "summary": "The ring R0027 exhibits a Scatter-Gather pattern. The source account 80EBF1580 sends to three different middle accounts: 80145D800, 80EBF2480, and 80EBF12C0. These middle accounts then send the same amount to a final destination account.",
-   "evidence": "The transfers show that the ring R0027 is sending money from one set of accounts to another, with no clear indication of legitimate business activity or other explanations for the transactions.",
-   "recommended_action": "Further investigation is required to determine the nature and purpose of these transactions. This may include reviewing additional financial data, conducting interviews with individuals involved in the ring, and analyzing other relevant information."
+   "summary": "The ring R0028 exhibits a Scatter-Gather pattern, where one account (80EBF1580) sends to multiple accounts (80145D800, 80EBF2480, and 80EBF12C0), and these middle accounts send the funds to a final destination.",
+   "evidence": "The transfers show that 80EBF1580 sent $15,015.53 to 80145D800, $38,523.04 to 80EBF2480, and $2,681.32 to 80EBF12C0.",
+   "recommended_action": "Further investigation is required to determine the final destination of these funds and to identify any potential money laundering activity."
   },
   "tool_calls": [
    "get_ring_transfers",
@@ -739,22 +760,22 @@
   "true_pattern": "FAN-IN"
  },
  {
-  "ring_id": "R0028",
+  "ring_id": "R0029",
   "valid": true,
   "report": {
    "pattern": "SCATTER-GATHER",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0028-T01",
-    "R0028-T02",
-    "R0028-T03",
-    "R0028-T04",
-    "R0028-T05",
-    "R0028-T06",
-    "R0028-T07",
-    "R0028-T08"
+    "R0029-T01",
+    "R0029-T02",
+    "R0029-T03",
+    "R0029-T04",
+    "R0029-T05",
+    "R0029-T06",
+    "R0029-T07",
+    "R0029-T08"
    ],
-   "summary": "The ring R0028 exhibits a Scatter-Gather pattern, where the source account 80C8966E0 sends money to multiple middle accounts (801C7C860, 80F519ED0, 8014EA0D0, 806D3C9E0, 80A6A9B40, 803421B00, 80DADEFF0), and these middle accounts then send the money to a final destination account (no single final destination account identified).",
+   "summary": "The ring R0029 exhibits a Scatter-Gather pattern, where the source account 80C8966E0 sends money to multiple middle accounts (801C7C860, 80F519ED0, 8014EA0D0, 806D3C9E0, 80A6A9B40, 803421B00, 80DADEFF0), and these middle accounts then send the money to a final destination account (no single final destination account identified).",
    "evidence": "The transfers show that the source account 80C8966E0 sends money to multiple middle accounts, and these middle accounts then send the money to different final destinations. This pattern is indicative of a Scatter-Gather scheme, where the ring attempts to disguise the flow of funds by using multiple intermediaries.",
    "recommended_action": "Further investigation is required to identify the final destination accounts and to determine the full extent of the ring's activities."
   },
@@ -766,18 +787,18 @@
   "true_pattern": "FAN-OUT"
  },
  {
-  "ring_id": "R0029",
+  "ring_id": "R0030",
   "valid": true,
   "report": {
    "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0029-T01",
-    "R0029-T02"
+    "R0030-T01",
+    "R0030-T02"
    ],
-   "summary": "Ring R0029 exhibits a FAN-OUT pattern, where one account (810D8A060) sends to two different accounts: 810D94790 and 801658CE0.",
-   "evidence": "The transfers show that 810D8A060 sent 2877.2 Euro to 810D94790 (R0029-T01) and 17684.01 US Dollar to 801658CE0 (R0029-T02).",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions."
+   "summary": "The ring R0030 appears to be a FAN-OUT pattern, where one account (810D8A060) sends money to two different accounts (810D94790 and 801658CE0).",
+   "evidence": "The transfers show that 810D8A060 sent 2877.2 Euro to 810D94790 (R0030-T01), and then sent 17684.01 US Dollar to 801658CE0 (R0030-T02).",
+   "recommended_action": "Further investigation is required to determine the nature of this ring and its potential money laundering activities."
   },
   "tool_calls": [
    "get_ring_transfers",
@@ -785,48 +806,6 @@
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
   "true_pattern": "FAN-IN"
- },
- {
-  "ring_id": "R0030",
-  "valid": true,
-  "report": {
-   "pattern": "FAN-IN",
-   "risk_level": "high",
-   "evidence_transfer_ids": [
-    "R0030-T01",
-    "R0030-T02",
-    "R0030-T03",
-    "R0030-T04",
-    "R0030-T05",
-    "R0030-T06",
-    "R0030-T07",
-    "R0030-T08",
-    "R0030-T09",
-    "R0030-T10",
-    "R0030-T11",
-    "R0030-T12",
-    "R0030-T13",
-    "R0030-T14",
-    "R0030-T15",
-    "R0030-T16",
-    "R0030-T17",
-    "R0030-T18",
-    "R0030-T19",
-    "R0030-T20",
-    "R0030-T21",
-    "R0030-T22",
-    "R0030-T23"
-   ],
-   "summary": "The ring R0030 has a high risk of money laundering due to the large number of transactions flowing into a single account. The evidence transfer_ids show that multiple accounts are sending funds to one account, which is a characteristic of the FAN-IN pattern.",
-   "evidence": "The transfers show that several different accounts are sending funds to one account (803DE4A90), indicating a high risk of money laundering. This pattern is consistent with the FAN-IN pattern, where multiple sender accounts send funds to one recipient account.",
-   "recommended_action": "Further investigation is required to determine the source and destination of these funds. The case should be escalated to a senior analyst for review."
-  },
-  "tool_calls": [
-   "get_ring_transfers",
-   "submit_case_report"
-  ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "GATHER-SCATTER"
  },
  {
   "ring_id": "R0031",
@@ -850,18 +829,25 @@
     "R0031-T13",
     "R0031-T14",
     "R0031-T15",
-    "R0031-T16"
+    "R0031-T16",
+    "R0031-T17",
+    "R0031-T18",
+    "R0031-T19",
+    "R0031-T20",
+    "R0031-T21",
+    "R0031-T22",
+    "R0031-T23"
    ],
-   "summary": "The ring R0031 exhibits a Scatter-Gather pattern, where the source account 805DB7F20 sends money to multiple middle accounts, and those middle accounts then send it to a single final account. The transfers involve various currencies and amounts.",
-   "evidence": "The evidence for this pattern includes the following transfers:\n\nR0031-T01: 8834.78 Euro from 805DB7F20 to 80E427DE0\nR0031-T02: 10064.89 Euro from 805DB7F20 to 801F99F20\nR0031-T03: 9254.38 US Dollar from 805DB7F20 to 80AEBD9D0\nR0031-T04: 8516.15 Shekel from 805DB7F20 to 8107E4020\nR0031-T05: 7578.7 Euro from 805DB7F20 to 81071EAA0\nR0031-T06: 12729.42 US Dollar from 805DB7F20 to 801D08580\nR0031-T07: 834985.93 Ruble from 805DB7F20 to 806FD7DE0\nR0031-T08: 13922.94 Euro from 805DB7F20 to 80A090510\nR0031-T09: 11390.33 US Dollar from 805DB7F20 to 811F005C0\nR0031-T10: 18132.22 US Dollar from 805DB7F20 to 8043C7360\nR0031-T11: 15716.83 US Dollar from 805DB7F20 to 802E7F950\nR0031-T12: 1886.82 US Dollar from 805DB7F20 to 8123CC980\nR0031-T13: 14295.77 Euro from 805DB7F20 to 80212D6B0\nR0031-T14: 4682.39 Euro from 805DB7F20 to 80A37E600\nR0031-T15: 27152.44 Australian Dollar from 805DB7F20 to 80AD14210\nR0031-T16: 9652.37 US Dollar from 805DB7F20 to 808252DC0",
-   "recommended_action": "Further investigation is required to determine the nature of this ring and its potential money laundering activities."
+   "summary": "The ring R0031 exhibits a Scatter-Gather pattern, where multiple accounts send money to one central account (803DE4A90), and that same hub account then sends money to several other accounts. This indicates potential money laundering activity.",
+   "evidence": "The transfers show a consistent pattern of accounts sending money to 803DE4A90, and then 803DE4A90 sending money to multiple other accounts. This suggests a centralized control mechanism, which is often indicative of money laundering activity.",
+   "recommended_action": "Further investigation is required to determine the extent of this money laundering activity and to identify any individuals or entities involved."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "FAN-OUT"
+  "true_pattern": "GATHER-SCATTER"
  },
  {
   "ring_id": "R0032",
@@ -874,18 +860,29 @@
     "R0032-T02",
     "R0032-T03",
     "R0032-T04",
-    "R0032-T05"
+    "R0032-T05",
+    "R0032-T06",
+    "R0032-T07",
+    "R0032-T08",
+    "R0032-T09",
+    "R0032-T10",
+    "R0032-T11",
+    "R0032-T12",
+    "R0032-T13",
+    "R0032-T14",
+    "R0032-T15",
+    "R0032-T16"
    ],
-   "summary": "The ring R0032 exhibits a Scatter-Gather pattern, where multiple accounts send to the same final account (80C356B30). The amounts transferred range from $3361.03 to $15320.2.",
-   "evidence": "The transfers show that 80DB58CC0, 80D213A20, 8024129E0, 80D601030, and 803425BE0 all sent to 80C356B30. The amounts transferred by these accounts are $3361.03, $13639.72, $1126160.08, $13578.18, and $15320.2 respectively.",
-   "recommended_action": "Further investigation is required to determine the source of the funds and the intended recipient of the final account 80C356B30."
+   "summary": "The ring R0032 exhibits a Scatter-Gather pattern, where the source account 805DB7F20 sends money to multiple middle accounts (801F99F20, 80AEBD9D0, 8107E4020, 81071EAA0, 801D08580, 806FD7DE0, 80A090510, 811F005C0, 8043C7360, 802E7F950, 8123CC980, 80212D6B0, 80A37E600, 80AD14210, 808252DC0) and then those middle accounts send money to a single final account (801F99F20, 80AEBD9D0, 8107E4020, 81071EAA0, 801D08580, 806FD7DE0, 80A090510, 811F005C0, 8043C7360, 802E7F950, 8123CC980, 80212D6B0, 80A37E600, 80AD14210, 808252DC0).",
+   "evidence": "The transfers show that the source account is sending money to multiple middle accounts, and those middle accounts are then sending money to a single final account. This pattern is indicative of a Scatter-Gather scheme, where the ring is trying to disguise the flow of money.",
+   "recommended_action": "Further investigation is required to determine the full extent of the ring's activities and to identify any potential money laundering schemes."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "GATHER-SCATTER"
+  "true_pattern": "FAN-OUT"
  },
  {
   "ring_id": "R0033",
@@ -898,24 +895,18 @@
     "R0033-T02",
     "R0033-T03",
     "R0033-T04",
-    "R0033-T05",
-    "R0033-T06",
-    "R0033-T07",
-    "R0033-T08",
-    "R0033-T09",
-    "R0033-T10",
-    "R0033-T11"
+    "R0033-T05"
    ],
-   "summary": "The ring R0033 exhibits a Scatter-Gather pattern, where the source account 802873390 sends money to multiple middle accounts (80C1460F0, 80EBECAD0, 80C4F7380, 80D49F930, 80BA8AD00, 80CB568B0, 8086C0910, 80EBF9190, 80F00D2B0, 811A5D510), and the middle accounts send money to a final destination account (80A9E7A40).",
-   "evidence": "The transfers show that the source account is sending money to multiple middle accounts, which are then sending money to the same final destination account. This pattern is indicative of a Scatter-Gather scheme, where the ring members are trying to disguise the origin and destination of the funds.",
-   "recommended_action": "Further investigation is required to determine the true nature of this ring and its potential involvement in money laundering activities."
+   "summary": "The ring R0033 exhibits a Scatter-Gather pattern, where multiple accounts send to the same final account (80C356B30). The amounts transferred range from $3361.03 to $15320.2.",
+   "evidence": "The transfers show that 80DB58CC0, 80D213A20, 8024129E0, 80D601030, and 803425BE0 all sent to 80C356B30. The amounts transferred by these accounts are $3361.03, $13639.72, $1126160.08, $13578.18, and $15320.2 respectively.",
+   "recommended_action": "Further investigation is required to determine the source of the funds and the intended recipient of the final account 80C356B30."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "FAN-OUT"
+  "true_pattern": "GATHER-SCATTER"
  },
  {
   "ring_id": "R0034",
@@ -925,18 +916,27 @@
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0034-T01",
-    "R0034-T02"
+    "R0034-T02",
+    "R0034-T03",
+    "R0034-T04",
+    "R0034-T05",
+    "R0034-T06",
+    "R0034-T07",
+    "R0034-T08",
+    "R0034-T09",
+    "R0034-T10",
+    "R0034-T11"
    ],
-   "summary": "Ring R0034 exhibits a Scatter-Gather pattern, where one account (804642430) sends to two other accounts (80BFE6D70 and 8028CF9A0), which then send to a final account.",
-   "evidence": "The transfers show that 804642430 sent $6,467,426.25 to 80BFE6D70 on 2022-09-09, and 80BFE6D70 sent $5,295,980.28 to 8028CF9A0 on 2022-09-10.",
-   "recommended_action": "Further investigation is required to determine the nature of this ring's activities."
+   "summary": "The ring R0034 exhibits a Scatter-Gather pattern, where the source account 802873390 sends money to multiple middle accounts (80C1460F0, 80EBECAD0, 80C4F7380, 80D49F930, 80BA8AD00, 80CB568B0, 8086C0910, 80EBF9190, 80F00D2B0, 811A5D510), and the middle accounts send money to a single final account (80A9E7A40).",
+   "evidence": "The transfers show that the source account is sending money to multiple middle accounts, which are then sending money to the same final account. This pattern is indicative of a Scatter-Gather scheme, where the ring members are trying to disguise the origin and destination of the funds.",
+   "recommended_action": "Further investigation is required to determine the identity of the ring members and the final account. The case should be escalated to a senior analyst for review."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "STACK"
+  "true_pattern": "FAN-OUT"
  },
  {
   "ring_id": "R0035",
@@ -946,21 +946,18 @@
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0035-T01",
-    "R0035-T02",
-    "R0035-T03",
-    "R0035-T04",
-    "R0035-T05"
+    "R0035-T02"
    ],
-   "summary": "The ring R0035 exhibits a Scatter-Gather pattern, where the source account 8030004E0 sends to several middle accounts (810B68D50, 80AC45CA0, 80C702290, and 808A00B60), which then send to a final destination account. The amounts transferred range from $1365.31 to $10159354.24.",
-   "evidence": "The transfers show that the source account is sending to multiple middle accounts, and those middle accounts are sending to a single final destination account. This pattern is indicative of money laundering activity.",
-   "recommended_action": "Submit this case for further investigation and potential prosecution."
+   "summary": "Ring R0035 exhibits a Scatter-Gather pattern, where one account (804642430) sends to two other accounts (80BFE6D70 and 8028CF9A0), which then send to a final account.",
+   "evidence": "The transfers show that 804642430 sent $6,467,426.25 to 80BFE6D70 on 2022-09-09, and 80BFE6D70 sent $5,295,980.28 to 8028CF9A0 on 2022-09-10.",
+   "recommended_action": "Further investigation is required to determine the nature of this ring's activities."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "SCATTER-GATHER"
+  "true_pattern": "STACK"
  },
  {
   "ring_id": "R0036",
@@ -973,20 +970,18 @@
     "R0036-T02",
     "R0036-T03",
     "R0036-T04",
-    "R0036-T05",
-    "R0036-T06",
-    "R0036-T07"
+    "R0036-T05"
    ],
-   "summary": "The ring R0036 exhibits a Scatter-Gather pattern, where the source account 8106B1750 sends to multiple middle accounts (808A4BBD0, 810D07D20, 804BB6430, 80388CD20, 8115C79B0, 803197B30, 807FDA6D0), and these middle accounts then send to a final destination account.",
-   "evidence": "The transfers show that the source account 8106B1750 sends to multiple middle accounts with different amounts. For example, R0036-T01 is 12650.74 Euro sent to 808A4BBD0, while R0036-T02 is 5645.05 Euro sent to 810D07D20. The final destination account receives funds from these middle accounts as well.",
-   "recommended_action": "Further investigation is required to determine the true nature of this ring and its potential money laundering activities."
+   "summary": "The ring R0036 exhibits a Scatter-Gather pattern, where the source account 8030004E0 sends to several middle accounts (810B68D50, 80AC45CA0, 80C702290, and 808A00B60), which then send to a final destination account. The amounts transferred range from $1365.31 to $10159354.24.",
+   "evidence": "The transfers show that the source account 8030004E0 sends to multiple accounts, and those middle accounts send to a single final destination account (808A00B60). This pattern is indicative of money laundering activity.",
+   "recommended_action": "Submit this case for further investigation and potential prosecution."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "GATHER-SCATTER"
+  "true_pattern": "SCATTER-GATHER"
  },
  {
   "ring_id": "R0037",
@@ -999,11 +994,13 @@
     "R0037-T02",
     "R0037-T03",
     "R0037-T04",
-    "R0037-T05"
+    "R0037-T05",
+    "R0037-T06",
+    "R0037-T07"
    ],
-   "summary": "The ring R0037 exhibits a Scatter-Gather pattern, where one account (803C75EA0) sends to multiple accounts, and those middle accounts send to a final account.",
-   "evidence": "Transfers from 803C75EA0 to 807EACC20, 810BE6260, and 8031A2600, with amounts of $9371.41, $17234.84, and $18102.46 respectively. These middle accounts then send to 80943E5F0 and 80C1EDA50, with amounts of $6206.76 and $336915.71 respectively.",
-   "recommended_action": "Further investigation is required to determine the full extent of this ring's activities."
+   "summary": "The ring R0037 exhibits a Scatter-Gather pattern, where the source account 8106B1750 sends to multiple middle accounts (808A4BBD0, 810D07D20, 804BB6430, 80388CD20, 8115C79B0, 803197B30, 807FDA6D0), and these middle accounts then send to a final destination account.",
+   "evidence": "The transfers show that the source account 8106B1750 sends money to multiple middle accounts, which in turn send money to the same final destination account. This pattern is indicative of a Scatter-Gather scheme, where the ring uses multiple layers to launder money.",
+   "recommended_action": "Further investigation is required to determine the full extent of the money laundering activity and to identify any other potential victims or accomplices."
   },
   "tool_calls": [
    "get_ring_transfers",
@@ -1016,14 +1013,38 @@
   "ring_id": "R0038",
   "valid": true,
   "report": {
-   "pattern": "FAN-OUT",
+   "pattern": "SCATTER-GATHER",
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0038-T01",
-    "R0038-T02"
+    "R0038-T02",
+    "R0038-T03",
+    "R0038-T04",
+    "R0038-T05"
    ],
-   "summary": "Ring R0038 exhibits a FAN-OUT pattern, where one account (80338EC60) sends to two different accounts: 80D0E9FB0 and 803382430.",
-   "evidence": "The transfers show that 80338EC60 sent 12858.54 Euro to 80D0E9FB0 (R0038-T01), and 3318.97 US Dollar to 803382430 (R0038-T02).",
+   "summary": "The ring R0038 exhibits a Scatter-Gather pattern, where one account (803C75EA0) sends to multiple accounts, and those middle accounts send to a final account.",
+   "evidence": "Transfers between 803C75EA0 and other accounts show the source sending funds to multiple recipients. Transfers from these recipient accounts back to 803C75EA0 demonstrate the gathering of funds in this pattern.",
+   "recommended_action": "Further investigation is required to determine the full extent of the ring's activities."
+  },
+  "tool_calls": [
+   "get_ring_transfers",
+   "submit_case_report"
+  ],
+  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "true_pattern": "GATHER-SCATTER"
+ },
+ {
+  "ring_id": "R0039",
+  "valid": true,
+  "report": {
+   "pattern": "FAN-OUT",
+   "risk_level": "high",
+   "evidence_transfer_ids": [
+    "R0039-T01",
+    "R0039-T02"
+   ],
+   "summary": "Ring R0039 exhibits a FAN-OUT pattern, where one account (80338EC60) sends to two different accounts: 80D0E9FB0 and 803382430.",
+   "evidence": "The transfers show that 80338EC60 sent 12858.54 Euro to 80D0E9FB0 (R0039-T01), and 3318.97 US Dollar to 803382430 (R0039-T02).",
    "recommended_action": "Further investigation is required to determine the nature of these transactions."
   },
   "tool_calls": [
@@ -1034,23 +1055,21 @@
   "true_pattern": "FAN-OUT"
  },
  {
-  "ring_id": "R0039",
+  "ring_id": "R0040",
   "valid": true,
   "report": {
    "pattern": "SCATTER-GATHER",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0039-T01",
-    "R0039-T02",
-    "R0039-T03",
-    "R0039-T04",
-    "R0039-T05",
-    "R0039-T06",
-    "R0039-T07"
+    "R0040-T01",
+    "R0040-T02",
+    "R0040-T03",
+    "R0040-T04",
+    "R0040-T07"
    ],
-   "summary": "The ring R0039 exhibits a Scatter-Gather pattern, where one account sends to several middle accounts, which all send on to the same final account. The transfers involve multiple currencies and countries.",
-   "evidence": "The evidence for this pattern is shown in the transfers:\n\nR0039-T01: 808718090 -> 8033ACE30 (1416.27 USD)\nR0039-T02: 8033ACE30 -> 80543A870 (94626.05 USD)\nR0039-T03: 80543A870 -> 8064773A0 (99938.5 RUB)\nR0039-T04: 8064773A0 -> 80C90D1D0 (1219.41 USD)\nR0039-T05: 80C90D1D0 -> 80BE84A00 (23554.37 MXN)\nR0039-T06: 80BE84A00 -> 80EE582B0 (1065.19 USD)\nR0039-T07: 80C90D1D0 -> 80C90D130 (1463.11 USD)",
-   "recommended_action": "Further investigation is required to determine the nature of this ring and its potential money laundering activities."
+   "summary": "The ring R0040 exhibits a Scatter-Gather pattern, where one account sends to several middle accounts, which all send on to the same final account. The transfers involve multiple currencies and countries.",
+   "evidence": "The evidence for this pattern is shown in the transfers:\nR0040-T01: 808718090 -> 8033ACE30 (1416.27 USD)\nR0040-T02: 8033ACE30 -> 80543A870 (94626.05 USD)\nR0040-T03: 80543A870 -> 8064773A0 (99938.5 RUB)\nR0040-T04: 8064773A0 -> 80C90D1D0 (1219.41 USD)\nR0040-T07: 80C90D1D0 -> 80C90D130 (1463.11 USD)",
+   "recommended_action": "Further investigation is required to determine the full extent of this ring's activities and potential money laundering schemes."
   },
   "tool_calls": [
    "get_ring_transfers",
@@ -1058,27 +1077,6 @@
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
   "true_pattern": "CYCLE"
- },
- {
-  "ring_id": "R0040",
-  "valid": true,
-  "report": {
-   "pattern": "FAN-OUT",
-   "risk_level": "high",
-   "evidence_transfer_ids": [
-    "R0040-T01",
-    "R0040-T02"
-   ],
-   "summary": "Ring R0040 exhibits a FAN-OUT pattern, where one account (80349D400) sends to two different accounts: 80349D040 and 80EB1AA20.",
-   "evidence": "The transfers show that 80349D400 sent $1403.66 to 80349D040 (R0040-T01) and $6260.67 to 80EB1AA20 (R0040-T02).",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions and potential money laundering activity."
-  },
-  "tool_calls": [
-   "get_ring_transfers",
-   "submit_case_report"
-  ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "SCATTER-GATHER"
  },
  {
   "ring_id": "R0041",
@@ -1090,16 +1088,16 @@
     "R0041-T01",
     "R0041-T02"
    ],
-   "summary": "Ring R0041 exhibits a FAN-OUT pattern, where one account (811D34B50) sends to two different accounts: 803601230 and 811D34880.",
-   "evidence": "The transfers show that 811D34B50 sent $12031.29 to 803601230 (R0041-T01), and $3512.29 to 811D34880 (R0041-T02).",
-   "recommended_action": "Further investigation is required to determine the nature of these transactions."
+   "summary": "Ring R0041 exhibits a FAN-OUT pattern, where one account (80349D400) sends to two different accounts: 80349D040 and 80EB1AA20.",
+   "evidence": "The transfers show that 80349D400 sent $1403.66 to 80349D040 (R0041-T01) and $6260.67 to 80EB1AA20 (R0041-T02).",
+   "recommended_action": "Further investigation is required to determine the nature of these transactions and potential money laundering activity."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "STACK"
+  "true_pattern": "SCATTER-GATHER"
  },
  {
   "ring_id": "R0042",
@@ -1111,8 +1109,29 @@
     "R0042-T01",
     "R0042-T02"
    ],
-   "summary": "Ring R0042 exhibits a FAN-OUT pattern, where one account (8036095E0) sends to two different accounts (803724320 and 803620300).",
-   "evidence": "The transfers show that 8036095E0 sent $13,795.25 to 803724320 on 2022-09-07 and $14,917.55 to 803620300 on 2022-09-09.",
+   "summary": "Ring R0042 exhibits a FAN-OUT pattern, where one account (811D34B50) sends to two different accounts: 803601230 and 811D34880.",
+   "evidence": "The transfers show that 811D34B50 sent $12031.29 to 803601230 (R0042-T01), and then sent $3512.29 to 811D34880 (R0042-T02).",
+   "recommended_action": "Further investigation is required to determine the nature of these transactions."
+  },
+  "tool_calls": [
+   "get_ring_transfers",
+   "submit_case_report"
+  ],
+  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
+  "true_pattern": "STACK"
+ },
+ {
+  "ring_id": "R0043",
+  "valid": true,
+  "report": {
+   "pattern": "FAN-OUT",
+   "risk_level": "high",
+   "evidence_transfer_ids": [
+    "R0043-T01",
+    "R0043-T02"
+   ],
+   "summary": "Ring R0043 exhibits a FAN-OUT pattern, where one account (8036095E0) sends to two different accounts (803724320 and 803620300).",
+   "evidence": "The transfers show that 8036095E0 sent $13,795.25 to 803724320 on 2022-09-07 16:39:00 (R0043-T01) and $14,917.55 to 803620300 on 2022-09-09 09:00:00 (R0043-T02).",
    "recommended_action": "Further investigation is required to determine the nature of these transactions."
   },
   "tool_calls": [
@@ -1123,20 +1142,20 @@
   "true_pattern": "BIPARTITE"
  },
  {
-  "ring_id": "R0043",
+  "ring_id": "R0044",
   "valid": true,
   "report": {
    "pattern": "SCATTER-GATHER",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0043-T01",
-    "R0043-T02",
-    "R0043-T03",
-    "R0043-T04",
-    "R0043-T05",
-    "R0043-T06"
+    "R0044-T01",
+    "R0044-T02",
+    "R0044-T03",
+    "R0044-T04",
+    "R0044-T05",
+    "R0044-T06"
    ],
-   "summary": "The ring R0043 exhibits a Scatter-Gather pattern, where the source account 80C6F48A0 sends money to multiple middle accounts (8079083A0, 808CB69F0, 804F99E40, 8056D7330, 8038059D0), and these middle accounts then send money to a final destination account. The amounts transferred range from $5087.45 to $1326.84.",
+   "summary": "The ring R0044 exhibits a Scatter-Gather pattern, where the source account 80C6F48A0 sends money to multiple middle accounts (8079083A0, 808CB69F0, 804F99E40, 8056D7330, 8038059D0), and these middle accounts then send money to a final destination account. The amounts transferred range from $5087.45 to $1326.84.",
    "evidence": "The transfers show that the source account is sending money to multiple middle accounts, which are then sending money to a single final destination account. This pattern is indicative of a Scatter-Gather scheme, where the middle accounts act as hubs for the illicit transactions.",
    "recommended_action": "Further investigation is required to determine the full extent of the ring's activities and to identify any other potential victims or accomplices."
   },
@@ -1148,18 +1167,18 @@
   "true_pattern": "GATHER-SCATTER"
  },
  {
-  "ring_id": "R0044",
+  "ring_id": "R0045",
   "valid": true,
   "report": {
-   "pattern": "SCATTER-GATHER",
+   "pattern": "FAN-OUT",
    "risk_level": "high",
    "evidence_transfer_ids": [
-    "R0044-T01",
-    "R0044-T02"
+    "R0045-T01",
+    "R0045-T02"
    ],
-   "summary": "Ring R0044 exhibits a Scatter-Gather pattern, where one account (80E11A500) sends to two different accounts (803888E40 and 804CA7210), which both send to the same final account.",
-   "evidence": "The transfers show that 80E11A500 sent $19827.85 to 803888E40, and then 804CA7210 received $1146761.7 from 80E11A500.",
-   "recommended_action": "Further investigation is required to determine the legitimacy of these transactions."
+   "summary": "Ring R0045 exhibits a FAN-OUT pattern, where one account (80E11A500) sends to two different accounts (803888E40 and 804CA7210).",
+   "evidence": "The transfers show that 80E11A500 sent $19827.85 to 803888E40 on 2022-09-07 11:40:00 (R0045-T01) and $1146761.7 to 804CA7210 on 2022-09-11 11:41:00 (R0045-T02).",
+   "recommended_action": "Further investigation is required to determine the nature of these transactions."
   },
   "tool_calls": [
    "get_ring_transfers",
@@ -1169,35 +1188,6 @@
   "true_pattern": "FAN-OUT"
  },
  {
-  "ring_id": "R0045",
-  "valid": true,
-  "report": {
-   "pattern": "SCATTER-GATHER",
-   "risk_level": "high",
-   "evidence_transfer_ids": [
-    "R0045-T01",
-    "R0045-T02",
-    "R0045-T03",
-    "R0045-T04",
-    "R0045-T05",
-    "R0045-T06",
-    "R0045-T07",
-    "R0045-T08",
-    "R0045-T09",
-    "R0045-T10"
-   ],
-   "summary": "The ring R0045 exhibits a Scatter-Gather pattern, where the source account 804282480 sends money to multiple middle accounts (80BCD7CD0, 80DFDA990, 809AA8950, 80DD29680, 8069903E0, 806453860, 80D3A4530, 80E4DA910, 80EECA810, 80EEFAD40), and these middle accounts then send money to a single final account (80BCD7CD0).",
-   "evidence": "The transfers show that the source account is sending money to multiple middle accounts, and these middle accounts are then sending money to the same final account. This pattern is indicative of a Scatter-Gather scheme, where the ring is trying to disguise the flow of money.",
-   "recommended_action": "Further investigation is required to determine the full extent of the ring's activities and to identify any potential beneficiaries or accomplices."
-  },
-  "tool_calls": [
-   "get_ring_transfers",
-   "submit_case_report"
-  ],
-  "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "GATHER-SCATTER"
- },
- {
   "ring_id": "R0046",
   "valid": true,
   "report": {
@@ -1205,18 +1195,26 @@
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0046-T01",
-    "R0046-T02"
+    "R0046-T02",
+    "R0046-T03",
+    "R0046-T04",
+    "R0046-T05",
+    "R0046-T06",
+    "R0046-T07",
+    "R0046-T08",
+    "R0046-T09",
+    "R0046-T10"
    ],
-   "summary": "Ring R0046 exhibits a Scatter-Gather pattern, where one account (8045FC4D0) sends to two different accounts (80BB289A0 and 8045FC570), and both of these accounts send to the same final account.",
-   "evidence": "The transfers show that 8045FC4D0 sent 13249.7 Euro to 80BB289A0 (R0046-T01) and 219558.93 Yen to 8045FC570 (R0046-T02). Both 80BB289A0 and 8045FC570 then sent amounts to the same final account, but the exact amount is not specified in the provided transfers.",
-   "recommended_action": "Further investigation is required to determine the final destination of the funds and to identify any potential money laundering activity."
+   "summary": "The ring R0046 exhibits a Scatter-Gather pattern, where one account (804282480) sends to multiple accounts, and those middle accounts send to a final account. The transfers involve significant amounts of money in various currencies.",
+   "evidence": "The evidence for this pattern is shown in the transfers between the source account 804282480 and the middle accounts, as well as the transfers from the middle accounts to the final account. For example, R0046-T01 shows the source account sending to the first middle account (80BCD7CD0), while R0046-T02 shows the second middle account (80DFDA990) sending to the same source account. Similarly, R0046-T03 and R0046-T04 show the source account receiving from different middle accounts, and so on.",
+   "recommended_action": "Further investigation is required to determine the full extent of the ring's activities and to identify any potential money laundering schemes."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "FAN-IN"
+  "true_pattern": "GATHER-SCATTER"
  },
  {
   "ring_id": "R0047",
@@ -1228,16 +1226,16 @@
     "R0047-T01",
     "R0047-T02"
    ],
-   "summary": "Ring R0047 exhibits a Scatter-Gather pattern, where one account (804EE25D0) sends to two other accounts (80604C300 and 805C42580), which both send to the same final account.",
-   "evidence": "Transfer R0047-T01: 804EE25D0 -> 80604C300 (12791378.34 USD)\nTransfer R0047-T02: 80604C300 -> 805C42580 (876934779.34 Rupee)",
-   "recommended_action": "Further investigation is required to determine the legitimacy of these transactions and potential money laundering activity."
+   "summary": "Ring R0047 exhibits a Scatter-Gather pattern, where one account (8045FC4D0) sends to two different accounts (80BB289A0 and 8045FC570), and both of these accounts send to the same final account.",
+   "evidence": "The transfers show that 8045FC4D0 sent 13249.7 Euro to 80BB289A0 (R0047-T01) and 219558.93 Yen to 8045FC570 (R0047-T02). Both 80BB289A0 and 8045FC570 then sent amounts to the same final account, but the exact amount is not specified in the provided transfers.",
+   "recommended_action": "Further investigation is required to determine the final destination of the funds and to identify any potential money laundering activity."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "CYCLE"
+  "true_pattern": "FAN-IN"
  },
  {
   "ring_id": "R0048",
@@ -1249,16 +1247,16 @@
     "R0048-T01",
     "R0048-T02"
    ],
-   "summary": "Ring R0048 exhibits a Scatter-Gather pattern, where one account (80812E970) sends to two other accounts (80890A8B0 and 804EF2220), and the middle accounts (80890A8B0 and 804EF2220) send to a final account.",
-   "evidence": "The transfers show that 80812E970 sent 10,858,886.14 Euros to 80890A8B0 and 1,196,710.20 US Dollars to 804EF2220. Both 80890A8B0 and 804EF2220 then sent amounts to the final account (not shown in this data set).",
-   "recommended_action": "Further investigation is required to determine the full extent of the ring's activities."
+   "summary": "Ring R0048 exhibits a Scatter-Gather pattern, where one account (804EE25D0) sends to two other accounts (80604C300 and 805C42580), and those middle accounts send to a final account.",
+   "evidence": "The transfers show that 804EE25D0 sent $12,791,378.34 to 80604C300 (R0048-T01) and 805C42580 received $876,934,779.34 from 80604C300 (R0048-T02).",
+   "recommended_action": "Further investigation is required to determine the nature of this transaction and potential money laundering activity."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "STACK"
+  "true_pattern": "CYCLE"
  },
  {
   "ring_id": "R0049",
@@ -1270,16 +1268,16 @@
     "R0049-T01",
     "R0049-T02"
    ],
-   "summary": "Ring R0049 exhibits a Scatter-Gather pattern, where one account (80E599BD0) sends to two different accounts (80E5990D0 and 8063038B0), and both of those accounts send to the same final account.",
-   "evidence": "The transfers show that 80E599BD0 sent $3710.52 to 80E5990D0 (R0049-T01) and $1,046,468.10 to 8063038B0 (R0049-T02). Both 80E5990D0 and 8063038B0 then sent money to the same final account.",
-   "recommended_action": "Further investigation is required to determine the true nature of this ring's activities."
+   "summary": "Ring R0049 exhibits a Scatter-Gather pattern, where one account (80812E970) sends to two other accounts (80890A8B0 and 804EF2220), and the middle accounts (80890A8B0 and 804EF2220) send to a final account.",
+   "evidence": "The transfers show that 80812E970 sent 10,858,886.14 Euros to 80890A8B0 and 1,196,710.20 US Dollars to 804EF2220. Both 80890A8B0 and 804EF2220 then sent amounts to the final account (not shown in this data set).",
+   "recommended_action": "Further investigation is required to determine the full extent of the ring's activities."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": "BIPARTITE"
+  "true_pattern": "STACK"
  },
  {
   "ring_id": "R0050",
@@ -1289,19 +1287,17 @@
    "risk_level": "high",
    "evidence_transfer_ids": [
     "R0050-T01",
-    "R0050-T02",
-    "R0050-T03",
-    "R0050-T04"
+    "R0050-T02"
    ],
-   "summary": "The ring R0050 exhibits a FAN-OUT pattern, where one account (806387910) receives transfers from multiple other accounts.",
-   "evidence": "Transfers between the following accounts show the FAN-OUT pattern: 806388220 -> 806387910 (R0050-T01), 806387FA0 -> 806387910 (R0050-T02), 806388360 -> 806387910 (R0050-T03), and 806387F00 -> 806387910 (R0050-T04).",
-   "recommended_action": "Further investigation is required to determine the source of the funds and potential money laundering activity."
+   "summary": "Ring R0050 exhibits a FAN-OUT pattern, where one account (80E599BD0) sends to two different accounts: 80E5990D0 and 8063038B0.",
+   "evidence": "The transfers show that 80E599BD0 sent $3710.52 to 80E5990D0 (R0050-T01) and $1,364,768.10 to 8063038B0 (R0050-T02).",
+   "recommended_action": "Further investigation is required to determine the nature of these transactions."
   },
   "tool_calls": [
    "get_ring_transfers",
    "submit_case_report"
   ],
   "backend": "ollama:llama3.2:3b-instruct-q4_K_M",
-  "true_pattern": null
+  "true_pattern": "BIPARTITE"
  }
 ]

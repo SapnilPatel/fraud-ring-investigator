@@ -29,6 +29,11 @@ def ring_graph(case: dict) -> str:
     return "\n".join(lines + ["}"])
 
 
+def plain(text: str) -> str:
+    """Escape the characters Streamlit's markdown would read as formatting (~ strikethrough, $ math)."""
+    return text.replace("~", "\\~").replace("$", "\\$")
+
+
 st.set_page_config(page_title="Fraud-Ring Investigator", layout="wide")
 cases, metrics = load("case_files.json"), load("metrics.json")
 reports = {r["ring_id"]: r for r in (load("case_reports.json") or [])}
@@ -71,13 +76,13 @@ st.caption(f"Score = average of material ({case['material']:.2f}: share of trans
 left, right = st.columns([3, 2])
 with left:
     st.markdown("**Transfer graph**")
-    st.graphviz_chart(ring_graph(case), use_container_width=True)
+    st.graphviz_chart(ring_graph(case), width="stretch")
     st.markdown("**Transfers**")
-    st.dataframe(pd.DataFrame(case["transfers"]).drop(columns="txn_id"), hide_index=True, use_container_width=True)
+    st.dataframe(pd.DataFrame(case["transfers"]).drop(columns="txn_id"), hide_index=True, width="stretch")
     outliers = [{"account": a, "unusual feature": k, "where it sits": v} for a, p in case["account_profiles"].items() for k, v in p["outliers"].items()]
     if outliers:
         st.markdown("**Account features that stand out**")
-        st.dataframe(pd.DataFrame(outliers), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(outliers), hide_index=True, width="stretch")
 
 with right:
     st.markdown("**Case report (LLM investigator)**")
@@ -89,10 +94,10 @@ with right:
     else:
         report = result["report"]
         st.markdown(f"Pattern: **{report['pattern']}**  \nRisk level: **{report['risk_level']}**")
-        st.markdown(f"**Summary.** {report['summary']}")
-        st.markdown(f"**Evidence.** {report['evidence']}")
+        st.markdown(f"**Summary.** {plain(report['summary'])}")
+        st.markdown(f"**Evidence.** {plain(report['evidence'])}")
         st.markdown("Cited transfers: " + ", ".join(f"`{t}`" for t in report["evidence_transfer_ids"]))
-        st.markdown(f"**Recommended action.** {report['recommended_action']}")
+        st.markdown(f"**Recommended action.** {plain(report['recommended_action'])}")
         st.caption(f"Written by {result['backend']} after calling: {', '.join(result['tool_calls'])}")
         truth = result.get("true_pattern")
         st.caption(f"Ground truth from the data generator: {truth or 'this ring matches no labeled laundering attempt'}. Fixed-rule label: {case['rule_pattern']}.")

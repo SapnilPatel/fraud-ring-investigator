@@ -87,11 +87,14 @@ def detect_rings(edges: pd.DataFrame) -> list[dict]:
     """Full unsupervised pipeline: Spark edge table in, ranked list of rings out."""
     one_off = one_off_graph(build_graph(edges))
     table = pd.DataFrame([describe_ring(ring) for ring in candidate_rings(one_off)])
+    # Fixed row order (by transfer ids), so clustering and tie-breaks are the same on every run.
+    table["tie_break"] = table["txn_ids"].map(str)
+    table = table.sort_values("tie_break").reset_index(drop=True)
     table["rarity"] = cluster_rarity(table)
     table["score"] = ((table["material"] + table["rarity"]) / 2).round(4)
-    # Ties are broken by the first account id so the ranking is the same on every run.
+    # Ties are broken by the first account id, then by the ring's transfer ids.
     table["first_account"] = table["accounts"].str[0]
-    table = table.sort_values(["score", "first_account"], ascending=[False, True]).drop(columns="first_account")
+    table = table.sort_values(["score", "first_account", "tie_break"], ascending=[False, True, True]).drop(columns=["first_account", "tie_break"])
     table["rank"] = range(1, len(table) + 1)
     table["ring_id"] = [f"R{rank:04d}" for rank in table["rank"]]
     table["flagged"] = table["rank"] <= FLAG_TOP_K

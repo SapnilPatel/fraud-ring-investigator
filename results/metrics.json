@@ -68,7 +68,7 @@
         "precision_any_laundering": 1.0
       },
       "top_50": {
-        "precision_majority_laundering": 0.98,
+        "precision_majority_laundering": 1.0,
         "precision_any_laundering": 1.0
       },
       "top_100": {
@@ -89,7 +89,7 @@
         "true_positives": 1216,
         "precision": 0.8222,
         "recall": 0.38,
-        "pr_auc": 0.3588
+        "pr_auc": 0.3584
       },
       "xgboost_threshold_0.5": {
         "flagged": 25993,

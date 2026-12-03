@@ -19,7 +19,7 @@ All numbers below are produced by this code and stored in [`results/metrics.json
 | Accounts flagged | 1,479 | 25,993 (score ≥ 0.5) |
 | Precision (flagged accounts that are laundering) | **82.2%** | 7.6% |
 | Recall (laundering accounts found) | 38.0% | **61.8%** |
-| PR-AUC | 0.359 | 0.324 |
+| PR-AUC | 0.358 | 0.324 |
 | Precision when XGBoost flags the same number (1,479) | 82.2% | 55.0% |
 
 | Ring-level result | |
@@ -43,13 +43,13 @@ cycle 9/18, stack 7/18, random 6/17, fan-in 2/17, bipartite 0/22.
 ### LLM investigator
 
 The agent was run on the top 50 flagged rings and its pattern label compared with the generator's true
-pattern type (49 of the 50 match a labeled laundering attempt).
+pattern type (all 50 match a labeled laundering attempt).
 
 | | Pattern named correctly |
 |---|---|
-| Claude (`claude-opus-5-5`) | 24 of 49 (49.0%) |
-| Local model through Ollama (`llama3.2` 3B, 4-bit) | 7 of 49 (14.3%) |
-| Fixed rules on the ring's shape ([`rule_based_pattern`](src/graph.py)) | 25 of 49 (51.0%) |
+| Claude (`claude-opus-5-5`) | 24 of 50 (48.0%) |
+| Local model through Ollama (`llama3.2` 3B, 4-bit) | 8 of 50 (16.0%) |
+| Fixed rules on the ring's shape ([`rule_based_pattern`](src/graph.py)) | 25 of 50 (50.0%) |
 
 With both models all 50 reports were valid: every one read the ring's transfers through a tool call and
 cited only real transfer ids. Claude names the pattern about as often as seven lines of fixed rules (24
@@ -57,8 +57,8 @@ against 25), so on the label alone the LLM adds nothing; what it adds is the wri
 local model is far worse, and its reports sometimes describe transfers that are not in the data.
 
 Nothing gets past about 50%. The likely reason is that the detector often recovers only part of a ring
-(the currency-hopping part), and the part can have a different shape from the whole. Claude labeled 31
-of the 49 rings fan-out; 7 of those match true fan-in rings and 4 match gather-scatter rings. The agent
+(the currency-hopping part), and the part can have a different shape from the whole. Claude labeled 32
+of the 50 rings fan-out; 7 of those match true fan-in rings and 4 match gather-scatter rings. The agent
 labels the transfers it is shown, while the truth label describes the whole ring.
 
 ![Demo app](docs/app.png)

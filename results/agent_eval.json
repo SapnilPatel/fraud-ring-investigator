@@ -3,9 +3,9 @@
   "rings_investigated": 50,
   "valid_reports": 50,
   "reports_that_read_the_transfers": 50,
-  "rings_with_a_true_pattern": 49,
+  "rings_with_a_true_pattern": 50,
   "agent_pattern_correct": 24,
-  "agent_pattern_accuracy": 0.4898,
+  "agent_pattern_accuracy": 0.48,
   "rule_baseline_correct": 25,
-  "rule_baseline_accuracy": 0.5102
+  "rule_baseline_accuracy": 0.5
 }

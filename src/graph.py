@@ -64,7 +64,11 @@ def candidate_rings(one_off: nx.DiGraph, seed: int = 42) -> list[nx.DiGraph]:
         if group.number_of_nodes() <= MAX_GROUP_SIZE:
             pieces = [group]
         else:
-            communities = nx.community.louvain_communities(group.to_undirected(), seed=seed)
+            # Louvain depends on node order, so build the graph in sorted order (same result every run).
+            undirected = nx.Graph()
+            undirected.add_nodes_from(sorted(group.nodes()))
+            undirected.add_edges_from(sorted(group.edges()))
+            communities = nx.community.louvain_communities(undirected, seed=seed)
             pieces = [group.subgraph(c) for c in communities]
         rings.extend(p for p in pieces if p.number_of_nodes() >= MIN_RING_SIZE and p.number_of_edges() >= 2)
     return rings
