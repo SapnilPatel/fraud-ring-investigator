@@ -1,0 +1,12 @@
+{
+  "rows_processed": 5078345,
+  "split_date": "2022-09-07",
+  "rows_train": 3248921,
+  "accounts_train": 512899,
+  "rows_test": 1829424,
+  "accounts_test": 367781,
+  "distinct_accounts": 515080,
+  "runtime_seconds": 138.9,
+  "spark_version": "3.5.3",
+  "cores": 10
+}

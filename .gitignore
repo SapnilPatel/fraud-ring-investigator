@@ -1,0 +1,16 @@
+# raw and processed data stay out of git (download instructions are in the README)
+data/
+# secrets
+.env
+# local planning notes
+PLAN.md
+# python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+spark-warehouse/
+derby.log
+metastore_db/
+.claude/

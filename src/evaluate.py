@@ -1,0 +1,179 @@
+"""Step 4 - score both approaches against the labels -> results/metrics.json.
+
+Run:  python -m src.evaluate
+
+This is the only place the unsupervised rings meet the labels. Everything is scored on the
+test window (Sep 7 onward).
+
+Two kinds of ground truth come with the dataset:
+  account labels   an account is "laundering" if any of its test-window transfers is labeled
+  pattern file     HI-Small_Patterns.txt lists each laundering attempt (the true rings) with
+                   its pattern type and its transfers
+"""
+import json
+from pathlib import Path
+
+import pandas as pd
+from sklearn.metrics import average_precision_score
+
+from src.baseline import SCORES_PATH
+from src.features import SPLIT_DATE
+from src.rings import FLAG_TOP_K, load_rings
+
+PATTERNS_PATH = Path("data/raw/HI-Small_Patterns.txt")
+METRICS_PATH = Path("results/metrics.json")
+TOP_KS = [10, 25, 50, 100, 250, 500]
+
+
+def parse_patterns(path: Path = PATTERNS_PATH) -> list[dict]:
+    """Read the generator's pattern file into a list of true rings.
+
+    The file is blocks of transfer rows between BEGIN/END lines, e.g.
+        BEGIN LAUNDERING ATTEMPT - FAN-OUT:  Max 16-degree Fan-Out
+        2022/09/01 00:06,021174,800737690,012,80011F990,2848.96,Euro,2848.96,Euro,ACH,1
+        END LAUNDERING ATTEMPT - FAN-OUT
+    """
+    patterns, current = [], None
+    for line in Path(path).read_text().splitlines():
+        if line.startswith("BEGIN LAUNDERING ATTEMPT - "):
+            pattern_type = line.removeprefix("BEGIN LAUNDERING ATTEMPT - ").split(":")[0].strip()
+            current = {"pattern": pattern_type, "accounts": set(), "transfers": []}
+        elif line.startswith("END LAUNDERING ATTEMPT"):
+            current["first_ts"] = min(t["ts"] for t in current["transfers"])
+            patterns.append(current)
+            current = None
+        elif current is not None and line.strip():
+            f = line.split(",")
+            current["transfers"].append({"ts": f[0].replace("/", "-"), "src": f[2], "dst": f[4]})
+            current["accounts"].update([f[2], f[4]])
+    return patterns
+
+
+def precision_recall(flagged: set, positives: set) -> dict:
+    hits = len(flagged & positives)
+    return {
+        "flagged": len(flagged),
+        "true_positives": hits,
+        "precision": round(hits / len(flagged), 4) if flagged else 0.0,
+        "recall": round(hits / len(positives), 4) if positives else 0.0,
+    }
+
+
+def pattern_is_detected(pattern_accounts: set, flagged_accounts: set) -> bool:
+    """A true ring counts as detected when more than half of its accounts were flagged."""
+    return len(pattern_accounts & flagged_accounts) > len(pattern_accounts) / 2
+
+
+def ring_is_hit(ring_accounts: list, laundering_accounts: set) -> bool:
+    """A flagged ring is a real find when at least half of its accounts are laundering accounts."""
+    return sum(a in laundering_accounts for a in ring_accounts) >= len(ring_accounts) / 2
+
+
+def true_pattern_for_ring(ring_accounts: list, patterns: list[dict]) -> str | None:
+    """The generator's pattern type for a detected ring: the true ring it shares the most
+    accounts with (at least 2), or None when it matches no true ring."""
+    best, best_overlap = None, 1
+    for pattern in patterns:
+        overlap = len(pattern["accounts"].intersection(ring_accounts))
+        if overlap > best_overlap:
+            best, best_overlap = pattern["pattern"], overlap
+    return best
+
+
+def evaluate(rings: list[dict], xgb: pd.DataFrame, patterns: list[dict]) -> dict:
+    """xgb has one row per test-window account: account, is_laundering, xgb_score."""
+    laundering = set(xgb.loc[xgb["is_laundering"] == 1, "account"])
+    flagged_rings = [r for r in rings if r["flagged"]]
+    ring_flagged = {a for r in flagged_rings for a in r["accounts"]}
+
+    # Account-level score from the rings: the best score of any ring the account is in.
+    ring_score = {}
+    for ring in rings:
+        for account in ring["accounts"]:
+            ring_score[account] = max(ring_score.get(account, 0.0), ring["score"])
+    xgb = xgb.assign(ring_score=xgb["account"].map(ring_score).fillna(0.0))
+
+    # XGBoost at two operating points: its default 0.5 cut-off, and the same number of
+    # flagged accounts as the ring detector ("same analyst budget").
+    xgb_default = set(xgb.loc[xgb["xgb_score"] >= 0.5, "account"])
+    xgb_budget = set(xgb.nlargest(len(ring_flagged), "xgb_score")["account"])
+
+    account_level = {
+        "test_accounts": len(xgb),
+        "laundering_accounts": len(laundering),
+        "base_rate": round(len(laundering) / len(xgb), 5),
+        "unsupervised_rings": {
+            **precision_recall(ring_flagged, laundering),
+            "pr_auc": round(float(average_precision_score(xgb["is_laundering"], xgb["ring_score"])), 4),
+        },
+        "xgboost_threshold_0.5": {
+            **precision_recall(xgb_default, laundering),
+            "pr_auc": round(float(average_precision_score(xgb["is_laundering"], xgb["xgb_score"])), 4),
+        },
+        "xgboost_same_budget": precision_recall(xgb_budget, laundering),
+    }
+
+    # Ring level: only true rings that happen entirely inside the test window.
+    test_patterns = [p for p in patterns if p["first_ts"] >= SPLIT_DATE]
+    candidate_accounts = set(ring_score)
+    by_type = {}
+    for pattern_type in sorted({p["pattern"] for p in test_patterns}):
+        group = [p for p in test_patterns if p["pattern"] == pattern_type]
+        detected = sum(pattern_is_detected(p["accounts"], ring_flagged) for p in group)
+        by_type[pattern_type] = {"true_rings": len(group), "detected": detected, "share": round(detected / len(group), 4)}
+    detected_total = sum(v["detected"] for v in by_type.values())
+    ring_level = {
+        "true_rings_in_test_window": len(test_patterns),
+        "detected": detected_total,
+        "share_detected": round(detected_total / len(test_patterns), 4),
+        # ceiling: true rings that are inside ANY candidate ring, flagged or not
+        "share_found_as_candidate": round(
+            sum(pattern_is_detected(p["accounts"], candidate_accounts) for p in test_patterns) / len(test_patterns), 4
+        ),
+        "by_pattern": by_type,
+    }
+
+    # Headline: what each approach catches that the other misses.
+    def overlap(xgb_flagged: set) -> dict:
+        return {
+            "rings_catch_xgboost_misses": len((ring_flagged - xgb_flagged) & laundering),
+            "xgboost_catches_rings_miss": len((xgb_flagged - ring_flagged) & laundering),
+            "both_catch": len(ring_flagged & xgb_flagged & laundering),
+            "neither_catches": len(laundering - ring_flagged - xgb_flagged),
+        }
+
+    # Analyst workload: how many of the top-K rings are real finds.
+    workload = {}
+    for k in TOP_KS:
+        top = rings[:k]
+        workload[f"top_{k}"] = {
+            "precision_majority_laundering": round(sum(ring_is_hit(r["accounts"], laundering) for r in top) / len(top), 4),
+            "precision_any_laundering": round(sum(any(a in laundering for a in r["accounts"]) for r in top) / len(top), 4),
+        }
+
+    return {
+        "scored_on": f"test window, {SPLIT_DATE} onward",
+        "candidate_rings": len(rings),
+        "flagged_rings": len(flagged_rings),
+        "flag_top_k": FLAG_TOP_K,
+        "account_level": account_level,
+        "ring_level": ring_level,
+        "caught_by_one_missed_by_other": {
+            "vs_xgboost_threshold_0.5": overlap(xgb_default),
+            "vs_xgboost_same_budget": overlap(xgb_budget),
+        },
+        "analyst_workload": workload,
+    }
+
+
+def main() -> None:
+    metrics = evaluate(load_rings(), pd.read_parquet(SCORES_PATH), parse_patterns())
+    spark_run = Path("results/spark_run.json")
+    if spark_run.exists():
+        metrics["spark_run"] = json.loads(spark_run.read_text())
+    METRICS_PATH.write_text(json.dumps(metrics, indent=2))
+    print(json.dumps(metrics, indent=2))
+
+
+if __name__ == "__main__":
+    main()
